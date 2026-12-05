@@ -1,4 +1,9 @@
+import feedPreview from './feed-preview.js';
+import musicPlayer from './music-player.js';
+
 const postFilters = {
+	feedPreview,
+	musicPlayer,
 	excerpt: (content, maxLength = 300) => {
 		// Handle undefined or null content
 		if (!content) {

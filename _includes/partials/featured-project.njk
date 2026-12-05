@@ -1,0 +1,11 @@
+<aside class="featured-project" aria-labelledby="featured-project-title">
+    <p class="featured-project-label">Something I made</p>
+    <h2 id="featured-project-title">{{ featuredProject.name }}</h2>
+
+    <p class="featured-project-description">{{ featuredProject.description }}</p>
+    <div class="featured-project-links">
+        <a href="{{ featuredProject.tryUrl }}">Try {{ featuredProject.name }}</a>
+        <a href="{{ featuredProject.storyUrl }}">Read the story</a>
+    </div>
+    <img src="{{ featuredProject.image.src }}" alt="{{ featuredProject.image.alt }}" width="{{ featuredProject.image.width }}" height="{{ featuredProject.image.height }}" decoding="async">
+</aside>

@@ -1,8 +1,8 @@
-{% for post in posts %}
+{% for post in displayPosts or posts %}
   {% set postTags = post.data.tags or [] %}
   {% set postTypeUrl = "" %}
   {% set postTypeKey = "post" %}
-  {% if 'essay' in postTags %}
+  {% if 'essay' in postTags and 'link' not in postTags %}
       {% set postType = "Essay" %}
       {% set postTypeKey = "essay" %}
       {% set postTypeUrl = "/essay/" %}
@@ -35,6 +35,7 @@
       {% set postTypeUrl = "/post/" %}
   {% endif %}
 
+{% if previewEntries %}{% set preview = post | feedPreview %}{% endif %}
 <article class="post-entry h-entry" data-type="{{ postTypeKey }}">
     <div class="entry-date">{% if postTypeUrl %}<a class="type" href="{{ postTypeUrl }}">{{ postType }}</a>{% else %}<span class="type">{{ postType }}</span>{% endif %} — <time class="dt-published" datetime="{{ post.data.date }}">{{ post.data.date | displayDate }}</time></div>
     {% if 'music' in postTags and post.data.artwork %}
@@ -50,24 +51,27 @@
         {% endif %}
     {% endif %}
     <div class="entry-excerpt content">
-        {{ post.content | safe }}
+        {% if previewEntries %}{{ preview.html | safe }}{% else %}{{ post.content | safe }}{% endif %}
     </div>
     <div class="post-meta">
         <a style="display: none;" rel="author" class="p-author h-card" href="{{ author.url }}">{{ author.name }}</a>
-        <a class="u-url" href="{{ post.url | url }}">Permalink</a>
+        <a class="u-url" href="{{ post.url | url }}">{% if previewEntries and preview.isExcerpt %}Continue reading{% if post.data.title %}<span class="visually-hidden">: {{ post.data.title }}</span>{% endif %}{% else %}Permalink{% endif %}</a>
     </div>
 </article>
+{% if homeSummaries and loop.first %}{% include "partials/home-sidebar.njk" %}{% endif %}
 {% endfor %}
 
-<nav class="pagination">
+<nav class="pagination" aria-label="Post pagination">
   {% if pagination.href.previous %}
-    <a href="{{ pagination.href.previous }}">← Newer</a>
+    <a href="{{ pagination.href.previous }}" rel="prev">← Newer</a>
   {% else %}
     <span class="disabled">← Newer</span>
   {% endif %}
 
+  <span class="pagination-current" aria-current="page">Page {{ pagination.pageNumber + 1 }} of {{ pagination.pages | length }}</span>
+
   {% if pagination.href.next %}
-    <a href="{{ pagination.href.next }}">Older →</a>
+    <a href="{{ pagination.href.next }}" rel="next">Older →</a>
   {% else %}
     <span class="disabled">Older →</span>
   {% endif %}

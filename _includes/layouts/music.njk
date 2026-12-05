@@ -34,6 +34,13 @@ layout: layouts/base
         {{ content | safe }}
     </div>
 
+    {% set player = musicUrl | musicPlayer %}
+    {% if player %}
+    <div class="music-player">
+        <iframe src="{{ player.src }}" title="{{ title }}{% if artist %} by {{ artist }}{% endif %} on {{ player.provider }}" width="100%" height="{{ player.height }}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    {% endif %}
+
     {% if displayTags.length %}
     <div class="post-tags">
         {% for tag in displayTags %}

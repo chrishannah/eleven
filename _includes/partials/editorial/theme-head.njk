@@ -1,0 +1,8 @@
+<script>
+    (function () {
+        var theme = 'light';
+        try { theme = localStorage.getItem('theme-preference') || theme; } catch (e) {}
+        if (['light', 'dark', 'auto'].indexOf(theme) === -1) theme = 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+    })();
+</script>

@@ -1,0 +1,17 @@
+<aside class="home-sidebar" aria-label="Projects">
+    <section aria-label="Featured and main projects">
+
+        {% include "partials/featured-project.njk" %}
+        <h2 class="home-section-heading">Also on my desk</h2>
+        <ul>
+            {% for name in homepage.mainProjects %}
+                {% for project in projects %}
+                    {% if project.name == name %}
+                    <li><a href="{{ project.url or project.github }}">{{ project.name }}</a><p>{{ project.description }}</p></li>
+                    {% endif %}
+                {% endfor %}
+            {% endfor %}
+        </ul>
+    </section>
+    <a class="view-projects" href="/projects/">View more projects →</a>
+</aside>

@@ -6,9 +6,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const sites = [
   {
-    name: "Code and Culture",
-    description: "Long-form essays on tech and society",
-    url: "https://codeandculture.uk",
+    name: "Essays",
+    description: "Essays by Chris Hannah",
+    url: "https://chrishannah.dev",
   },
   {
     name: "Journeys Through Glass",

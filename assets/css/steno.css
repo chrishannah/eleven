@@ -5,198 +5,134 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-    /* Dark mode (default) — Tokyo Night (Night variant) */
-    --bg: #1a1b26;            /* bg */
-    --bg-tint: #292e42;       /* bg_highlight */
-    --text: #a9b1d6;          /* fg_dark */
-    --text-heading: #c0caf5;  /* fg */
-    --text-muted: #565f89;    /* comment */
-    --text-body: #a9b1d6;
-    --accent: #ff9e64;        /* orange */
-    --accent-hover: #ffb88a;
-    --border: #3b4261;        /* fg_gutter */
-    --border-light: #292e42;  /* bg_highlight */
-    --code-bg: rgba(255, 255, 255, 0.04);
-    --hover-bg: rgba(255, 158, 100, 0.12);
-    --nav-text: #737aa2;      /* dark5 */
-    --footer-dim: #414868;    /* terminal_black */
-    --footer-text: #737aa2;
-
-    /* Per-post-type accents (Tokyo Night palette) */
-    --type-post:        #ff9e64;  /* orange */
-    --type-essay:       #e0af68;  /* yellow */
-    --type-link:        #7dcfff;  /* cyan */
-    --type-micro:       #bb9af7;  /* magenta */
-    --type-quote:       #9ece6a;  /* green */
-    --type-music:       #f7768e;  /* red */
-    --type-photography: #73daca;  /* green1 / teal */
-    --type-note:        #9aa5ce;  /* storm / grey */
-
-    /* Type scale */
+    --bg: #faf8f3;
+    --bg-tint: #f1e9de;
+    --text: #302b27;
+    --text-heading: #302b27;
+    --text-body: #302b27;
+    --text-muted: #655a50;
+    --nav-text: #302b27;
+    --footer-text: #655a50;
+    --footer-dim: #655a50;
+    --accent: #c32422;
+    --accent-bright: #d62b28;
+    --accent-hover: #a8201d;
+    --border: #ddd2c7;
+    --border-light: #e7ded5;
+    --code-bg: #f1e9df;
+    --hover-bg: #f1e9df;
+    --project-border: #ded0bf;
+    --mount-paper: #fffefa;
+    --mount-border: #dfd5c9;
+    --type-post: #d62b28;
+    --type-post-ink: #c32422;
+    --type-essay: #b86a08;
+    --type-essay-ink: #925609;
+    --type-link: #0e8b9c;
+    --type-link-ink: #087789;
+    --type-micro: #9a2fc0;
+    --type-micro-ink: #9229b7;
+    --type-quote: #008f5a;
+    --type-quote-ink: #007047;
+    --type-music: #d61c6e;
+    --type-music-ink: #b4195d;
+    --type-photography: #3038d0;
+    --type-photography-ink: #3038d0;
+    --type-note: #6a6360;
+    --type-note-ink: #6a6360;
+    color-scheme: light;
+    --font-ui: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-reading: var(--font-ui);
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --fs-title: 2.4rem;
-    --fs-heading: 1.6rem;
-    --fs-body: 1.1rem;
+    --fs-heading: 1.5rem;
+    --fs-body: 1.25rem;
     --fs-ui: 1rem;
-    --fs-meta: 0.9rem;
+    --fs-meta: 0.875rem;
 }
-
-:root[data-theme="light"] {
-    /* Light mode — Tokyo Day */
-    --bg: #e1e2e7;            /* bg */
-    --bg-tint: #d5d6db;       /* bg_dark */
-    --text: #4c505e;          /* fg_dark */
-    --text-heading: #343b58;
-    --text-muted: #848cb5;    /* comment */
-    --text-body: #4c505e;
-    --accent: #b15c00;        /* orange */
-    --accent-hover: #8a4800;
-    --border: #b3b8ce;        /* fg_gutter */
-    --border-light: #c4c8da;
-    --code-bg: rgba(0, 0, 0, 0.04);
-    --hover-bg: rgba(177, 92, 0, 0.08);
-    --nav-text: #6172b0;      /* dark3 */
-    --footer-dim: #b3b8ce;
-    --footer-text: #4c505e;
-
-    /* Per-post-type accents (Tokyo Day palette) */
-    --type-post:        #b15c00;  /* orange */
-    --type-essay:       #8c6c3e;  /* yellow */
-    --type-link:        #007197;  /* cyan */
-    --type-micro:       #9854f1;  /* magenta */
-    --type-quote:       #587539;  /* green */
-    --type-music:       #f52a65;  /* red */
-    --type-photography: #166775;  /* teal */
-    --type-note:        #6172b0;  /* dark3 / storm */
+:root[data-theme="dark"] {
+    --bg: #2b2928;
+    --bg-tint: #35302c;
+    --text: #cbc3bd;
+    --text-heading: #e0d8d1;
+    --text-body: #cbc3bd;
+    --text-muted: #b8aaa0;
+    --nav-text: #cbc3bd;
+    --footer-text: #b8aaa0;
+    --footer-dim: #b8aaa0;
+    --accent: #ff6762;
+    --accent-bright: #f73d3a;
+    --accent-hover: #ff8985;
+    --border: #5c514a;
+    --border-light: #463e39;
+    --code-bg: #343130;
+    --hover-bg: #40322e;
+    --project-border: #62544a;
+    --mount-paper: #d5cfc4;
+    --mount-border: #8b8072;
+    --type-post: #f73d3a;
+    --type-post-ink: #ff6762;
+    --type-essay: #f3961d;
+    --type-essay-ink: #f3961d;
+    --type-link: #17ecff;
+    --type-link-ink: #17ecff;
+    --type-micro: #bd48e8;
+    --type-micro-ink: #d077f2;
+    --type-quote: #00ff95;
+    --type-quote-ink: #00ff95;
+    --type-music: #ee388a;
+    --type-music-ink: #ff7ab5;
+    --type-photography: #3740e7;
+    --type-photography-ink: #a4adff;
+    --type-note: #b0a8a4;
+    --type-note-ink: #b0a8a4;
+    color-scheme: dark;
 }
-
-@media (prefers-color-scheme: light) {
-    :root[data-theme="auto"] {
-        /* Auto-light — Tokyo Day */
-        --bg: #e1e2e7;
-        --bg-tint: #d5d6db;
-        --text: #4c505e;
-        --text-heading: #343b58;
-        --text-muted: #848cb5;
-        --text-body: #4c505e;
-        --accent: #b15c00;
-        --accent-hover: #8a4800;
-        --border: #b3b8ce;
-        --border-light: #c4c8da;
-        --code-bg: rgba(0, 0, 0, 0.04);
-        --hover-bg: rgba(177, 92, 0, 0.08);
-        --nav-text: #6172b0;
-        --footer-dim: #b3b8ce;
-        --footer-text: #4c505e;
-
-        --type-post:        #b15c00;
-        --type-essay:       #8c6c3e;
-        --type-link:        #007197;
-        --type-micro:       #9854f1;
-        --type-quote:       #587539;
-        --type-music:       #f52a65;
-        --type-photography: #166775;
-        --type-note:        #6172b0;
-    }
+@media (prefers-color-scheme: dark) {
+:root[data-theme="auto"] {
+    --bg: #2b2928;
+    --bg-tint: #35302c;
+    --text: #cbc3bd;
+    --text-heading: #e0d8d1;
+    --text-body: #cbc3bd;
+    --text-muted: #b8aaa0;
+    --nav-text: #cbc3bd;
+    --footer-text: #b8aaa0;
+    --footer-dim: #b8aaa0;
+    --accent: #ff6762;
+    --accent-bright: #f73d3a;
+    --accent-hover: #ff8985;
+    --border: #5c514a;
+    --border-light: #463e39;
+    --code-bg: #343130;
+    --hover-bg: #40322e;
+    --project-border: #62544a;
+    --mount-paper: #d5cfc4;
+    --mount-border: #8b8072;
+    --type-post: #f73d3a;
+    --type-post-ink: #ff6762;
+    --type-essay: #f3961d;
+    --type-essay-ink: #f3961d;
+    --type-link: #17ecff;
+    --type-link-ink: #17ecff;
+    --type-micro: #bd48e8;
+    --type-micro-ink: #d077f2;
+    --type-quote: #00ff95;
+    --type-quote-ink: #00ff95;
+    --type-music: #ee388a;
+    --type-music-ink: #ff7ab5;
+    --type-photography: #3740e7;
+    --type-photography-ink: #a4adff;
+    --type-note: #b0a8a4;
+    --type-note-ink: #b0a8a4;
+    color-scheme: dark;
 }
-
-/* ========================================
-   Palette: Voltage — carbon black / parchment, neon spectrum, cinnabar red lead
-   Layered on top of Tokyo Night via [data-palette="voltage"].
-   Higher specificity than the default :root / [data-theme] blocks,
-   so source order is irrelevant.
-   ======================================== */
-
-:root[data-palette="voltage"] {
-    /* Dark mode (default) — carbon black + cinnabar */
-    --bg: #1a1919;            /* carbon-black */
-    --bg-tint: #262424;
-    --text: #d6d0cd;          /* dimmed parchment */
-    --text-heading: #f3efed;  /* parchment */
-    --text-muted: #8a8482;
-    --text-body: #d6d0cd;
-    --accent: #f73d3a;        /* cinnabar */
-    --accent-hover: #ff6663;
-    --border: #332f2f;
-    --border-light: #262424;
-    --code-bg: rgba(255, 255, 255, 0.04);
-    --hover-bg: rgba(247, 61, 58, 0.12);
-    --nav-text: #9a9290;
-    --footer-dim: #4a4444;
-    --footer-text: #9a9290;
-
-    /* Per-post-type accents (neon spectrum) */
-    --type-post:        #f73d3a;  /* cinnabar */
-    --type-essay:       #f3961d;  /* carrot orange */
-    --type-link:        #17ecff;  /* electric aqua */
-    --type-micro:       #bd48e8;  /* neon violet */
-    --type-quote:       #00ff95;  /* spring green */
-    --type-music:       #ee388a;  /* barbie pink */
-    --type-photography: #3740e7;  /* bright indigo */
-    --type-note:        #b0a8a4;  /* warm grey */
-}
-
-:root[data-palette="voltage"][data-theme="light"] {
-    /* Light mode — parchment + cinnabar (accents darkened for contrast) */
-    --bg: #faf8f6;            /* brightened parchment */
-    --bg-tint: #efeae7;
-    --text: #2c2828;
-    --text-heading: #1a1919;  /* carbon-black */
-    --text-muted: #8a8482;
-    --text-body: #2c2828;
-    --accent: #d62b28;        /* cinnabar (darkened) */
-    --accent-hover: #b01f1c;
-    --border: #d8d0cc;
-    --border-light: #e8e2df;
-    --code-bg: rgba(0, 0, 0, 0.04);
-    --hover-bg: rgba(214, 43, 40, 0.08);
-    --nav-text: #7a7270;
-    --footer-dim: #c4bbb6;
-    --footer-text: #2c2828;
-
-    --type-post:        #d62b28;  /* cinnabar */
-    --type-essay:       #b86a08;  /* carrot orange */
-    --type-link:        #0e8b9c;  /* electric aqua */
-    --type-micro:       #9a2fc0;  /* neon violet */
-    --type-quote:       #008f5a;  /* spring green */
-    --type-music:       #d61c6e;  /* barbie pink */
-    --type-photography: #3038d0;  /* bright indigo */
-    --type-note:        #6a6360;  /* warm grey */
-}
-
-@media (prefers-color-scheme: light) {
-    :root[data-palette="voltage"][data-theme="auto"] {
-        /* Auto-light — Voltage light */
-        --bg: #faf8f6;
-        --bg-tint: #efeae7;
-        --text: #2c2828;
-        --text-heading: #1a1919;
-        --text-muted: #8a8482;
-        --text-body: #2c2828;
-        --accent: #d62b28;
-        --accent-hover: #b01f1c;
-        --border: #d8d0cc;
-        --border-light: #e8e2df;
-        --code-bg: rgba(0, 0, 0, 0.04);
-        --hover-bg: rgba(214, 43, 40, 0.08);
-        --nav-text: #7a7270;
-        --footer-dim: #c4bbb6;
-        --footer-text: #2c2828;
-
-        --type-post:        #d62b28;
-        --type-essay:       #b86a08;
-        --type-link:        #0e8b9c;
-        --type-micro:       #9a2fc0;
-        --type-quote:       #008f5a;
-        --type-music:       #d61c6e;
-        --type-photography: #3038d0;
-        --type-note:        #6a6360;
-    }
 }
 
 /* --- Base --- */
 
 body {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     background: var(--bg);
     color: var(--text);
     line-height: 1.8;
@@ -228,7 +164,7 @@ hr {
 .site-banner {
     background: var(--bg-tint);
     border-bottom: 1px solid var(--border-light);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: var(--fs-meta);
     color: var(--text);
     line-height: 1.6;
@@ -320,7 +256,7 @@ hr {
     background: none;
     border: none;
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: var(--fs-meta);
     cursor: pointer;
     padding: 0.15rem 0.3rem;
@@ -333,6 +269,62 @@ hr {
 
 /* --- Homepage Posts --- */
 
+.featured-project {
+    margin: 1.5rem 0;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    align-self: start;
+}
+
+.featured-project-label {
+    color: var(--text-body);
+    font-size: var(--fs-meta);
+    margin-bottom: 0.5rem;
+}
+
+.featured-project h2 {
+    color: var(--text-heading);
+    font-size: var(--fs-heading);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.featured-project img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+}
+
+.featured-project-description {
+    font-family: var(--font-reading);
+    font-size: var(--fs-body);
+    color: var(--text-body);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+.featured-project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    font-size: var(--fs-meta);
+}
+
+.featured-project-links a {
+    padding: 0.4rem 0;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.featured-project-links a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+
 .post-entry {
     --type-accent: var(--accent);
     margin: 1.5rem 0;
@@ -344,20 +336,14 @@ hr {
     padding-top: 0.5rem;
 }
 
-[data-type="post"],        [data-page-type="post"]        { --type-accent: var(--type-post); }
-[data-type="essay"],       [data-page-type="essay"]       { --type-accent: var(--type-essay); }
-[data-type="link"],        [data-page-type="link"]        { --type-accent: var(--type-link); }
-[data-type="micro"],       [data-page-type="micro"]       { --type-accent: var(--type-micro); }
-[data-type="quote"],       [data-page-type="quote"]       { --type-accent: var(--type-quote); }
-[data-type="music"],       [data-page-type="music"]       { --type-accent: var(--type-music); }
-[data-type="photography"], [data-page-type="photography"] { --type-accent: var(--type-photography); }
-[data-type="note"],        [data-page-type="note"]        { --type-accent: var(--type-note); }
-
-/* Rebind the global accent to the page's type accent. */
-[data-page-type] {
-    --accent: var(--type-accent);
-    --accent-hover: color-mix(in srgb, var(--type-accent) 75%, white);
-}
+[data-type="post"],        [data-page-type="post"]        { --type-accent: var(--type-post); --type-ink: var(--type-post-ink); }
+[data-type="essay"],       [data-page-type="essay"]       { --type-accent: var(--type-essay); --type-ink: var(--type-essay-ink); }
+[data-type="link"],        [data-page-type="link"]        { --type-accent: var(--type-link); --type-ink: var(--type-link-ink); }
+[data-type="micro"],       [data-page-type="micro"]       { --type-accent: var(--type-micro); --type-ink: var(--type-micro-ink); }
+[data-type="quote"],       [data-page-type="quote"]       { --type-accent: var(--type-quote); --type-ink: var(--type-quote-ink); }
+[data-type="music"],       [data-page-type="music"]       { --type-accent: var(--type-music); --type-ink: var(--type-music-ink); }
+[data-type="photography"], [data-page-type="photography"] { --type-accent: var(--type-photography); --type-ink: var(--type-photography-ink); }
+[data-type="note"],        [data-page-type="note"]        { --type-accent: var(--type-note); --type-ink: var(--type-note-ink); }
 
 .post-entry .entry-date {
     font-size: var(--fs-meta);
@@ -370,7 +356,7 @@ hr {
 .post-entry .entry-date .type { color: var(--type-accent); }
 
 .post-entry h2 {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: 1.9rem;
     font-weight: 700;
     line-height: 1.1;
@@ -383,7 +369,7 @@ hr {
 .post-entry h2 a:hover { color: var(--type-accent); }
 
 .post-entry .entry-excerpt {
-    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-family: var(--font-reading);
     font-size: var(--fs-body);
     color: var(--text-body);
     line-height: 1.7;
@@ -536,7 +522,7 @@ article h1,
 article h1.p-name,
 #title,
 .page-title {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: 2.8rem;
     font-weight: 700;
     color: var(--text-heading);
@@ -580,7 +566,7 @@ article[data-type] .post-meta .type:hover {
 
 .post-meta .post-number {
     display: inline-block;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: 0.7rem;
     color: var(--bg);
     background: var(--type-accent, var(--accent));
@@ -605,7 +591,7 @@ article[data-type] .post-meta .type:hover {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: 0.78rem;
 }
 
@@ -628,7 +614,7 @@ a.post-tag:hover {
     display: inline-flex;
     flex-wrap: wrap;
     gap: 0.3rem;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: 0.7rem;
     vertical-align: middle;
 }
@@ -650,12 +636,12 @@ a.post-tag:hover {
 .content,
 .e-content,
 .post-body {
-    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-family: var(--font-reading);
     font-weight: 400;
-    font-size: 1.15rem;
-    line-height: 1.65;
+    font-size: var(--fs-body);
+    line-height: 1.8;
     color: var(--text-body);
-    max-width: 72ch;
+    max-width: 65ch;
 }
 
 .content strong,
@@ -673,7 +659,7 @@ a.post-tag:hover {
 .content h2,
 .e-content h2,
 .post-body h2 {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: 1.5rem;
     font-weight: 700;
     color: var(--type-accent, var(--accent));
@@ -686,7 +672,7 @@ a.post-tag:hover {
 .content h3,
 .e-content h3,
 .post-body h3 {
-    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-family: var(--font-reading);
     font-size: 1.2rem;
     font-style: italic;
     font-weight: 500;
@@ -699,7 +685,7 @@ a.post-tag:hover {
 .content h4,
 .e-content h4,
 .post-body h4 {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: 0.85rem;
     font-weight: 500;
     text-transform: uppercase;
@@ -763,7 +749,7 @@ blockquote p:last-child { margin-bottom: 0; }
 
 /* Code */
 code {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: var(--fs-ui);
     background: var(--code-bg);
     padding: 2px 6px;
@@ -832,7 +818,7 @@ td {
 }
 
 .toc-content {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: var(--fs-ui);
 }
 
@@ -849,7 +835,7 @@ td {
     margin-top: 2.5rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--border-light);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: var(--fs-meta);
 }
 
@@ -874,7 +860,7 @@ td {
 
 .archive-list h3,
 h3.archive-month-header {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: var(--fs-ui);
     font-weight: 500;
     color: var(--accent);
@@ -932,7 +918,7 @@ input[type="url"] {
     padding: 0.75rem;
     border: 1px solid var(--border-light);
     border-radius: 3px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: var(--fs-ui);
     margin-bottom: 1rem;
     background: var(--code-bg);
@@ -948,7 +934,7 @@ button.submit-btn {
     color: var(--bg);
     border: 1px solid var(--accent);
     border-radius: 3px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: var(--fs-meta);
     cursor: pointer;
     transition: all 0.15s;
@@ -977,7 +963,7 @@ button.submit-btn:hover {
 
 .transmit-label {
     display: block;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: var(--fs-meta);
     text-transform: uppercase;
     color: var(--accent);
@@ -987,7 +973,7 @@ button.submit-btn:hover {
 
 .transmit-hint {
     margin: 0;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: var(--fs-meta);
     color: var(--text-muted);
 }
@@ -999,7 +985,7 @@ button.submit-btn:hover {
 
 .transmit-field > span {
     display: block;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: var(--fs-meta);
     color: var(--text-muted);
     margin-bottom: 0.3rem;
@@ -1029,7 +1015,7 @@ button.submit-btn:hover {
     border: 1px solid var(--border-light) !important;
     padding: 0.4rem 0.8rem !important;
     color: var(--text) !important;
-    font-family: 'JetBrains Mono', monospace !important;
+    font-family: var(--font-ui) !important;
     font-size: var(--fs-meta) !important;
     cursor: pointer !important;
     transition: all 0.15s !important;
@@ -1090,7 +1076,7 @@ button.submit-btn:hover {
 }
 
 .project-description {
-    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-family: var(--font-reading);
     font-size: var(--fs-body);
     color: var(--text-body);
     line-height: 1.6;
@@ -1185,6 +1171,23 @@ button.submit-btn:hover {
     margin-bottom: 1.5rem;
 }
 
+.music-player {
+    margin: 2rem 0;
+    max-width: 660px;
+}
+
+.music-player iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+}
+
+.music-player iframe:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
 .music-link {
     display: inline-block;
     padding: 0.5rem 1.25rem;
@@ -1192,7 +1195,7 @@ button.submit-btn:hover {
     border: 1px solid var(--accent);
     border-radius: 3px;
     color: var(--accent);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-ui);
     font-size: var(--fs-meta);
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -1246,7 +1249,7 @@ button.submit-btn:hover {
     .content,
     .e-content,
     .post-body {
-        font-size: 1.05rem;
+        font-size: 1.125rem;
     }
 
     .content h2,

@@ -1,0 +1,6 @@
+{% if homepage.photo %}
+<figure class="rail-photo">
+    <a class="gallery-mount" href="{{ homepage.photo.url }}"><img src="{{ homepage.photo.src }}" width="{{ homepage.photo.width }}" height="{{ homepage.photo.height }}" alt="{{ homepage.photo.alt }}" loading="lazy"></a>
+    <figcaption>Through the camera / {{ homepage.photo.caption }}<a href="/photography/">More photographs ↗</a></figcaption>
+</figure>
+{% endif %}

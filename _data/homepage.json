@@ -17,5 +17,17 @@
   "music": {
     "playlistId": "62EeTXJDudq0Xm2IYzazjW",
     "label": "Currently Listening"
+  },
+  "mainProjects": [
+    "Miniroll",
+    "Text Shot"
+  ],
+  "photo": {
+    "src": "/posts/2025/01/reed-flute-scenic-area-web.jpeg",
+    "url": "/photo/reed-flute-scenic-area/",
+    "alt": "Karst hills and boats reflected in a lake in Guilin, China.",
+    "caption": "China, October 2024",
+    "width": 1024,
+    "height": 1536
   }
 }

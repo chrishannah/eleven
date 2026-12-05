@@ -7,16 +7,16 @@
     <link rel="canonical" href="{{ site.url }}{{ page.url }}">
     <meta name="keywords" content="code,blog,programmer,developer,tech,story,essay,thought,web"/>
 
-    <meta name="theme-color" content="#1a1b26">
+    <meta name="theme-color" content="#faf8f3">
     <meta name="fediverse:creator" content="@chrishannah@hachyderm.io"/>
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
 
     <style>
+        {% include "../../assets/css/fonts.css" %}
         {% include "../../assets/css/steno.css" %}
+        {% include "../../assets/css/editorial.css" %}
     </style>
 
     <link rel="me" href="https://micro.blog/ChrisHannah"/>
@@ -42,30 +42,11 @@
 
     <title>{{ title or site.title }}</title>
 
-    <!-- Prevent flash of wrong theme -->
-    <script>
-        (function() {
-            var theme = localStorage.getItem('theme-preference') || 'auto';
-            document.documentElement.setAttribute('data-theme', theme);
-            document.documentElement.setAttribute('data-palette', localStorage.getItem('palette-preference') || 'voltage');
-            {% if instagram.colorPalette %}
-            window.__colorPalette = {{ instagram.colorPalette | dump | safe }};
-            {% endif %}
-            if (window.__colorPalette && localStorage.getItem('dynamic-colors') === 'on') {
-                var p = window.__colorPalette;
-                var s = document.documentElement.style;
-                if (p.mutedLight) { s.setProperty('--text', 'rgb(' + p.mutedLight + ')'); s.setProperty('--text-heading', 'rgb(' + p.mutedLight + ')'); }
-                if (p.mutedDark) { s.setProperty('--text-muted', 'rgb(' + p.mutedDark + ')'); s.setProperty('--footer-dim', 'rgb(' + p.mutedDark + ')'); }
-                if (p.muted) { s.setProperty('--text-body', 'rgb(' + p.muted + ')'); s.setProperty('--nav-text', 'rgb(' + p.muted + ')'); s.setProperty('--footer-text', 'rgb(' + p.muted + ')'); }
-                if (p.vibrant) { s.setProperty('--accent', 'rgb(' + p.vibrant + ')'); s.setProperty('--accent-hover', 'rgb(' + p.vibrant + ')'); s.setProperty('--hover-bg', 'rgba(' + p.vibrant + ',0.1)'); }
-                if (p.vibrantDark) { s.setProperty('--border', 'rgba(' + p.vibrantDark + ',0.3)'); s.setProperty('--border-light', 'rgba(' + p.vibrantDark + ',0.15)'); s.setProperty('--code-bg', 'rgba(' + p.vibrantDark + ',0.08)'); }
-            }
-        })();
-    </script>
+{% include "partials/editorial/theme-head.njk" %}
 </head>
 {% set bodyType = pageType %}
 {% if not bodyType and tags %}
-    {% if 'essay' in tags %}{% set bodyType = "essay" %}
+    {% if 'essay' in tags and 'link' not in tags %}{% set bodyType = "essay" %}
     {% elif 'link' in tags %}{% set bodyType = "link" %}
     {% elif 'micro' in tags %}{% set bodyType = "micro" %}
     {% elif 'photography' in tags %}{% set bodyType = "photography" %}
@@ -76,31 +57,24 @@
     {% endif %}
 {% endif %}
 <body{% if bodyType %} data-page-type="{{ bodyType }}"{% endif %}>
-    {% include "partials/notification.njk" %}
-    <header class="site-header">
-        <div class="site-header-inner">
-            <h1><a href="/">{{ site.title }}</a></h1>
-            <div class="tagline">{{ homepage.tagline }}</div>
-            <nav class="site-nav">
-                <a href="/">Home</a>
-                <a href="/archive/">Archive</a>
-                <a href="/projects/">Projects</a>
-                <a href="/about/">About</a>
-                <a href="/subscribe/">Subscribe</a>
-                <a href="https://chrishannah.dev" target="_blank" rel="noopener">Development</a>
-            </nav>
-        </div>
-    </header>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="site-shell">
+        {% include "partials/editorial/rail.njk" %}
+        <div class="site-main">
 
-    <div class="page-content">
-        <main>
+    <div class="page-content{% if pagination.pageNumber == 0 %} page-content--home{% endif %}">
+        <main id="main-content" tabindex="-1">
             {% if title %}<h1 class="page-title">{{ title }}</h1>{% endif %}
             {{ content | safe }}
         </main>
     </div>
 
-    {% include "partials/steno/footer.njk" %}
 
-    <script src="/js/theme.js"></script>
+    {% include "partials/steno/footer.njk" %}
+        </div>
+    </div>
+
+    <script src="/js/theme.js?v=editorial-3"></script>
+{% if prototypeStyles.enabled and pagination.pageNumber == 0 %}{% include "prototypes/home-styles.njk" %}{% endif %}
 </body>
 </html>

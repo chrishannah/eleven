@@ -13,4 +13,22 @@ permalink: "{{ pagination.pageNumber | getBlogPermalinkSuffixFromPageNum }}"
 eleventyExcludeFromCollections: true
 ---
 
+{% set previewEntries = true %}
+{% if pagination.pageNumber == 0 %}
+<div class="home-layout">
+    <section class="home-blog" aria-labelledby="latest-writing">
+        <h1 class="home-section-heading" id="latest-writing">Latest writing</h1>
+        {% set homeSummaries = true %}
+        {% set displayPosts = posts %}
+        {% include "partials/post-entries.njk" %}
+        <nav class="home-more" aria-label="More writing">
+            <a href="/archive/">Browse all writing</a>
+            <a href="/micro/">Quick posts</a>
+            <a href="/photography/">Photography</a>
+            <a href="/feed/">RSS</a>
+        </nav>
+    </section>
+</div>
+{% else %}
 {% include "partials/post-entries.njk" %}
+{% endif %}

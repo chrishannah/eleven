@@ -1,0 +1,15 @@
+<aside class="site-rail" aria-label="About Chris and site navigation">
+    <header class="site-identity">
+        <a class="wordmark" href="/">Chris Hannah<span aria-hidden="true">.</span></a>
+        <p class="tagline">{{ homepage.tagline }}</p>
+        <nav class="rail-nav desktop-nav" aria-label="Main navigation">{% include "partials/editorial/nav-links.njk" %}</nav>
+        <details class="compact-nav">
+            <summary>Menu <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12"/></svg></summary>
+            <nav class="compact-nav-links" aria-label="Main navigation">
+                {% include "partials/editorial/nav-links.njk" %}
+                <div class="compact-elsewhere">{% for website in external %}<a href="{{ website.url }}">{{ website.name }} ↗</a>{% endfor %}<a href="/uses/">Tools I use</a></div>
+            </nav>
+        </details>
+    </header>
+    <div class="rail-details">{% include "partials/editorial/photo.njk" %}{% include "partials/editorial/elsewhere.njk" %}</div>
+</aside>

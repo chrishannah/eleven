@@ -1,0 +1,12 @@
+{
+  "name": "Text Case",
+  "description": "Clean up a list, fix a headline, or combine the text edits you repeat into a flow. My app for iPhone, iPad and Mac, with a story about bringing it back to life.",
+  "image": {
+    "src": "/posts/2026/11/editor.png",
+    "alt": "Text Case’s flow editor with text previews and a list of formatting steps.",
+    "width": 2048,
+    "height": 1896
+  },
+  "tryUrl": "https://textcase.app/",
+  "storyUrl": "/text-case-is-alive-again/"
+}

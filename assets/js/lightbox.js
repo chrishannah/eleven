@@ -1,6 +1,6 @@
 function initLightbox() {
     // Add click listeners to all images except profile images and icons
-    const images = document.querySelectorAll('img:not(.u-photo):not([width="24"]):not([height="24"]), img.hero');
+    const images = document.querySelectorAll('.page-content article img:not(.u-photo):not(.project-icon):not([width="24"]):not([height="24"])');
 
     // Single keydown handler for all lightboxes
     function handleEscapeKey(e) {

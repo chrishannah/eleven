@@ -1,0 +1,5 @@
+<nav class="rail-elsewhere" aria-label="Elsewhere">
+    <h2>Elsewhere</h2>
+    {% for website in external %}<a href="{{ website.url }}">{{ website.name }} ↗</a>{% endfor %}
+    <a href="/uses/">Tools I use →</a>
+</nav>
