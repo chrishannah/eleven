@@ -4,7 +4,6 @@ date: 2026-11-14
 layout: layouts/post
 permalink: text-case-is-alive-again/
 tags: ["post", "App"]
-draft: true
 ---
 
 On the very last day of 2025, I wrote a post here with [my plans for the upcoming year](https://chrishannah.me/2026). When I talked about projects, I had two goals, the first being:
