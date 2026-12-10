@@ -43,7 +43,7 @@ Music post pages derive an optional official player from the existing `musicUrl`
 
 `partials/home-sidebar.njk` renders the homepage project margin. Its DOM position is after the first post; CSS places it in the right column above 1100px and hides the project margin at smaller widths. Text Case is configured in `_data/featuredProject.json`, and other featured project names resolve from `homepage.mainProjects` against `projects.json`.
 
-`partials/editorial/rail.njk` is shared by both layouts. The mounted photograph and its caption/link are configured in `homepage.photo`; Below 760px, the rail becomes a compact masthead with a native details/summary Menu. Its photo and elsewhere blocks are hidden rather than stacked into the reading flow; external writing sites are available in the menu. Navigation links are shared through `nav-links.njk`. Individual post pages retain a single reading column. The gallery mount links to the photo page; lightbox handling is scoped to article images.
+`partials/editorial/rail.njk` is shared by both layouts. The mounted photograph and its caption/link are configured in `homepage.photo`; at 640px and below, the rail becomes a compact masthead with a native details/summary Menu for phone-sized and split-screen windows. Its photo and elsewhere blocks are hidden rather than stacked into the reading flow; external writing sites are available in the menu. Wider windows retain the navigation/photo rail, so an opened foldable acts as a small tablet in both orientations. The rail is 128px from 641–800px and 150px from 801–1000px, with reduced gutters and smaller typography to preserve reading space. Navigation links are shared through `nav-links.njk`. Individual post pages retain a single reading column. The gallery mount links to the photo page; lightbox handling is scoped to article images.
 
 ### Local homepage style exploration
 
@@ -79,7 +79,7 @@ Music post pages derive an optional official player from the existing `musicUrl`
 
 ### Fonts
 
-Font roles use `--font-ui`, `--font-reading` and `--font-mono`. Both UI and prose use local Inter from `static/fonts/`; code uses system monospace. Article prose is 20px on desktop and 18px on phones, with a 65ch maximum measure.
+Font roles use `--font-ui`, `--font-reading` and `--font-mono`. Both UI and prose use local Inter from `static/fonts/`; code uses system monospace. Article prose is 20px on desktop, with a 65ch maximum measure. At 1000px and below, prose scales from 17–19px and index previews from 16–18px, with tighter headings and spacing. Shared CSS sets text-size-adjust to 100% to keep mobile text sizing consistent across orientation changes; the viewport meta tag permits user zoom.
 
 ### Content Structure
 

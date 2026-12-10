@@ -1,4 +1,6 @@
 /* Shared production layout, adapted from the approved direction 11. */
+/* Keep mobile Safari's text scale stable when rotating or opening a foldable. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { font-size: 16px; }
 a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--type-photography-ink); outline-offset: 4px; }
 .skip-link { position: absolute; top: -100px; left: 20px; z-index: 1000; padding: 10px 18px; background: var(--bg); }
@@ -89,15 +91,40 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
     .home-blog > .home-sidebar { display: none; }
     .page-content--home { max-width: 720px; }
 }
-/* On narrow screens, the rail becomes a compact masthead and native menu. */
-@media (max-width: 760px) {
-    .site-shell { display: block; padding: 24px; max-width: 768px; }
-    .site-identity { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: center; padding-bottom: 26px; margin-bottom: 30px; border-bottom: 1px solid var(--border); }
-    .wordmark { max-width: none; font-size: clamp(24px, 5.8vw, 30px); }
+/* Smaller windows keep lighter typography, including when the rail is visible. */
+@media (max-width: 1000px) {
+    .site-shell { grid-template-columns: 150px minmax(0, 1fr); gap: 28px; padding: clamp(1.125rem, 3.2vw, 2rem); }
+    .wordmark { font-size: 28px; }
+    .post-entry, .home-blog .post-entry { margin: 0 0 24px; padding: 0 0 20px 16px; }
+    .post-entry h2, .home-blog .post-entry h2 { font-size: clamp(1.4375rem, 1.1875rem + 1vw, 1.75rem); line-height: 1.2; overflow-wrap: anywhere; }
+    .content, .e-content, .post-body { font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem); line-height: 1.7; }
+    .post-entry .entry-excerpt, .home-blog .entry-excerpt { font-size: clamp(1rem, 0.94rem + 0.3vw, 1.125rem); line-height: 1.7; }
+    article h1, article h1.p-name, #title, .page-title { font-size: clamp(1.625rem, 1.15rem + 2vw, 2rem); overflow-wrap: anywhere; }
+    .content h2, .e-content h2, .post-body h2 { font-size: 1.3em; }
+    .content h3, .e-content h3, .post-body h3 { font-size: 1.1em; }
+    .content p, .e-content p { margin-bottom: 1.1em; }
+    .page-content > main > article[data-type] > h1 { padding-top: 16px; }
+    blockquote { padding: 1rem; }
+    .footer-bottom { gap: 22px; }
+    .appearance-picker { flex-basis: 100%; }
+}
+/* Small tablets keep the rail without giving up too much reading space. */
+@media (min-width: 641px) and (max-width: 800px) {
+    .site-shell { grid-template-columns: 128px minmax(0, 1fr); gap: 22px; }
+    .wordmark { font-size: 26px; }
+    .site-identity .tagline { font-size: 13px; }
+    .gallery-mount { padding: 10px; }
+}
+/* Phone-sized and split-screen windows use the compact masthead and menu. */
+@media (max-width: 640px) {
+    .site-shell { display: block; padding: clamp(1.125rem, 3.2vw, 2rem); max-width: 800px; }
+    .site-main { max-width: 720px; margin-inline: auto; }
+    .site-identity { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: center; padding-bottom: 16px; margin-bottom: 22px; border-bottom: 1px solid var(--border); }
+    .wordmark { max-width: none; font-size: clamp(1.5rem, 1.25rem + 1vw, 1.75rem); }
     .site-identity .tagline { max-width: none; margin-top: 8px; font-size: 13px; grid-column: 1; }
     .desktop-nav, .rail-details { display: none; }
     .compact-nav { display: block; grid-column: 2; grid-row: 1 / span 2; align-self: center; }
-    .compact-nav summary { display: flex; gap: 8px; align-items: center; list-style: none; border: 1px solid var(--border); border-radius: 999px; padding: 9px 12px; font-size: 12px; cursor: pointer; background: var(--bg); }
+    .compact-nav summary { display: flex; gap: 8px; align-items: center; min-height: 44px; list-style: none; border: 1px solid var(--border); border-radius: 999px; padding: 9px 12px; font-size: 12px; cursor: pointer; background: var(--bg); }
     .compact-nav summary::-webkit-details-marker { display: none; }
     .compact-nav summary::marker { content: ''; }
     .compact-nav summary svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
@@ -107,13 +134,7 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
     .compact-nav-links a { display: block; padding: 10px 14px; border-radius: 7px; color: var(--text-body); font-size: 14px; }
     .compact-elsewhere { border-top: 1px solid var(--border); margin-top: 5px; padding-top: 5px; }
     .compact-nav-links a:hover, .compact-nav-links a[aria-current] { background: var(--hover-bg); color: var(--accent); }
-    .home-blog .post-entry h2 { font-size: 27px; }
-    .home-blog .entry-excerpt { font-size: 17px; }
-    .content, .e-content, .post-body { font-size: 18px; }
-    .footer-bottom { gap: 22px; }
-    .appearance-picker { flex-basis: 100%; }
 }
 @media (max-width: 380px) {
-    .site-shell { padding: 22px 18px; }
     .compact-nav summary { padding: 8px 10px; gap: 6px; }
 }
