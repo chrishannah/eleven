@@ -8,12 +8,10 @@ const room = (() => {
       return sunlight.current.theme === 'light' ? 'Summer breeze' : 'Summer night'
     },
   }
+  const defaults = { master: 0.62, outside: 0.8, keys: 0, typingLevel: 0.52, vinyl: 0 }
   const state = {
     weather: 'rain',
-    master: 0.62,
-    outside: 0.8,
-    keys: 0.32,
-    vinyl: 0,
+    ...defaults,
     lamp: true,
     motion: !reduced.matches,
   }
@@ -24,6 +22,11 @@ const room = (() => {
     for (const name of ['master', 'outside', 'keys', 'vinyl']) {
       if (typeof saved[name] === 'number' && saved[name] >= 0 && saved[name] <= 1) state[name] = saved[name]
     }
+    // The old mix included 32% typing even when only the weather had been changed.
+    if (saved.typingLevel === undefined && saved.keys === 0.32) state.keys = 0
+    if (typeof saved.typingLevel === 'number' && saved.typingLevel > 0 && saved.typingLevel <= 1)
+      state.typingLevel = saved.typingLevel
+    if (state.keys) state.typingLevel = state.keys
     if (typeof saved.lamp === 'boolean') state.lamp = saved.lamp
     if (saved.motion === false) state.motion = false
   } catch {}
@@ -53,6 +56,8 @@ const room = (() => {
     if (mode === 'clear' && sunlight.current.theme === 'light') return appearance.sunIcon('day')
     const cloud = `<path fill="#aaa2f6" d="M3 9h3V6h3V4h7v2h3v3h3v6H2v-4h1z"/><path fill="#e5deff" d="M3 9h3V6h3V4h7v2h3v3h-3V7h-5v2H8v2H5v2H3z"/><path d="M5 14h16" stroke="#7774d0" stroke-width="2"/>`
     const art = {
+      typing:
+        '<path fill="#9384d7" d="M1 6h22v13H1z"/><path fill="#d6c1ff" d="M1 5h22v12H1z"/><path fill="#453a72" d="M3 7h3v2H3zm5 0h3v2H8zm5 0h3v2h-3zm5 0h3v2h-3zM3 11h3v2H3zm5 0h3v2H8zm5 0h3v2h-3zm5 0h3v2h-3zM7 14h10v2H7z"/><path fill="#48c4a6" d="M18 14h3v2h-3z"/>',
       rain: cloud + '<path stroke="#8ddaff" stroke-width="2" d="M7 17v3H5v3m7-7v3h-2v3m8-5v3h-2v3"/>',
       snow: cloud + '<path fill="#f2faff" d="M4 17h3v3H4zm6 3h3v3h-3zm6-3h3v3h-3z"/>',
       clear:
@@ -96,10 +101,12 @@ const room = (() => {
   document.body.append(floating, pop, live)
   const slider = (id, name) =>
     `<label class="mix-row" for="mix-${id}"><span data-label="${id}">${name}</span><input id="mix-${id}" type="range" data-level="${id}" min="0" max="100" value="${Math.round(state[id] * 100)}"><output aria-hidden="true">${Math.round(state[id] * 100)}</output></label>`
-  pop.innerHTML = `<section id="sky-options" role="group" aria-label="Weather">
+  pop.innerHTML = `<section id="sky-options" role="group" aria-label="Room sounds">
     ${Object.entries(weather)
       .map(([id, name]) => `<button data-weather="${id}">${sprite(id)}${name}${glyph('check', 17)}</button>`)
       .join('')}
+    <div class="mix-divider"></div>
+    <button type="button" data-typing class="toggle" role="switch">${sprite('typing')}Typing<span></span></button>
   </section><section id="room-mix" role="group" aria-label="Room settings">
   <div class="mix-top"><h2>Room settings</h2><button data-close-mix aria-label="Close settings">${icon('close')}</button></div>
   ${slider('master', 'Volume')}
@@ -135,21 +142,26 @@ const room = (() => {
     play.title = text + ' (M)'
     play.innerHTML = glyph(playing ? 'pause' : 'play', 18)
     controls.classList.toggle('playing', playing)
-    sky.innerHTML = sprite(state.weather) + '<span>' + weather[state.weather] + '</span>' + glyph('v', 15)
-    sky.setAttribute('aria-label', 'Change weather, currently ' + weather[state.weather])
+    const outside = {
+      rain: 'Rain',
+      snow: 'Snow',
+      clear: sunlight.current.theme === 'light' ? 'Breeze' : 'Night air',
+    }[state.weather]
+    const typing = state.keys > 0
+    const label = typing ? (state.outside ? outside + ' + typing' : 'Typing') : weather[state.weather]
+    sky.innerHTML =
+      sprite(typing && !state.outside ? 'typing' : state.weather) + '<span>' + label + '</span>' + glyph('v', 15)
+    sky.setAttribute('aria-label', 'Room sounds, ' + label)
+    find('[data-typing]').setAttribute('aria-checked', typing)
     const full = cinema ? 'Back to blog' : 'Expand room'
     theatre.setAttribute('aria-label', full)
     theatre.title = full + ' (F)'
     theatre.innerHTML = glyph(cinema ? 'small' : 'expand', 19)
     find('[data-starting]').innerHTML = play.innerHTML + (playing ? 'Pause' : 'Play sounds')
-    find('[data-label=outside]').textContent = {
-      rain: 'Rain',
-      snow: 'Wind',
-      clear: sunlight.current.theme === 'light' ? 'Breeze' : 'Night air',
-    }[state.weather]
+    find('[data-label=outside]').textContent = outside
     find('[data-light]').setAttribute('aria-checked', state.lamp)
     find('[data-motion]').setAttribute('aria-checked', state.motion)
-    for (const b of options.querySelectorAll('button'))
+    for (const b of options.querySelectorAll('[data-weather]'))
       b.setAttribute('aria-pressed', b.dataset.weather === state.weather)
     for (const input of pop.querySelectorAll('input')) {
       input.value = Math.round(state[input.dataset.level] * 100)
@@ -384,13 +396,18 @@ const room = (() => {
       selectWeather(list[(list.indexOf(state.weather) + 1) % list.length])
     }
     if ('switchLamp' in d || 'light' in d) light()
+    if ('typing' in d) {
+      if (state.keys) state.typingLevel = state.keys
+      state.keys = state.keys ? 0 : state.typingLevel
+      sync(false)
+    }
     if ('motion' in d) {
       state.motion = !state.motion
       sync()
       wake()
     }
     if ('defaults' in d) {
-      Object.assign(state, { master: 0.62, outside: 0.8, keys: 0.32, vinyl: 0 })
+      Object.assign(state, defaults)
       sync(false)
     }
     if ('explore' in d || 'log' in d || 'random' in d) tap('key')
@@ -413,6 +430,13 @@ const room = (() => {
       sync(false)
     }
   })
+  // Remember the last settled volume, not the intermediate steps of a drag to zero.
+  find('#mix-keys').onchange = () => {
+    if (state.keys) {
+      state.typingLevel = state.keys
+      save()
+    }
+  }
   find('#sleep').onchange = timer
   function stepFocus(e) {
     if (e.key !== 'Tab' || !panel) return

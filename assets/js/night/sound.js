@@ -11,10 +11,13 @@
     turn = 0,
     ticking,
     quiet,
-    phrase = 0,
+    words = 0,
+    letters = 0,
+    pace = 0,
     chord = 0
-  let mix = { weather: 'rain', master: 0.62, outside: 0.8, keys: 0.32, vinyl: 0 }
+  let mix = { weather: 'rain', master: 0.62, outside: 0.8, keys: 0, vinyl: 0 }
   const due = {}
+  const pendingKeys = new Map()
 
   function gain(to, initial = 0) {
     const node = ctx.createGain()
@@ -297,24 +300,48 @@
     weatherBeds()
     clicks = makeClicks()
     makeRecord()
-    due.keys = ctx.currentTime + 0.76
     due.traffic = ctx.currentTime + 3
     due.call = ctx.currentTime + 1.8
   }
 
-  function key(bus, when, vol) {
-    const space = Math.random() < 0.15
+  function key(when, vol, space = false) {
     const index = space ? 54 : Math.floor(rand(0, 50))
     const pan = space ? 0.08 : ((index % 12) - 5) * 0.043
-    play(space ? clicks.taps[6] : pick(clicks.taps), bus, when, vol, pan, rand(0.92, 1.08))
-    const token = turn
-    setTimeout(
+    const src = play(clicks.taps[space ? 6 : index % 6], keys, when, vol, pan, rand(0.92, 1.08))
+    const timer = setTimeout(
       () => {
-        if (token !== turn || !on || !mix.master || (bus === keys && !mix.keys)) return
+        pendingKeys.delete(src)
+        if (!on || !mix.master || !mix.keys) return
         window.dispatchEvent(new CustomEvent('room-key', { detail: { index } }))
       },
       1000 * (when - ctx.currentTime + (ctx.baseLatency || 0.01)),
     )
+    pendingKeys.set(src, { timer, when })
+  }
+  // Drop future strokes on mute or pause. Let strikes already sounding fade naturally.
+  function clearTyping() {
+    for (const [src, { timer, when }] of pendingKeys) {
+      clearTimeout(timer)
+      if (when > ctx.currentTime) src.stop()
+    }
+    pendingKeys.clear()
+    words = letters = 0
+    delete due.keys
+  }
+  // A few words at a time. Keep the deeper space bar between words and
+  // leave longer pauses between thoughts, with a new pace for each phrase.
+  function type(t) {
+    if (!words) {
+      words = Math.floor(rand(2, 7))
+      pace = rand(0.105, 0.176)
+    }
+    if (!letters) letters = Math.floor(rand(2, 9))
+    key(t, rand(0.28, 0.48))
+    if (--letters) return pace * rand(0.64, 1.38)
+    if (!--words) return rand(1.15, 4.8)
+    const gap = pace * rand(0.75, 1.18)
+    key(t + gap, rand(0.3, 0.44), true)
+    return gap + rand(0.13, 0.39)
   }
   function schedule() {
     const now = ctx.currentTime
@@ -339,13 +366,7 @@
         return rand(13, 31)
       })
     }
-    if (mix.keys)
-      fill('keys', (t) => {
-        if (!phrase) phrase = Math.floor(rand(3, 19))
-        key(keys, t, rand(0.25, 0.49))
-        if (!--phrase) return rand(1.4, 6.9)
-        return Math.random() < 0.18 ? rand(0.28, 0.49) : rand(0.095, 0.212)
-      })
+    if (mix.keys) fill('keys', type)
     if (mix.vinyl)
       fill('piano', (t) => {
         piano(t)
@@ -353,12 +374,15 @@
       })
   }
   function update(state = {}) {
+    const wasTyping = mix.keys && mix.master
     const changed = state.weather !== undefined && mix.weather !== state.weather
     if (['rain', 'snow', 'clear'].includes(state.weather)) mix.weather = state.weather
     for (const name of ['master', 'outside', 'keys', 'vinyl']) {
       if (name in state) mix[name] = level(state[name])
     }
     if (!on || !master) return
+    if (wasTyping && !(mix.keys && mix.master)) clearTyping()
+    if (!wasTyping && mix.keys && mix.master) due.keys = ctx.currentTime + 0.09
     fade(master, mix.master)
     fade(keys, mix.keys)
     fade(vinyl, mix.vinyl, 0.11)
@@ -380,6 +404,7 @@
       on = true
       update(state)
       if (!wasPlaying) {
+        due.keys = ctx.currentTime + 0.24
         master.gain.cancelScheduledValues(ctx.currentTime)
         master.gain.setTargetAtTime(mix.master, ctx.currentTime, 0.23)
       }
@@ -396,6 +421,7 @@
     on = false
     clearInterval(ticking)
     clearTimeout(quiet)
+    clearTyping()
     if (!ctx) return
     if (master) fade(master, 0, 0.041)
     quiet = setTimeout(() => {
@@ -405,7 +431,7 @@
   function tap(type) {
     if (!on || !mix.master || ctx.state !== 'running') return
     const when = ctx.currentTime + 0.003
-    if (type === 'key') key(gestures, when, 0.76)
+    if (type === 'key' && mix.keys) key(when, 0.5)
     else if (['switch', 'page', 'shutter'].includes(type)) {
       play(clicks[type], gestures, when, 0.8, rand(-0.16, 0.16), rand(0.91, 1.08))
     }
@@ -415,9 +441,10 @@
     on = false
     clearInterval(ticking)
     clearTimeout(quiet)
+    clearTyping()
     if (ctx && ctx.state !== 'closed') ctx.close().catch(() => {})
     for (const key in due) delete due[key]
-    phrase = chord = 0
+    chord = 0
     ctx = master = keys = gestures = vinyl = outside = room = noise = droplets = clicks = pianoWave = null
   }
   window.roomSound = { start, stop, update, tap, dispose }

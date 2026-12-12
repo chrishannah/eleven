@@ -376,6 +376,9 @@ body:has(.playing.docked) {
   padding: 9px 12px;
   border-radius: 11px;
 }
+#sky-options .mix-divider {
+  margin: 5px 10px;
+}
 #sky-options button:hover {
   background: #343055;
 }
