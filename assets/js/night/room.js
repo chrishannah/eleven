@@ -105,7 +105,7 @@ const room = (() => {
   ${slider('master', 'Volume')}
   <div class="mix-divider"></div>
   ${slider('outside', 'Rain')}
-  ${slider('keys', 'Keychron')}
+  ${slider('keys', 'Typing')}
   ${slider('vinyl', 'Vinyl piano')}
   <div class="mix-divider"></div>
   <button class="toggle" data-light role="switch">${glyph('lamp')}Desk lamp<span></span></button>

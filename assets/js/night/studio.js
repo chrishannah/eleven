@@ -13,14 +13,14 @@ const studio = (() => {
         'What I thought would be a simple upgrade from a typical ballpoint pen, turned out to be a little nudge toward being more intentional.',
     },
     {
-      name: 'Keychron K2',
+      name: 'Custom keycaps',
       bounds: [68, 53, 17, 11],
       sound: 'key',
       photo: '/images/night/room/keys.webp',
       alt: 'Mint, pink and two red keys',
       href: '/custom-key-caps-for-my-keychron-k2-keyboard/',
       date: '12 January 2021',
-      excerpt: 'Before I had a Keychron K2 keyboard, but now this is <em>my</em> keyboard.',
+      excerpt: 'I swapped the grey keycaps on my old keyboard for a set I designed myself.',
     },
     {
       name: 'Minolta Maxxum 3xi',
