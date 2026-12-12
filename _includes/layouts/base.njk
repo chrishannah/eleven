@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ site.language }}" class="night">
 
     <head>
         <meta name="generator" content="Eleventy">
@@ -8,20 +8,20 @@
         <link rel="canonical" href="{{ site.url }}{{ page.url }}">
         <meta name="keywords" content="code,blog,programmer,developer,tech,story,essay,thought,web"/>
 
-        <meta name="theme-color" content="#faf8f3">
+        <meta name="theme-color" content="#0c0d1e">
         <meta name="fediverse:creator" content="@chrishannah@hachyderm.io"/>
 
-        <!-- Fonts -->
-
-
-        <style>
-            {% include "../../assets/css/fonts.css" %}
-        {% include "../../assets/css/steno.css" %}
-        {% include "../../assets/css/editorial.css" %}
-            {% include "../../assets/css/highlight.css" %}
-            {% include "../../assets/css/lightbox.css" %}
-            {% include "../../assets/css/tinylytics.css" %}
-        </style>
+        <link rel="preload" href="/fonts/night/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="/fonts/night/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+        <script src="/night/sun.js"></script>
+        <link rel="stylesheet" href="/night/night.css">
+        <script type="module" src="/night/night.js"></script>
+        <noscript>
+            <style>
+                .quick button,.shortcuts,.select,#diorama button,#player-slot{display:none!important}
+                @media(max-width:800px){ #mobile-menu[hidden]{display:grid!important}}
+            </style>
+        </noscript>
 
         <link rel="me" href="https://micro.blog/ChrisHannah"/>
         <link rel="me" href="https://github.com/chrishannah"/>
@@ -43,9 +43,9 @@
         <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
         <!-- Open Graph -->
-        <meta property="og:title" content="{{ title }}">
-        <meta property="twitter:title" content="{{ title }}">
-        <meta property="og:type" content="article">
+        <meta property="og:title" content="{{ (title or site.title) | escape }}">
+        <meta property="twitter:title" content="{{ (title or site.title) | escape }}">
+        <meta property="og:type" content="{% if indexPage %}website{% else %}article{% endif %}">
         <meta property="twitter:url" content="https://chrishannah.me{{ page.url }}">
         <meta property="og:url" content="https://chrishannah.me{{ page.url }}">
         <meta property="twitter:domain" content="chrishannah.me">
@@ -74,12 +74,11 @@
         {% endif %}
 
         {% if title %}
-            <title>{{ title }} | Chris Hannah</title>
+            <title>{{ title | escape }} | Chris Hannah</title>
         {% else %}
             <title>Chris Hannah</title>
         {% endif %}
 
-{% include "partials/editorial/theme-head.njk" %}
     </head>
 
     {% set bodyType = pageType %}
@@ -94,50 +93,17 @@
         {% elif 'post' in tags %}{% set bodyType = "post" %}
         {% endif %}
     {% endif %}
-    <body{% if bodyType %} data-page-type="{{ bodyType }}"{% endif %}>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="site-shell">
-        {% include "partials/editorial/rail.njk" %}
-        <div class="site-main">
-
-        <div class="page-content">
-            <main id="main-content" tabindex="-1" class="content-block">
+    <body data-page="{% if page.url == '/' %}home{% else %}page{% endif %}"{% if bodyType %} data-page-type="{{ bodyType }}"{% endif %}>
+        <a class="skip" href="#main-content">Skip to content</a>
+        <div id="site">
+            {% include "partials/night/header.njk" %}
+            <main id="main-content" tabindex="-1"{% if not indexPage or pageType %} class="content-block inside"{% endif %}>
                 {{ content | safe }}
             </main>
+            {% include "partials/night/footer.njk" %}
         </div>
-
-
-    {% include "partials/steno/footer.njk" %}
-        </div>
-    </div>
-
-        <script>
-            var codeHighlightingEnabled = document
-                .getElementsByTagName('code')
-                .length != 0;
-            if (codeHighlightingEnabled) {
-                const script = document.createElement("script");
-                script.src = '/js/highlight.js';
-                script.async = true;
-                document
-                    .body
-                    .appendChild(script);
-            }
-
-            var images = document.querySelectorAll('.page-content article img:not(.u-photo):not(.project-icon):not([width="24"]):not([height="24"])');
-            if (images.length > 0) {
-                const lightboxScript = document.createElement("script");
-                lightboxScript.src = '/js/lightbox.js';
-                lightboxScript.onload = function () {
-                    if (typeof initLightbox === 'function') {
-                        initLightbox();
-                    }
-                };
-                document
-                    .body
-                    .appendChild(lightboxScript);
-            }
-        </script>
-        <script src="/js/theme.js?v=editorial-3"></script>
+        <dialog id="finder" aria-label="Search"></dialog>
+        <dialog id="viewer" aria-label="Photograph"></dialog>
+        {% if prototypeStyles.enabled and page.url == '/' %}{% include "prototypes/home-styles.njk" %}{% endif %}
     </body>
 </html>

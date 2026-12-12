@@ -1,5 +1,5 @@
 ---
-layout: layouts/home-steno
+layout: layouts/listing
 tags:
   - nav
 navtitle: Posts
@@ -13,22 +13,60 @@ permalink: "{{ pagination.pageNumber | getBlogPermalinkSuffixFromPageNum }}"
 eleventyExcludeFromCollections: true
 ---
 
-{% set previewEntries = true %}
-{% if pagination.pageNumber == 0 %}
-<div class="home-layout">
-    <section class="home-blog" aria-labelledby="latest-writing">
-        <h1 class="home-section-heading" id="latest-writing">Latest writing</h1>
-        {% set homeSummaries = true %}
-        {% set displayPosts = posts %}
-        {% include "partials/post-entries.njk" %}
-        <nav class="home-more" aria-label="More writing">
-            <a href="/archive/">Browse all writing</a>
-            <a href="/micro/">Quick posts</a>
-            <a href="/photography/">Photography</a>
-            <a href="/feed/">RSS</a>
+{% set isHome = pagination.pageNumber == 0 %}
+{% if isHome %}
+    {% include "partials/night/studio.njk" %}
+{% endif %}
+
+<div class="wrap night-grid{% if not isHome %} older-writing{% endif %}">
+    <section aria-labelledby="latest-writing">
+        <div class="panel-head">
+            {% if isHome %}
+                <h2 id="latest-writing">Latest writing</h2>
+            {% else %}
+                <h1 id="latest-writing">Writing</h1>
+            {% endif %}
+            <div class="select" role="group" aria-label="Filter this page">
+                <button aria-pressed="true" data-log="all" aria-controls="log">All</button>
+                <button aria-pressed="false" data-log="post" aria-controls="log">Posts</button>
+                <button aria-pressed="false" data-log="link" aria-controls="log">Links</button>
+            </div>
+        </div>
+
+        <div id="log" class="h-feed">
+            {% for post in posts | excludeDrafts %}
+                {% set entry = post | listingSummary %}
+                <a href="{{ post.url | escape }}" class="log-entry h-entry u-url {{ entry.type }}" data-entry="{{ entry.type }}">
+                    <div class="node">{% nightIcon entry.type, 17 %}</div>
+                    <div>
+                        <h3 class="p-name">{{ entry.title | escape }}{% if entry.type == "link" %} {% nightIcon "external", 18 %}{% endif %}</h3>
+                        {% if entry.excerpt %}<p class="p-summary">{{ entry.excerpt | escape }}</p>{% endif %}
+                    </div>
+                    <time class="dt-published" datetime="{{ post.date.toISOString() }}" title="{{ post.date | displayDate }}">
+                        {% if isHome %}{{ post.date | dayAndMonth }}{% else %}{{ post.date | displayDate }}{% endif %}
+                    </time>
+                </a>
+            {% endfor %}
+        </div>
+        <p class="log-status" role="status"></p>
+        <a class="more" href="/archive/">Open archive {% nightIcon "arrow", 17 %}</a>
+
+        <nav class="log-pagination" aria-label="Post pagination">
+            {% if pagination.href.previous %}
+                <a href="{{ pagination.href.previous }}" rel="prev">{% nightIcon "back", 16 %} Newer</a>
+            {% else %}
+                <span class="disabled">{% nightIcon "back", 16 %} Newer</span>
+            {% endif %}
+            <span aria-current="page">Page {{ pagination.pageNumber + 1 }} of {{ pagination.pages | length }}</span>
+            {% if pagination.href.next %}
+                <a href="{{ pagination.href.next }}" rel="next">Older {% nightIcon "arrow", 16 %}</a>
+            {% else %}
+                <span class="disabled">Older {% nightIcon "arrow", 16 %}</span>
+            {% endif %}
         </nav>
     </section>
+
+    {% if isHome %}
+        {% include "partials/night/listing-sidebar.njk" %}
+    {% endif %}
 </div>
-{% else %}
-{% include "partials/post-entries.njk" %}
-{% endif %}

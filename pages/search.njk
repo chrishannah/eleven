@@ -1,0 +1,5 @@
+---
+permalink: /night/search.json
+eleventyExcludeFromCollections: true
+---
+{{ collections.all | searchIndex(projects, gallery) | safe }}

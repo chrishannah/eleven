@@ -1,0 +1,10 @@
+<footer class="base">
+    <a href="/">Chris Hannah</a><span>Writing here since {{ homepage.since }}.</span>
+    <div>
+        {% for website in external %}<a href="{{ website.url }}">{{ website.name }} ↗</a>{% endfor %}
+        <a href="/uses/">Uses</a>
+        <a href="/blogroll/">Blogroll</a>
+        <a href="/contact/">Contact</a>
+        <a href="/feed/index.xml">RSS {% nightIcon "rss", 14 %}</a>
+    </div>
+</footer>

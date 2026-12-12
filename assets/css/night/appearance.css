@@ -1,0 +1,652 @@
+/* The header and the expanded player share one appearance picker. */
+:root {
+  --panel: #1b1a32;
+  --edge: #494565;
+  --choice: #332950;
+  --surface-shadow: 0 16px 48px #0202129c;
+}
+[data-appearance],
+.room-title [data-appearance] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 7px;
+  height: 36px;
+  padding: 0 10px;
+  color: var(--ink);
+  font: 550 14px var(--sans);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+}
+[data-appearance] svg:last-child {
+  color: var(--muted);
+}
+[data-appearance]:is(:hover, [aria-expanded='true']) {
+  background: var(--choice);
+  border-color: var(--edge);
+}
+.room-title [data-appearance] {
+  justify-self: end;
+  grid-column: 3;
+  grid-row: 1;
+}
+.cinema .room-title time {
+  display: none;
+}
+#appearance {
+  position: fixed;
+  z-index: 40;
+  width: min(346px, 100vw - 20px);
+  max-height: calc(100dvh - 20px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 15px 16px 17px;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--surface-shadow);
+  border-radius: 18px;
+}
+.appearance-top,
+.sun-origin,
+.auto-mode,
+.sun-events,
+.sun-events > div,
+.locate,
+.phase-choices {
+  display: flex;
+  align-items: center;
+}
+.appearance-top,
+.sun-origin,
+.sun-events {
+  justify-content: space-between;
+}
+.appearance-top h2 {
+  font: 610 20px var(--display);
+  letter-spacing: -0.04em;
+}
+.appearance-top button {
+  width: 32px;
+  height: 32px;
+  color: var(--muted);
+}
+.phase-choices {
+  gap: 6px;
+  margin: 10px 0 12px;
+}
+.phase-choices button {
+  flex: 1;
+  font: 540 13px var(--sans);
+  padding: 4px 4px 6px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  min-width: 0;
+}
+.swatch {
+  height: 42px;
+  margin: 0 auto 6px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.swatch.sunrise {
+  background: linear-gradient(#dfbde5, #ffdfbc 78%, #ffb792);
+}
+.swatch.day {
+  background: linear-gradient(#8fc9f5, #daeff9);
+}
+.swatch.sunset {
+  background: linear-gradient(#513673, #bf527d 70%, #e99061);
+}
+.swatch.night {
+  background: linear-gradient(#1d2146, #413462);
+  box-shadow: inset 0 0 0 1px #aba5ff44;
+}
+.swatch.night:after {
+  content: '';
+  position: absolute;
+  top: 22%;
+  left: 21%;
+  width: 2px;
+  height: 2px;
+  box-shadow:
+    4px 18px #c8ceff,
+    -8px 6px #fff,
+    36px 21px #ffe3ad,
+    40px 0 #fff;
+  background: white;
+}
+.phase-choices button:is(:hover, [aria-pressed='true']),
+.auto-mode:is(:hover, [aria-pressed='true']) {
+  background: var(--choice);
+  color: var(--accent);
+}
+.phase-choices button[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+.auto-mode {
+  width: 100%;
+  gap: 12px;
+  height: 41px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-weight: 550;
+  font-size: 14px;
+}
+.chosen {
+  margin-left: auto;
+}
+.auto-mode[aria-pressed='false'] .chosen {
+  visibility: hidden;
+}
+.sun-info {
+  border-top: 1px solid var(--rule);
+  margin-top: 12px;
+  padding: 14px 4px 0;
+}
+.sun-origin strong {
+  font-size: 15px;
+  font-weight: 620;
+  line-height: 1.2;
+  max-width: 52%;
+  overflow-wrap: anywhere;
+}
+.sun-origin small,
+.location-note {
+  color: var(--muted);
+  font-size: 12px;
+}
+.sun-events {
+  gap: 14px;
+  margin: 12px 0 3px;
+}
+.sun-events > div {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  column-gap: 7px;
+  flex: 1;
+}
+.sun-events > div + div {
+  border-left: 1px solid var(--rule);
+  padding-left: 14px;
+}
+.sun-events svg {
+  grid-row: 1/3;
+}
+.sun-events span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.sun-events strong {
+  font: 15px var(--mono);
+}
+.sun-info .locate {
+  gap: 7px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 38px;
+}
+.locate:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.location-note {
+  line-height: 1.4;
+}
+#appearance :focus-visible {
+  outline-offset: 1px;
+}
+#appearance [aria-pressed='true']:focus:not(:focus-visible) {
+  outline: none;
+}
+@media (max-width: 1100px) {
+  .quick {
+    gap: 18px;
+  }
+  .masthead {
+    gap: 25px;
+  }
+  .masthead nav {
+    gap: 22px;
+  }
+}
+@media (max-width: 990px) {
+  .quick {
+    gap: 14px;
+  }
+  .masthead nav {
+    gap: 18px;
+  }
+  .masthead .find span,
+  .masthead .find kbd {
+    display: none;
+  }
+}
+@media (max-width: 910px) {
+  .masthead [data-appearance] span,
+  .masthead [data-appearance] svg:last-child,
+  .masthead .subscribe span {
+    display: none;
+  }
+  .masthead [data-appearance] {
+    width: 34px;
+    border: 0;
+    background: none;
+    padding: 0;
+  }
+  .quick {
+    gap: 15px;
+  }
+  .masthead {
+    gap: 18px;
+  }
+}
+@media (max-width: 800px) {
+  .masthead [data-appearance] {
+    height: 40px;
+    width: 36px;
+  }
+  .quick {
+    gap: 12px;
+  }
+  .quick .subscribe,
+  .quick .find {
+    width: 32px;
+    height: 40px;
+    justify-content: center;
+  }
+}
+@media (max-width: 540px) {
+  .room-title [data-appearance] {
+    grid-column: 2;
+  }
+  .cinema .room-title > span {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  .masthead {
+    gap: 9px;
+  }
+  .quick {
+    gap: 8px;
+  }
+  .phase-choices button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 350px) {
+  .masthead .quick {
+    gap: 5px;
+  }
+  body:not([data-page='home']) .masthead .subscribe {
+    display: none;
+  }
+  .phase-choices {
+    gap: 2px;
+  }
+  .phase-choices button {
+    font-size: 11px;
+  }
+  #appearance {
+    padding-inline: 12px;
+  }
+}
+/* Paper, ink and a cooler daytime window. The evening palette retains the original night values. */
+:root[data-theme='light'] {
+  --paper: #faf9f5;
+  --ink: #23223b;
+  --muted: #605d71;
+  --accent: #6043a1;
+  --rule: #dedbe2;
+  --panel: #fffefa;
+  --edge: #d6d2df;
+  --choice: #eee8fb;
+  --surface-shadow: 0 16px 48px #36245120, 0 2px 6px #28174d0a;
+  --mint: #006f60;
+  --orange: #a74510;
+  --rose: #953869;
+  --body: #403d54;
+  --control: #533499;
+}
+:root[data-phase='sunrise'] {
+  --paper: #fff5ed;
+  --ink: #392535;
+  --muted: #715869;
+  --accent: #933e66;
+  --rule: #ead6ce;
+  --panel: #fffaf6;
+  --edge: #e4c9c3;
+  --choice: #ffe4dc;
+  --body: #523c4b;
+  --control: #962f52;
+}
+:root[data-phase='sunset'] {
+  --paper: #25192c;
+  --ink: #fff2e8;
+  --muted: #cfb7c8;
+  --accent: #ffba92;
+  --rule: #4b3348;
+  --panel: #392339;
+  --edge: #6f495a;
+  --choice: #593348;
+  --control: #ffbf92;
+}
+[data-theme='light'] .masthead nav,
+[data-theme='light'] .shortcuts button {
+  color: var(--ink);
+}
+[data-theme='light'] .shortcuts button:hover {
+  color: var(--accent);
+}
+[data-theme='light'] .find kbd {
+  border-color: #bab3c7;
+  color: var(--muted);
+}
+[data-theme='light'] .subscribe svg,
+[data-theme='light'] .panel-head h2 svg,
+[data-theme='light'] .room-title span svg {
+  color: var(--orange);
+}
+[data-theme='light'] .k2 {
+  filter: drop-shadow(0 2px 0 #9d94ac) drop-shadow(0 3px 3px #37285922);
+}
+[data-theme='light'] .bio p,
+[data-theme='light'] .prose,
+[data-theme='light'] .inspector-body p {
+  color: var(--body);
+}
+[data-theme='light'] .bio p a {
+  color: var(--mint);
+  text-decoration-color: color-mix(in srgb, currentColor 56%, transparent);
+}
+[data-theme='light'] .bio p a:nth-child(2) {
+  color: var(--orange);
+}
+[data-theme='light'] .bio p a:nth-child(3) {
+  color: var(--rose);
+}
+[data-theme='light'] .bio p a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+[data-theme='light'] .shortcuts kbd {
+  box-shadow:
+    0 4px 0 #58ac9e,
+    0 6px 6px #3d295122,
+    inset 0 0 0 2px #ffffff83;
+}
+[data-theme='light'] .shortcuts [data-random] kbd {
+  box-shadow:
+    0 4px 0 #d77ea5,
+    0 6px 6px #3d295122,
+    inset 0 0 0 2px #ffffff73;
+}
+[data-theme='light'] .select button[aria-pressed='true'],
+[data-theme='light'] [data-listen] {
+  background: var(--choice);
+  color: var(--accent);
+}
+[data-theme='light'] .node {
+  background: var(--choice);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 23%, transparent);
+}
+[data-theme='light'] .link .node {
+  background: #dcf4ec;
+  border-color: #b4ddd2;
+  color: #006e61;
+}
+[data-theme='light'] .link h3 svg,
+[data-theme='light'] .year,
+[data-theme='light'] .reading .kicker:before {
+  color: var(--mint);
+}
+[data-theme='light'] .project-row > svg {
+  color: var(--muted);
+}
+[data-theme='light'] .reading .prose > p:first-child {
+  color: var(--ink);
+}
+[data-theme='light'] .laptop {
+  color: white;
+}
+[data-theme='light'] .object-image.miniroll {
+  background: var(--choice);
+}
+[data-theme='light'] dialog::backdrop {
+  background: #28213a4d;
+}
+[data-theme='light'] #artifact,
+[data-theme='light'] #finder,
+[data-theme='light'] #room-pop {
+  background: var(--panel);
+  color: var(--ink);
+  border-color: var(--edge);
+  box-shadow: var(--surface-shadow);
+}
+[data-theme='light'] #viewer {
+  color: #fff;
+  --accent: #ddc2ff;
+}
+[data-theme='light'] #diorama button b {
+  color: white;
+}
+[data-theme='light'] .room-title button,
+[data-theme='light'] .room-title > span {
+  color: var(--ink);
+}
+[data-theme='light'] #room-player {
+  background: linear-gradient(108deg, #ffffffeb, var(--panel));
+  border-color: var(--edge);
+  box-shadow:
+    0 6px 18px -9px #33225230,
+    0 2px 3px #36264707,
+    inset 0 1px white;
+}
+[data-theme='light'] #room-player button {
+  color: var(--body);
+}
+[data-theme='light'] #room-player button:is(:hover, [aria-expanded='true']) {
+  color: var(--accent);
+  background: var(--choice);
+}
+[data-theme='light'] #room-player [data-play-room] {
+  color: white;
+  background: var(--accent);
+  box-shadow: 0 3px 10px #35187524;
+}
+[data-theme='light'] #room-player.playing [data-play-room] {
+  background: var(--mint);
+}
+[data-theme='light'] #room-player [data-panel='weather'] {
+  color: var(--ink);
+}
+[data-theme='light'] #room-player .break {
+  background: var(--rule);
+}
+[data-theme='light'] #room-player .wave {
+  color: var(--accent);
+}
+[data-theme='light'] .playing .wave i,
+[data-theme='light'] .mix-foot button:first-child {
+  color: var(--mint);
+}
+[data-theme='light'] [data-panel='weather'] svg:last-child,
+[data-theme='light'] .mix-top button,
+[data-theme='light'] .timer svg,
+[data-theme='light'] .toggle svg,
+[data-theme='light'] .mix-row output,
+[data-theme='light'] .mix-foot button:last-child {
+  color: var(--muted);
+}
+[data-theme='light'] [data-panel='weather'] svg:first-child,
+[data-theme='light'] #sky-options button svg:first-child {
+  filter: saturate(1.4) brightness(0.8);
+}
+[data-theme='light'] #sky-options button:hover,
+[data-theme='light'] #sky-options button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--choice);
+}
+[data-theme='light'] .mix-divider {
+  background: var(--rule);
+}
+[data-theme='light'] .mix-foot {
+  border-color: var(--rule);
+}
+[data-theme='light'] .mix-row input {
+  background-image: linear-gradient(90deg, var(--accent) var(--value), var(--edge) var(--value));
+}
+[data-theme='light'] .mix-row input::-webkit-slider-thumb {
+  background: var(--accent);
+}
+[data-theme='light'] .mix-row input::-moz-range-thumb {
+  background: var(--accent);
+}
+[data-theme='light'] .toggle span {
+  background: #827a8e;
+}
+[data-theme='light'] .toggle[aria-checked='true'] span {
+  background: var(--mint);
+}
+[data-theme='light'] .toggle[aria-checked='true'] span:after {
+  background: #fff;
+}
+[data-theme='light'] .timer select {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--edge);
+}
+[data-theme='light'] .audio-error {
+  color: #961835;
+}
+/* Daylight falls in from the window side of the diorama. */
+[data-theme='light'] body {
+  --sky: #79bfe7;
+  --glow: #ffcc85;
+}
+[data-theme='light'] body[data-weather='snow'] {
+  --sky: #8daedc;
+  --glow: #b0c8f1;
+}
+[data-theme='light'] .studio:before {
+  background:
+    radial-gradient(
+      ellipse 39% 69% at 74% 61%,
+      color-mix(in srgb, var(--glow) 27%, transparent),
+      transparent
+    ),
+    radial-gradient(ellipse 42% 82% at 73% 28%, color-mix(in srgb, var(--sky) 29%, transparent), transparent);
+}
+[data-theme='light'] .stars i {
+  background: #6073b04a;
+}
+[data-theme='light'] .stars i:nth-child(9n) {
+  background: #c2883d96;
+  box-shadow: none;
+}
+[data-theme='light'] .stars i:nth-child(9n):before {
+  background: inherit;
+}
+[data-theme='light'] .stars:before {
+  display: none;
+}
+[data-theme='light'] #diorama:before {
+  content: '';
+  position: absolute;
+  inset: 70% 11% -3%;
+  background: radial-gradient(ellipse, #36284835, transparent 68%);
+  pointer-events: none;
+}
+[data-theme='light'] #diorama img {
+  filter: brightness(1.13) contrast(0.91) saturate(0.9);
+}
+[data-phase='sunrise'] #diorama img {
+  filter: brightness(1.06) saturate(0.92) sepia(0.11);
+}
+[data-phase='sunrise'] body {
+  --sky: #ef9fbd;
+  --glow: #ffbb65;
+}
+[data-phase='sunset'] body {
+  --sky: #c65d91;
+  --glow: #ff9441;
+}
+[data-phase='sunset'] .studio:before,
+[data-phase='sunrise'] .studio:before {
+  background:
+    radial-gradient(
+      ellipse 40% 76% at 72% 54%,
+      color-mix(in srgb, var(--glow) 32%, transparent),
+      transparent
+    ),
+    radial-gradient(ellipse 65% 78% at 67% 42%, color-mix(in srgb, var(--sky) 19%, transparent), transparent);
+}
+[data-phase='sunset'] #room-player,
+[data-phase='sunset'] #room-pop,
+[data-phase='sunset'] #artifact {
+  background: var(--panel);
+  border-color: var(--edge);
+}
+[data-phase='sunset'] #room-player:not(.playing) [data-play-room] {
+  background: #ffc298;
+  color: #341b2e;
+}
+[data-phase='sunset'] #room-player .wave {
+  color: #ffc298;
+}
+[data-phase='sunset']
+  :is(.select button[aria-pressed='true'], .node:not(.link .node), #sky-options button[aria-pressed='true']) {
+  color: var(--accent);
+  background: var(--choice);
+  border-color: var(--edge);
+}
+[data-phase='sunset'] .reading .prose > p:first-child {
+  color: var(--ink);
+}
+[data-phase='sunset'] .bio p,
+[data-phase='sunset'] .prose {
+  color: #eed9e4;
+}
+[data-phase='sunset'] .shortcuts kbd {
+  box-shadow:
+    0 4px 0 #45988b,
+    0 7px 0 #180b1c,
+    inset 0 0 0 2px #fff5;
+}
+[data-phase='sunset'] .shortcuts [data-random] kbd {
+  box-shadow:
+    0 4px 0 #ad6286,
+    0 7px 0 #180b1c,
+    inset 0 0 0 2px #fff5;
+}
+@media (max-width: 730px) {
+  :root:not([data-phase='night']) .studio:before {
+    background: radial-gradient(
+      ellipse 78% 43% at 50% 29%,
+      color-mix(in srgb, var(--sky) 31%, transparent),
+      transparent
+    );
+  }
+}
+:root:not([data-phase='night']) .cinema .studio:before {
+  background:
+    radial-gradient(
+      ellipse 48% 58% at 50% 54%,
+      color-mix(in srgb, var(--glow) 26%, transparent),
+      transparent
+    ),
+    radial-gradient(ellipse 68% 76% at 50% 50%, color-mix(in srgb, var(--sky) 22%, transparent), transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.no-motion) #diorama img {
+    transition: filter 0.8s;
+  }
+}

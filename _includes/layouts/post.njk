@@ -3,64 +3,72 @@ layout: layouts/base
 ---
 
 {% set postTags = tags or [] %}
-{% set postTypeKey = "post" %}
-{% set postType = "Post" %}
-{% set postTypeUrl = "/post/" %}
-{% if 'essay' in postTags %}
-    {% set postTypeKey = "essay" %}{% set postType = "Essay" %}{% set postTypeUrl = "/essay/" %}
-{% elif 'link' in postTags %}
-    {% set postTypeKey = "link" %}{% set postType = "Link" %}{% set postTypeUrl = "/link/" %}
-{% elif 'micro' in postTags %}
-    {% set postTypeKey = "micro" %}{% set postType = "Micro" %}{% set postTypeUrl = "/micro/" %}
-{% elif 'photography' in postTags %}
-    {% set postTypeKey = "photography" %}{% set postType = "Photo" %}{% set postTypeUrl = "/photography/" %}
-{% elif 'quote' in postTags %}
-    {% set postTypeKey = "quote" %}{% set postType = "Quote" %}{% set postTypeUrl = "" %}
-{% elif 'music' in postTags %}
-    {% set postTypeKey = "music" %}{% set postType = "Music" %}{% set postTypeUrl = "/music/" %}
-{% elif 'note' in postTags %}
-    {% set postTypeKey = "note" %}{% set postType = "Note" %}{% set postTypeUrl = "/note/" %}
+{% if not postTypeKey %}
+    {% set postTypeKey = "post" %}
+    {% for kind in ["link", "essay", "micro", "photography", "quote", "music", "note"] %}
+        {% if kind in postTags and postTypeKey == "post" %}{% set postTypeKey = kind %}{% endif %}
+    {% endfor %}
 {% endif %}
-
-{% set postNum = page.url | postNumber(collections.all) %}
+{% set postType = "Photo" if postTypeKey == "photography" else postTypeKey | capitalize %}
 {% set displayTags = postTags | filterTagList %}
+{% set wordCount = content | striptags | wordcount %}
 
-<article class="h-entry" data-type="{{ postTypeKey }}">
-    {% if image and postTypeKey != "note" %}
-        <img src="{{ image }}" alt="" class="list-card-image"/>
-    {% endif %}
-
-    {% if title %}
-    <h1 class="p-name">
-        <a href="{{ url | url }}">{{ title }}</a>
-    </h1>
-    {% endif %}
-
-    {% if image and postTypeKey == "note" %}
-        <img src="{{ image }}" alt="" class="list-card-image"/>
-    {% endif %}
-
-    <div class="post-meta">
-        <p>
-            {% if postNum %}<span class="post-number">#{{ postNum }}</span>{% endif %}
-            {% if postTypeUrl %}<a class="type" href="{{ postTypeUrl }}">{{ postType }}</a>{% else %}<span class="type">{{ postType }}</span>{% endif %}
-            <span class="sep">·</span>
-            <time class="dt-published" datetime="{{ date }}">{{ date | displayDate }}</time>
-        </p>
+<article class="reading h-entry{% if postTypeKey == 'music' %} music-post{% endif %}" data-type="{{ postTypeKey }}">
+    <a class="return" href="/archive/">{% nightIcon 'back', 16 %} All writing</a>
+    <div class="kicker">
+        <time class="dt-published" datetime="{{ page.date.toISOString() }}">{{ page.date | displayDate }}</time>
+        {% if wordCount %}
+            <span aria-hidden="true">·</span>
+            <span>{{ (wordCount / 220) | round(0, "ceil") }} min read</span>
+        {% endif %}
+        <span aria-hidden="true">·</span>
+        {% if postTypeKey == "quote" %}<span>{{ postType }}</span>
+        {% else %}<a class="type" href="/{{ postTypeKey }}/">{{ postType }}</a>{% endif %}
     </div>
 
-    <div class="content">
+    {% if title %}
+        <h1 class="p-name">
+            {% if postTypeKey == "link" and link %}<a href="{{ link | escape }}">{{ title | escape }} {% nightIcon 'external', 28 %}</a>
+            {% else %}{{ title | escape }}{% endif %}
+        </h1>
+    {% else %}
+        <h1 class="visually-hidden">{{ postType }} · {{ page.date | displayDate }}</h1>
+    {% endif %}
+
+    {% if postTypeKey == "link" and link %}
+        <a class="destination" href="{{ link | escape }}">{{ link | cleanUrl | truncate(76, true, '…') | escape }} {% nightIcon 'external', 16 %}</a>
+    {% endif %}
+
+    {% if postTypeKey == "music" %}
+        {% if artwork %}
+            <img src="{{ artwork }}" alt="{{ title | escape }} by {{ artist | escape }}" class="music-artwork"/>
+        {% endif %}
+        <div class="music-listen">
+            {% if artist %}<strong>{{ artist | escape }}</strong>{% endif %}
+            {% if musicUrl %}<a href="{{ musicUrl | escape }}" class="more" target="_blank" rel="noopener">Listen {% nightIcon 'external', 16 %}</a>{% endif %}
+        </div>
+    {% elif image %}
+        <img src="{{ image | escape }}" alt="" class="list-card-image"/>
+    {% endif %}
+
+    <div class="content prose e-content">
         {{ content | safe }}
     </div>
 
-    {% if displayTags.length %}
-    <div class="post-tags">
-        {% for tag in displayTags %}
-        <span class="post-tag">{{ tag }}</span>
-        {% endfor %}
-    </div>
+    {% if postTypeKey == "music" %}
+        {% set player = musicUrl | musicPlayer %}
+        {% if player %}
+            <div class="music-player">
+                <iframe src="{{ player.src }}" title="{{ title | escape }}{% if artist %} by {{ artist | escape }}{% endif %} on {{ player.provider }}" width="100%" height="{{ player.height }}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        {% endif %}
     {% endif %}
 
+    {% if displayTags.length %}
+        <div class="post-tags">
+            {% for tag in displayTags %}<span class="post-tag">{{ tag | escape }}</span>{% endfor %}
+        </div>
+    {% endif %}
     {% include "partials/post-footer.njk" %}
 </article>
 

@@ -1,10 +1,14 @@
 import { EleventyHtmlBasePlugin } from "@11ty/eleventy";
+import { searchIndex, searchText } from './config/search.js';
+import nightShift from './config/night.js';
+import listingSummary from './config/listing.js';
 import dateFilters from "./config/date.js";
 import numberFilters from "./config/number.js";
 import postFilters from "./config/post.js";
 import statsFilters from "./config/stats.js";
 import blogTools from "eleventy-plugin-blog-tools";
 import { inspect } from "node:util";
+import { load } from "cheerio";
 import pluginRss from "@11ty/eleventy-plugin-rss";
 import pluginIcons from "eleventy-plugin-icons";
 import markdownIt from "markdown-it";
@@ -33,7 +37,11 @@ export default function (eleventyConfig) {
     staticFolders.forEach(folder => {
         eleventyConfig.addPassthroughCopy({ [`static/${folder}`]: folder });
     });
-    eleventyConfig.addPassthroughCopy({ "assets/js": "js" });
+    eleventyConfig.addPassthroughCopy({ "assets/js/highlight.js": "js/highlight.js" });
+    eleventyConfig.addFilter("listingSummary", listingSummary);
+    eleventyConfig.addFilter("searchIndex", searchIndex);
+    eleventyConfig.addFilter("searchText", searchText);
+    nightShift(eleventyConfig);
     eleventyConfig.addPassthroughCopy("favicon.svg");
 
     eleventyConfig.addPassthroughCopy("posts/**/*.{jpg,jpeg,png,gif}");
@@ -87,41 +95,32 @@ export default function (eleventyConfig) {
         return posts.filter(post => !post.data.draft);
     });
 
-    /* Table of Contents Filter */
+    // Build the links and their destinations together on pages that opt in.
     eleventyConfig.addFilter("toc", function (content) {
-        if (!content) return '';
+        const $ = load(content || "", {}, false);
+        const selector = "h1, h2, h3, h4";
+        const reserved = new Set($("[id]").map((_, el) => el.attribs.id).get());
+        const used = new Set($("[id]").not(selector).map((_, el) => el.attribs.id).get());
+        used.add("title"); // Page title lives outside the Markdown.
+        const headings = [];
 
-        // Extract headers from HTML content
-        const headerRegex = /<h([1-4])[^>]*>(.*?)<\/h\1>/g;
-        const headers = [];
-        let match;
-
-        while ((match = headerRegex.exec(content)) !== null) {
-            const level = parseInt(match[1]);
-            const text = match[2].replace(/<[^>]+>/g, ''); // Remove any HTML inside the header
-            // Create a URL-friendly ID from the header text
-            const id = text.toLowerCase()
-                .replace(/[^a-z0-9]+/g, '-') // Replace non-alphanumeric chars with hyphens
-                .replace(/^-+|-+$/g, ''); // Remove leading/trailing hyphens
-
-            headers.push({
-                level,
-                text,
-                id
-            });
-        }
-
-        if (headers.length === 0) return '';
-
-        // Generate TOC HTML
-        let tocHtml = '';
-        headers.forEach((header) => {
-            tocHtml += `<div class="toc-item level-${header.level}">
-                <a href="#${header.id}">${header.text}</a>
-            </div>`;
+        $(selector).each((_, el) => {
+            const heading = $(el);
+            const text = heading.text().trim();
+            if (!text) return;
+            let id = heading.attr("id");
+            if (!id || used.has(id)) {
+                const slug = text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "") || "section";
+                id = slug;
+                let index = 2;
+                while (reserved.has(id) || used.has(id)) id = slug + "-" + index++;
+                heading.attr("id", id);
+            }
+            used.add(id);
+            headings.push({ id, text, level: el.tagName[1] });
         });
 
-        return tocHtml;
+        return { body: $.html(), headings };
     });
 
     /* HTML Stuff */

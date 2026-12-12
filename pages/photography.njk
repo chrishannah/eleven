@@ -10,42 +10,40 @@ pagination:
 permalink: "photography/{{ pagination.pageNumber | getPermalinkSuffixFromPageNum }}"
 ---
 
-{%- for post in posts %}
-	<article class="h-entry">
-		<header>
-			{% if post.data.image %}
-				<img class="u-featured" src="{{ post.data.image }}"/>
-			{% endif %}
-			<h1 id="title" class="p-name">
-				{{ post.data.title }}
-			</h1>
-		</header>
+{% if pagination.pageNumber == 0 %}
+    <div class="photo-grid">
+        {% include "partials/night/listing-gallery.njk" %}
+    </div>
+    <h2 class="photo-journal-heading">Photo journal</h2>
+{% endif %}
 
-		<div class="post-body">
-			<div class="e-content">
-				{{ post.content | safe }}
-			</div>
+{% for post in posts | excludeDrafts %}
+    <article class="h-entry">
+        {% if post.data.image %}
+            <img class="u-featured" loading="lazy" src="{{ post.data.image | escape }}" alt="">
+        {% endif %}
+        {% if post.data.title %}
+            <h2 class="p-name"><a href="{{ post.url | escape }}">{{ post.data.title | escape }}</a></h2>
+        {% endif %}
+        <div class="post-body">
+            <div class="e-content prose">
+                {{ post.content | safe }}
+            </div>
+            <div class="post-meta">
+                <p>
+                    <time class="dt-published" datetime="{{ post.date.toISOString() }}">{{ post.date | displayDate }}</time>
+                    <a class="u-url" href="{{ post.url | escape }}">Permalink</a>
+                </p>
+            </div>
+        </div>
+    </article>
+{% endfor %}
 
-			<div class="post-meta">
-				<p>
-					<time class="dt-published" datetime="{{ post.date }}">{{ post.data.date | displayDate }}</time><br/>
-					<a href="/{{ post.data.permalink | url }}">Permalink</a>
-				</p>
-			</div>
-		</div>
-	</article>
-{%- endfor %}
-
-<nav class="pagination">
-  {% if pagination.href.previous %}
-    <span class="page-item">
-      <a class="page-link" href="{{ pagination.href.previous }}">← Newer</a>
-    </span>
-  {% endif %}
-
-  {% if pagination.href.next %}
-    <span class="page-item">
-      <a class="page-link" href="{{ pagination.href.next }}">Older →</a>
-    </span>
-  {% endif %}
+<nav class="pagination" aria-label="Photography pagination">
+    {% if pagination.href.previous %}
+        <a rel="prev" href="{{ pagination.href.previous }}">← Newer</a>
+    {% endif %}
+    {% if pagination.href.next %}
+        <a rel="next" href="{{ pagination.href.next }}">Older →</a>
+    {% endif %}
 </nav>

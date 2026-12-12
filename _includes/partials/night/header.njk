@@ -1,0 +1,27 @@
+{% macro navigation() %}
+    <a href="/archive/"{% if page.url == '/archive/' %} aria-current="page"{% elif (bodyType and bodyType != 'photography') or page.url.startsWith('/archive/') or page.url.startsWith('/page/') %} aria-current="location"{% endif %}>Writing</a>
+    <a href="/projects/"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
+    <a href="/photography/"{% if page.url == '/photography/' %} aria-current="page"{% elif bodyType == 'photography' %} aria-current="location"{% endif %}>Photos</a>
+    <a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+{% endmacro %}
+<header class="wrap masthead">
+    <a href="/" class="home-link" aria-label="Chris Hannah, home">
+        <img src="/images/night/keyboard.svg" class="k2" width="64" height="34" alt="">
+    </a>
+    <nav aria-label="Main navigation">{{ navigation() }}</nav>
+    <div class="quick">
+        {% if page.url != '/' %}<button data-listen aria-label="Play room sounds" aria-keyshortcuts="M"></button>{% endif %}
+        <button class="find" data-search aria-label="Search" aria-keyshortcuts="/" aria-haspopup="dialog">
+            {% nightIcon "search", 17 %} <span>Search</span><kbd>/</kbd>
+        </button>
+        <a href="/subscribe/" class="subscribe" aria-label="Subscribe">{% nightIcon "rss", 16 %}<span>Subscribe</span></a>
+        <button data-appearance aria-controls="appearance" aria-expanded="false" title="Appearance" aria-label="Appearance"></button>
+        <button class="menu-trigger tool" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" data-menu>{% nightIcon "menu", 23 %}</button>
+    </div>
+</header>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+    {{ navigation() }}
+    <a href="/link/">Links</a>
+    <a href="/subscribe/">Subscribe</a>
+    {% for website in external %}<a href="{{ website.url }}">{{ website.name }} ↗</a>{% endfor %}
+</nav>

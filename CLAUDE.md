@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Personal blog at [chrishannah.me](https://chrishannah.me), built with Eleventy (11ty) v3 as an ES module. Dark/light/auto theme via CSS custom properties. Outputs static HTML to `public/`, deployed on Vercel from `master` (auto-deploy on push).
+Personal blog at [chrishannah.me](https://chrishannah.me), built with Eleventy (11ty) v3 as an ES module. Night Shift uses CSS custom properties and resolves its appearance from the sun, the device or an explicit choice. Outputs static HTML to `public/`, deployed on Vercel from `master` (auto-deploy on push).
 
 ## Build & Dev Commands
 
@@ -10,6 +10,7 @@ Personal blog at [chrishannah.me](https://chrishannah.me), built with Eleventy (
 npm run dev                 # Dev server with live reload; skips old posts for speed
 npm start                   # Dev server (full build, no dev optimizations)
 npm run build               # Production build
+node --test tests/*.test.js # Rendering, search, player and solar checks
 ./new_post.sh "Post Title"  # Create a new post (opens in Neovim)
 ./new_link.sh               # Create a new link post in inbox-links/
 ./process-inbox.sh          # Process inbox/ and inbox-links/ into posts/
@@ -17,18 +18,20 @@ npm run build               # Production build
 
 ## Architecture
 
-### Theme: Steno
+### Night Shift
 
-Direction 11 is the production design: a left navigation/photo rail, a writing-led homepage and a smaller project margin. Light mode uses warm paper; dark mode uses charcoal and softer reading text. Vivid Voltage colours distinguish post types. Tokens live in `assets/css/steno.css`; shared layout rules live in `assets/css/editorial.css`.
+The site ships static HTML. `_includes/layouts/base.njk` owns all metadata and the shared header, navigation, main landmark, dialogs and footer. The header and footer live in `_includes/partials/night/`. The homepage puts a responsive, animated room alongside the introduction. Smaller screens stack the illustration above the introduction and put projects and photography after the timeline.
 
-`theme.js` stores `theme-preference` (`light`, `dark`, `auto`, default `light`). `partials/editorial/theme-head.njk` applies it before paint in both layouts. System mode follows OS changes, and the choice carries across pages. Font, palette and photo-frame comparison controls belong only to the local prototype. The actual site uses Inter and a gallery mount. Appearance is a native radio group with a segmented pill, icons, arrow-key navigation and visible focus.
+`assets/js/night/solar.js` applies the appearance before paint. New visitors follow the sun. The browser time zone selects a representative city from `zones.js` (IANA zone.tab with aliases), with London as fallback. Solar altitude and horizon crossings are computed locally, including polar days and nights. Sunrise and sunset last 30 minutes either side of the crossing. Day and sunrise use light controls. Sunset and night use dark controls.
+
+`appearance.js` offers fixed phases, device mode and solar mode. Only the location button invokes geolocation. Coordinates are rounded to 0.1° in the current tab's session storage. Forgetting them restores the time zone estimate. No location service is called by the site. `night-shift.appearance` persists the mode, with support for earlier `theme-preference` settings.
 
 ### Layouts (`_includes/layouts/`)
 
 | Layout | Used for |
 |--------|----------|
 | `base.njk` | All content pages — full `<head>`, site header/nav, footer |
-| `home-steno.njk` | Homepage + paginated blog index (minimal head, no per-page OG tags) |
+| `listing.njk` | Homepage, older pages and content-type indexes, extending `base` |
 | `post.njk` | Standard posts — extends `base`, wraps content in `h-entry`, includes post-footer + transmit form |
 | `link.njk` | Link posts |
 | `micro.njk` | Microblog posts |
@@ -39,47 +42,23 @@ Direction 11 is the production design: a left navigation/photo rail, a writing-l
 
 Music post pages derive an optional official player from the existing `musicUrl` using `config/music-player.js` (registered through `config/post.js`). Supports Apple Music album/song URLs, Apple IDs in `album.link`/`song.link` URLs, and direct Spotify album/track/playlist URLs. Players appear after the writing, load lazily and do not autoplay. Unsupported or shortened URLs retain only the existing Listen link; there are no network lookups, API keys or additional Markdown fields. Players are not added to feeds or index previews. `theme.js` synchronises Apple Music’s light/dark theme and Spotify’s dark/default artwork-coloured variants with the resolved site appearance, including OS changes in System mode. Switching modes reloads the iframe and resets playback; reapplying the same mode does not reload it.
 
-**Homepage and older index pages:** `pages/blog.njk` retains its ten-post pagination and existing `/page/N/` permalinks. The first page renders ten summaries with links to full articles and the complete archive. All index pages show Newer/Older pagination and the current page number at the bottom. Blog-index previews use `config/feed-preview.js`: entries up to 150 words and photography entries stay complete; longer entries show a complete opening paragraph, including an immediately introduced quote or list. Inline formatting and links survive, and excerpt fragment links target the full article. Only excerpts show “Continue reading”; complete entries show “Permalink”. Individual posts, RSS and type-specific indexes retain their existing content. Keep pagination unchanged unless URL changes are explicitly requested.
+`pages/blog.njk` renders ten entries per page and preserves `/page/N/` permalinks. `config/listing.js` derives plain-text summaries for the timeline, archive and search. All, Posts and Links filter the current page. `partials/night/listing-sidebar.njk` renders projects and a camera roll using `_data/gallery.json`. The photography page keeps the complete paginated journal below the gallery.
 
-`partials/home-sidebar.njk` renders the homepage project margin. Its DOM position is after the first post; CSS places it in the right column above 1100px and hides the project margin at smaller widths. Text Case is configured in `_data/featuredProject.json`, and other featured project names resolve from `homepage.mainProjects` against `projects.json`.
-
-`partials/editorial/rail.njk` is shared by both layouts. The mounted photograph and its caption/link are configured in `homepage.photo`; at 640px and below, the rail becomes a compact masthead with a native details/summary Menu for phone-sized and split-screen windows. Its photo and elsewhere blocks are hidden rather than stacked into the reading flow; external writing sites are available in the menu. Wider windows retain the navigation/photo rail, so an opened foldable acts as a small tablet in both orientations. The rail is 128px from 641–800px and 150px from 801–1000px, with reduced gutters and smaller typography to preserve reading space. Navigation links are shared through `nav-links.njk`. Individual post pages retain a single reading column. The gallery mount links to the photo page; lightbox handling is scoped to article images.
+`pages/search.njk` and `pages/search-text.njk` generate JSON from the published collection. Opening search or choosing a random post fetches the small index. The first query also loads the full text. Keep drafts and non-public URLs out of both files. Search results link directly to posts, projects and photographs. The shortcut is `/` or Command/Ctrl-K.
 
 ### Local homepage style exploration
 
-`npm run preview:styles` builds into `/tmp/eleven-style-prototype` and serves port 8081. Open `/?variant=1` through `/?variant=11`; the floating switcher changes URL state without saving site preferences. Source is explicitly throwaway in `_includes/prototypes/`. `_data/prototypeStyles.js` gates inclusion behind `ELEVENTY_STYLE_PROTOTYPE=1`; normal production builds omit all prototype markup, CSS and scripts. The original ten directions remain for comparison. Variant 11 is the writing-first refinement: a smaller project card in the right margin (after the first story on phones), a Projects link, and no dedicated quick-note block. Its `frame=border|mount|print|soft` URL parameter compares four photographic frames. `mode=light|dark|auto` and the preview Appearance selector compare light, dark and system modes for variant 11 without changing saved site preferences. Direction 11 has now been adapted into the production templates and styles. Keep these local references separate from production styling.
+`npm run preview:styles` builds into `/tmp/eleven-style-prototype` and serves port 8081. Open `/?variant=1` through `/?variant=11`; the floating switcher changes URL state without saving site preferences. Source is explicitly throwaway in `_includes/prototypes/`. `_data/prototypeStyles.js` gates inclusion behind `ELEVENTY_STYLE_PROTOTYPE=1`; normal production builds omit all prototype markup, CSS and scripts. The original ten directions remain for comparison. Variant 11 is the writing-first refinement: a smaller project card in the right margin (after the first story on phones), a Projects link, and no dedicated quick-note block. Its `frame=border|mount|print|soft` URL parameter compares four photographic frames. `mode=light|dark|auto` and the preview Appearance selector compare light, dark and system modes for variant 11 without changing saved site preferences. Keep these local references separate from production styling.
 
-### Partials (`_includes/partials/`)
+### Styles, scripts and artwork
 
-| File | Purpose |
-|------|---------|
-| `post-footer.njk` | Author byline, permalink, source (link posts), reply-via-email |
-| `post.njk`, `link.njk`, `micro.njk`, `quote.njk` | Rendering blocks for each post type |
-| `living-document-notice.njk` | Shown on pages with `living: true` frontmatter |
-| `transmit.njk` | "Transmit" message form (ntfy-backed) — included at bottom of `post.njk` |
-| `steno/footer.njk` | Compact footer with subscribe/contact/RSS links and appearance controls |
+`config/night.js` specifies the order of the source files. Eleventy virtual templates generate `/night/sun.js`, `/night/night.js` and `/night/night.css`. The first script runs before paint. The second is a deferred module. Local font files and licences are in `static/fonts/night/`. `assets/css/night/` contains the shared styles, room and controls, palettes, reading column and timeline. Keep the main text column at most 700px wide and support reduced motion and phone or tablet widths.
 
-### CSS (`assets/css/`, inlined via `{% include %}`)
+`partials/night/studio.njk` references the two sizes of the same illustration under `static/images/night/room/`. Keep its 1402 × 1122 geometry aligned with the canvas in `scene.js` and the markers in `studio.js`. Scene updates stop when hidden, out of view or paused. `sound.js` creates a Web Audio context only after an explicit play action. `room.js` manages live weather, the player, full-screen room view, sleep timer and mix preferences. The site never persists a playing state.
 
-| File | Purpose |
-|------|---------|
-| `steno.css` | Main stylesheet — variables, layout, typography, forms, header/nav/footer, cards, post entries, pagination, archive, 404, transmit |
-| `fonts.css` | Local Inter regular and semibold font faces, loaded by both layouts |
-| `highlight.css` | Code syntax highlighting (paired with highlight.js, loaded conditionally) |
-| `lightbox.css` | Image lightbox overlay |
-| `tinylytics.css` | Tinylytics hits/kudos widget styling |
+`assets/js/night/app.js` normally uses native navigation. During playback the player survives same-origin page changes by replacing `#site` with the fetched Eleventy markup. Pages with embedded scripts fall back to normal navigation. Scope listeners to the current article or delegate them once. Keep player state and dialogs outside the replaced element. `assets/js/theme.js` updates embedded players and Miniroll, `assets/js/lightbox.js` enables image enlargement, and `/js/highlight.js` loads on demand for code blocks.
 
-### Client-Side JS (`assets/js/` → copied to `public/js/`)
-
-| File | Purpose |
-|------|---------|
-| `theme.js` | Theme toggle handler (always loaded) |
-| `highlight.js` | Syntax highlighting — injected only when page contains `<code>` |
-| `lightbox.js` | Image lightbox — injected only when page contains matching `<img>` |
-
-### Fonts
-
-Font roles use `--font-ui`, `--font-reading` and `--font-mono`. Both UI and prose use local Inter from `static/fonts/`; code uses system monospace. Article prose is 20px on desktop, with a 65ch maximum measure. At 1000px and below, prose scales from 17–19px and index previews from 16–18px, with tighter headings and spacing. Shared CSS sets text-size-adjust to 100% to keep mobile text sizing consistent across orientation changes; the viewport meta tag permits user zoom.
+`partials/post-footer.njk` provides the author, permalink, source for links, email reply and older entry. `partials/transmit.njk` renders the message form. `partials/post-entries.njk` renders the type indexes. Static pages can opt into `partials/living-document-notice.njk` via `living: true` and a linked outline via `toc: true`.
 
 ### Content Structure
 
@@ -120,7 +99,7 @@ Tag semantics:
 Custom filters added in config:
 - `excludeDrafts` — filter `draft: true`
 - `limit` — array slice
-- `toc` — generate table of contents from HTML headers
+- `toc` — return headings and HTML with matching ids for the table of contents
 - `buildDuration` — seconds since build start
 - `filterTagList` — strip content-type tags from display
 - Plus filters from `config/date.js`, `config/number.js`, `config/post.js`, `config/stats.js`
@@ -132,7 +111,8 @@ Custom filters added in config:
 | `site.json` | Site title, URL |
 | `author.json` | Author info |
 | `homepage.json` | Tagline, status, `since` year, current focus, Instagram username, music playlist ID, curated rail photograph and main project names |
-| `projects.json` | Software projects (Miniroll, Text Case, etc.) |
+| `projects.json` | Software projects, icons and optional story links |
+| `gallery.json` | Photo metadata, original images and related posts |
 | `external.js` | Other writing sites (Essays at chrishannah.dev, Journeys Through Glass) — also downloads favicons into `public/images/favicons/` at build time |
 | `social.json` | Social media links |
 | `instagram.js` | Fetches latest photo + color palette from Behold.so |
@@ -228,16 +208,11 @@ Vercel auto-deploys from `master`. Preview URLs on PRs. Use `npx vercel inspect 
 ## Project-Specific Learnings
 
 ### Site navigation is shared
-Both `base.njk` and `home-steno.njk` include `partials/editorial/rail.njk`. Change navigation there; the separate layout heads retain their page-specific metadata.
 
-### Homepage ≠ dashboard
-`/` is a reading-led homepage (`pages/blog.njk` + `home-steno.njk`) with ten recent summaries and a projects/elsewhere sidebar. Change content in `pages/blog.njk`, chrome in `home-steno.njk`.
-
-### Two `<head>` sections
-`base.njk` (content pages) and `home-steno.njk` (homepage) have separate `<head>` blocks with different meta tags, OG image logic, and font loading. Sitewide head changes must go in both.
+Change the desktop and mobile links together in `partials/night/header.njk`. Keep the single shared head in `layouts/base.njk`. Check native navigation without JavaScript, then try opening an article, returning to the room and going back with audio enabled.
 
 ### Don't duplicate between `projects.json` and `external.js`
-Homepage and footer render them as separate sections. An item in both shows up twice.
+The homepage lists projects and the footer links to other writing sites. An item in both shows up twice.
 
 ### Tinylytics has no CORS
 Can't be fetched from the browser. Use their embed script — add `<span class="tinylytics_hits">` / `<button class="tinylytics_kudos">` placeholders and the embed fills them. `setInterval` poll if you need to read values from JS (embed loads async).
@@ -246,7 +221,7 @@ Can't be fetched from the browser. Use their embed script — add `<span class="
 `data.posts[0]`, not a flat array. Prefer `sizes.medium.mediaUrl` (stable) over raw `mediaUrl` (signed URL that expires).
 
 ### Filter performance
-Filters called from `base.njk` / `home-steno.njk` run on every rendered page — hundreds of calls per build. Cache aggressively when inputs don't change (see `postsThisYear` in `config/stats.js` for the pattern).
+Filters called from `base.njk` / `listing.njk` run on every rendered page — hundreds of calls per build. Cache aggressively when inputs don't change (see `postsThisYear` in `config/stats.js` for the pattern).
 
 ### Miniroll embed
 Supports `data-color-mode="light|dark|auto"`. Set the attribute **before** the script loads — create the `<script>` dynamically once theme is resolved. When toggling theme after load, update the iframe's `color_mode` query param.

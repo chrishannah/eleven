@@ -1,0 +1,41 @@
+<aside aria-label="Projects and photography">
+    <section>
+        <div class="panel-head">
+            <h2>{% nightIcon "spark", 23 %} Projects</h2>
+            <a class="more" href="/projects/" aria-label="All projects">All {% nightIcon "arrow", 17 %}</a>
+        </div>
+        {% for name in [homepage.mainProjects[0], featuredProject.name, homepage.mainProjects[1]] %}
+            {% for project in projects %}
+                {% if project.name == name %}
+                    <a class="project-row" href="{{ project.url or project.github }}">
+                        {% if project.iconUrl %}<img class="app-icon" width="46" height="46" src="{{ project.iconUrl }}" alt="">{% endif %}
+                        <div>
+                            <strong>{{ project.name | escape }}</strong>
+                            <span>{{ project.description | escape }}</span>
+                        </div>
+                        {% nightIcon "external", 16 %}
+                    </a>
+                {% endif %}
+            {% endfor %}
+        {% endfor %}
+    </section>
+    <section>
+        <div class="panel-head">
+            <h2>{% nightIcon "camera", 21 %} Camera roll</h2>
+            <a class="more" href="/photography/" aria-label="All photography">All {% nightIcon "arrow", 17 %}</a>
+        </div>
+        {% set roll = ["keys", "edinburgh", "sunset", "tejeda", "downs", "waverley"] %}
+        <div data-carousel="{{ roll | join(',') }}" data-at="0">
+            <div class="photo-frame">
+                {% include "partials/night/listing-gallery.njk" %}
+            </div>
+            <div class="photo-caption">
+                <span aria-live="polite">{% for photo in gallery %}{% if photo.id == roll[0] %}{{ photo.caption | escape }}{% endif %}{% endfor %}</span>
+                <div>
+                    <button aria-label="Previous photo" data-step="-1">{% nightIcon "back", 18 %}</button>
+                    <button aria-label="Next photo" data-step="1">{% nightIcon "arrow", 18 %}</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</aside>

@@ -1,0 +1,56 @@
+/* Keep native links useful even when scripting is unavailable. */
+:root:not(.listing-enabled) .night-grid :is(.select, .photo-caption > div) {
+    display: none;
+}
+.night-grid > section, .night-grid aside { min-width: 0; }
+.night-grid .panel-head { flex-wrap: wrap; gap: 8px; }
+.night-grid .app-icon { flex: none; }
+.night-grid .project-row { overflow-wrap: anywhere; }
+.older-writing { display: block; max-width: 760px; }
+.older-writing h1 { font-size: clamp(36px, 6vw, 68px); }
+.older-writing .panel-head { margin-bottom: 24px; }
+
+.log-entry { overflow-wrap: anywhere; }
+.log-entry time { white-space: nowrap; }
+.log-entry:nth-child(1 of :not([hidden]))::before,
+.log-entry:nth-last-child(1 of :not([hidden]))::after { display: none; }
+.log-status:not(.empty) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+.log-status.empty { margin: 32px 0 12px; color: var(--muted); }
+.log-pagination {
+    border-top: 1px solid var(--rule);
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    font: 13px var(--mono);
+}
+.log-pagination > * { display: flex; align-items: center; gap: 6px; padding: 18px 0; }
+.log-pagination span { color: var(--muted); }
+.log-pagination a { color: var(--accent); }
+.log-pagination a:hover { color: var(--ink); }
+.log-pagination .disabled { opacity: .6; }
+
+.photo-grid .open-photo { border-radius: var(--radius); scroll-margin-top: 2em; }
+.photo-grid .open-photo:target { outline: 2px solid var(--accent); outline-offset: 4px; }
+.photo-grid figure { margin: 0; }
+.photo-grid img { height: auto; }
+.photo-journal-heading { margin-top: 36px; }
+#viewer[open] { grid-template-columns: minmax(0, 1fr); }
+#viewer img { max-width: 100%; }
+@media (max-width: 400px) {
+    .night-grid .panel-head { gap: 4px; }
+    .log-pagination { font-size: 11px; }
+    .log-pagination > * { gap: 3px; }
+    .log-pagination svg { width: 13px; }
+    #viewer .view-caption { flex-wrap: wrap; }
+}
+@media (max-width: 345px) {
+    .night-grid .panel-head > .select { margin-block: 8px 0; }
+}

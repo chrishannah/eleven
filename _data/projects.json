@@ -1,6 +1,7 @@
 [
   {
     "name": "Miniroll",
+    "storyUrl": "/miniroll-discover/",
     "icon": "M",
     "iconUrl": "/images/icons/miniroll.png",
     "description": "Create, share, and embed blogrolls with RSS aggregation",
@@ -36,6 +37,8 @@
   },
   {
     "name": "Text Case",
+    "iconUrl": "/images/icons/textcase.png",
+    "storyUrl": "/text-case-is-alive-again/",
     "icon": "T",
     "description": "Text transformation for iOS, Mac, web, and command line",
     "status": "Live",
@@ -53,6 +56,8 @@
   },
   {
     "name": "Text Shot",
+    "iconUrl": "/text-shot/images/icon-2026.png",
+    "storyUrl": "/im-a-developer-again/",
     "icon": "📸",
     "description": "Share quotations as images",
     "status": "Live",

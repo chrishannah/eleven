@@ -121,7 +121,7 @@
   /* purposely ignored */
 }
 
-@media (prefers-color-scheme: dark) {
+[data-theme="dark"] {
   /*!
   Theme: GitHub Dark
   Description: Dark theme as seen on github.com

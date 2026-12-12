@@ -9,55 +9,48 @@ permalink: /projects/
 
 <h1>Projects</h1>
 
-<p class="intro-text">Things I'm building, writing, and maintaining.</p>
-
-{% for site in external %}
-<div class="project-item">
-    <div class="project-heading">
-        {% if site.favicon %}
-        <img src="{{ site.favicon }}" alt="" class="project-icon">
-        {% endif %}
-        <h2><a href="{{ site.url }}" target="_blank" rel="noopener">{{ site.name }}</a></h2>
-    </div>
-    <p class="project-description">{{ site.description }}</p>
-    <div class="project-links">
-        <a href="{{ site.url }}" target="_blank" rel="noopener">{{ site.url | replace("https://", "") }} →</a>
-    </div>
-</div>
-{% endfor %}
-
-{% for project in projects %}
-<div class="project-item">
-    <div class="project-heading">
-        {% if project.iconUrl %}
-        <img src="{{ project.iconUrl }}" alt="" class="project-icon">
-        {% endif %}
-        {% if project.status !== "Live" %}
-        <span class="project-status">{{ project.status }}</span>
-        {% endif %}
-        <h2>
-            {% if project.url %}
-                <a href="{{ project.url }}" target="_blank" rel="noopener">{{ project.name }}</a>
+<div class="all-apps">
+    {% for project in projects %}
+        {% set url = project.url or project.github %}
+        <section id="app-{{ project.name | slugify }}">
+            {% if project.iconUrl %}
+                <img class="app-icon project-icon" src="{{ project.iconUrl }}" alt="" width="64" height="64">
             {% else %}
-                {{ project.name }}
+                <span class="project-letter" aria-hidden="true">{{ project.name | first }}</span>
             {% endif %}
-        </h2>
-    </div>
-    <p class="project-description">{{ project.description }}</p>
-    {% if project.tags %}
-    <div class="project-tags">
-        {% for tag in project.tags %}
-            <span class="project-tag">{{ tag }}</span>
-        {% endfor %}
-    </div>
-    {% endif %}
-    <div class="project-links">
-        {% if project.url %}
-            <a href="{{ project.url }}" target="_blank" rel="noopener">{{ project.url | replace("https://", "") | replace("http://", "") }} →</a>
-        {% endif %}
-        {% if project.github %}
-            <a href="{{ project.github }}" target="_blank" rel="noopener">GitHub →</a>
-        {% endif %}
-    </div>
+            <div>
+                <h2>
+                    {% if url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ project.name }} {% nightIcon 'external', 21 %}</a>
+                    {% else %}{{ project.name }}{% endif %}
+                </h2>
+                <p>{{ project.description }}</p>
+                <div class="project-tags">
+                    {% if project.status != "Live" %}<span class="project-status">{{ project.status }}</span>{% endif %}
+                    {% for tag in project.tags %}<span>{{ tag }}</span>{% endfor %}
+                </div>
+                {% if project.storyUrl or (project.github and project.github != url) %}
+                    <div class="project-links">
+                        {% if project.storyUrl %}<a class="more" href="{{ project.storyUrl }}">Read the story {% nightIcon 'arrow', 16 %}</a>{% endif %}
+                        {% if project.github and project.github != url %}
+                            <a class="more" href="{{ project.github }}" target="_blank" rel="noopener">GitHub {% nightIcon 'external', 16 %}</a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+    {% endfor %}
+
+    {% for site in external %}
+        <section>
+            <span class="project-letter" aria-hidden="true">
+                {% if site.favicon %}<img class="project-icon" src="{{ site.favicon }}" alt="" width="32" height="32">
+                {% else %}{{ site.name | first }}{% endif %}
+            </span>
+            <div>
+                <h2><a href="{{ site.url }}" target="_blank" rel="noopener">{{ site.name }} {% nightIcon 'external', 21 %}</a></h2>
+                <p>{{ site.description }}</p>
+            </div>
+        </section>
+    {% endfor %}
 </div>
-{% endfor %}
+<a class="more" href="{{ author.social.github }}">More on GitHub {% nightIcon 'external', 16 %}</a>

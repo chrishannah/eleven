@@ -1,0 +1,137 @@
+[
+  {
+    "id": "tejeda",
+    "caption": "Tejeda, Gran Canaria",
+    "alt": "Clouds spilling over the sunlit mountains of Gran Canaria",
+    "post": "/gran-canaria-photos/",
+    "src": "/images/2023/11/114-web.jpg",
+    "width": 640,
+    "height": 360
+  },
+  {
+    "id": "guilin",
+    "caption": "Guilin, China",
+    "alt": "Karst hills and boats reflected in a lake at the Reed Flute Scenic Area",
+    "post": "/photo/reed-flute-scenic-area/",
+    "src": "/posts/2025/01/reed-flute-scenic-area-full.jpeg",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "keys",
+    "caption": "Custom Keychron K2",
+    "alt": "Mint, white and pink keys on Chris’s mechanical keyboard",
+    "post": "/custom-key-caps-for-my-keychron-k2-keyboard/",
+    "src": "/images/2021/01/IMG_1092.jpeg",
+    "width": 640,
+    "height": 362
+  },
+  {
+    "id": "wells",
+    "caption": "Wells-next-the-Sea, Norfolk",
+    "alt": "A navigation marker in a still sea, shot on film",
+    "post": "/ive-finally-got-some-35mm-film-developed/",
+    "src": "/images/2023/06/201.jpg",
+    "width": 640,
+    "height": 424
+  },
+  {
+    "id": "sunset",
+    "caption": "Gran Canaria, Spain",
+    "alt": "A winding road beneath a mountain glowing in the last light",
+    "post": "/gran-canaria-photos/",
+    "src": "/images/2023/11/120-web.jpg",
+    "width": 640,
+    "height": 853
+  },
+  {
+    "id": "edinburgh",
+    "caption": "Edinburgh, Scotland",
+    "alt": "A tower in warm evening sunlight",
+    "post": "/edinburgh-photos-february-2023/",
+    "src": "/images/2023/02/Edinburgh_24_Small.jpg",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "downs",
+    "caption": "Dunstable Downs, England",
+    "alt": "Fields and hillsides in golden sunlight, shot on film",
+    "post": "/ive-finally-got-some-35mm-film-developed/",
+    "src": "/images/2023/06/179.jpg",
+    "width": 640,
+    "height": 424
+  },
+  {
+    "id": "village",
+    "caption": "Gran Canaria, Spain",
+    "alt": "A village nestled in the mountains at sunset",
+    "post": "/gran-canaria-photos/",
+    "src": "/images/2023/11/110-web.jpg",
+    "width": 640,
+    "height": 853
+  },
+  {
+    "id": "heybridge",
+    "caption": "Heybridge Basin, Essex",
+    "alt": "Boats across the water at Heybridge Basin",
+    "post": "/photo/heybridge-basin/",
+    "src": "/images/2024/08/heybridge-web.jpeg",
+    "width": 640,
+    "height": 480
+  },
+  {
+    "id": "mogan",
+    "caption": "Puerto de Mogán, Spain",
+    "alt": "A sunlit cobbled street under pink blossoms",
+    "post": "/gran-canaria-photos/",
+    "src": "/images/2023/11/43-web.jpg",
+    "width": 640,
+    "height": 853
+  },
+  {
+    "id": "waverley",
+    "caption": "Edinburgh Waverley",
+    "alt": "Rail lines through Edinburgh, in black and white",
+    "post": "/edinburgh-photos-february-2023/",
+    "src": "/images/2023/02/Edinburgh_25_Small.jpg",
+    "width": 640,
+    "height": 427
+  },
+  {
+    "id": "taurito",
+    "caption": "Gran Canaria, Spain",
+    "alt": "A sailboat against a golden sunset",
+    "post": "/gran-canaria-photos/",
+    "src": "/images/2023/11/28-web.jpg",
+    "width": 640,
+    "height": 853
+  },
+  {
+    "id": "devon",
+    "caption": "Devon, England",
+    "alt": "A shepherd’s hut in the woods",
+    "post": "/photos-from-devon/",
+    "src": "/images/2022/08/DSCF1907Aug-20-202210-22-am.jpg",
+    "width": 640,
+    "height": 320
+  },
+  {
+    "id": "victoria",
+    "caption": "Edinburgh, Scotland",
+    "alt": "Colourful façades on Victoria Street",
+    "post": "/photos-from-a-trip-to-edinburgh/",
+    "src": "/images/2020/10/DSCF0838.jpg",
+    "width": 640,
+    "height": 1007
+  },
+  {
+    "id": "flamingo",
+    "caption": "Flamingo Beach",
+    "alt": "A view of the beach through a shop entrance",
+    "post": "/photo/flamingo-beach/",
+    "src": "/images/2024/07/flamingo-beach-web.jpeg",
+    "width": 640,
+    "height": 480
+  }
+]

@@ -1,0 +1,10 @@
+{% for photo in gallery %}
+    <figure{% if roll and photo.id != roll[0] %} hidden{% endif %}>
+        <a class="open-photo" id="photo-{{ photo.id }}" data-view="{{ photo.id }}" href="{{ photo.post }}"
+           data-src="{{ photo.src }}" aria-label="View {{ photo.caption | escape }}">
+            <img loading="lazy" decoding="async" src="/images/night/gallery/{{ photo.id }}.webp"
+                 width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt | escape }}">
+        </a>
+        <figcaption{% if roll %} hidden{% endif %}>{{ photo.caption | escape }}</figcaption>
+    </figure>
+{% endfor %}

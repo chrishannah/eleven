@@ -1,0 +1,87 @@
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.masthead .k2 {
+  height: auto;
+}
+.quick [data-appearance]:empty {
+  width: 104px;
+}
+.base,
+.base > div {
+  flex-wrap: wrap;
+}
+.base > div {
+  gap: 10px 22px;
+}
+@media (max-width: 980px) {
+  .base > div {
+    width: 100%;
+  }
+  .quick [data-appearance]:empty {
+    width: 36px;
+  }
+}
+@media (max-width: 550px) {
+  .base > div {
+    gap: 16px;
+  }
+  .base > div a:nth-child(-n + 2) {
+    display: none;
+  }
+}
+.matches {
+  overscroll-behavior: contain;
+}
+.matches .result {
+  overflow-wrap: anywhere;
+}
+.search-more,
+.feed-copy {
+  color: var(--accent);
+  font: 550 14px var(--sans);
+  padding: 8px 0;
+}
+.search-more {
+  width: 100%;
+  text-align: left;
+}
+.feed-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 0.8em;
+}
+.feed-copy:hover,
+.search-more:hover {
+  text-decoration: underline;
+}
+.search-message {
+  color: var(--muted);
+  padding: 6px 0;
+}
+.field input {
+  min-width: 0;
+}
+#finder[open] {
+  display: flex;
+  flex-direction: column;
+}
+#viewer .view-caption {
+  justify-content: center;
+}
+.content-block article img[data-zoom] {
+  cursor: zoom-in;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: show-dialog 0.18s ease-out;
+  }
+  @keyframes show-dialog {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  }
+}
