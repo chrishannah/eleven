@@ -1,0 +1,8 @@
+<figure>
+    <a class="open-photo" id="photo-{{ photo.id | escape }}" data-view="{{ photo.id | escape }}" href="{{ photo.post | escape }}"
+       aria-label="View {{ photo.caption | escape }}">
+        <img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="{{ photo.thumb | escape }}"
+             width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt | escape }}">
+    </a>
+    {% if not isHome %}<figcaption>{{ photo.caption | escape }}</figcaption>{% endif %}
+</figure>

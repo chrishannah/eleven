@@ -1,0 +1,26 @@
+<aside aria-label="Projects and photography">
+    {% include "partials/night/project-list.njk" %}
+    {% if photos.length %}
+        <section>
+            <div class="panel-head">
+                <h2>{% nightIcon "camera", 21 %} Camera roll</h2>
+                <a class="more" href="/photography/" aria-label="All photography">All {% nightIcon "arrow", 17 %}</a>
+            </div>
+            <div data-carousel>
+                <div class="photo-frame">
+                    {% set photo = photos | first %}
+                    {% include "partials/night/listing-gallery.njk" %}
+                </div>
+                <div class="photo-caption">
+                    <span aria-live="polite">{{ photo.caption | escape }}</span>
+                    {% if photos.length > 1 %}
+                        <div>
+                            <button aria-label="Previous photo" data-step="-1">{% nightIcon "back", 18 %}</button>
+                            <button aria-label="Next photo" data-step="1">{% nightIcon "arrow", 18 %}</button>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+    {% endif %}
+</aside>

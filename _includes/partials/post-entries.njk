@@ -37,7 +37,7 @@
 
 {% if previewEntries %}{% set preview = post | feedPreview %}{% endif %}
 <article class="post-entry h-entry" data-type="{{ postTypeKey }}">
-    <div class="entry-date">{% if postTypeUrl %}<a class="type" href="{{ postTypeUrl }}">{{ postType }}</a>{% else %}<span class="type">{{ postType }}</span>{% endif %} — <time class="dt-published" datetime="{{ post.data.date }}">{{ post.data.date | displayDate }}</time></div>
+    <div class="entry-date">{% if postTypeUrl %}<a class="type" href="{{ postTypeUrl }}">{{ postType }}</a>{% else %}<span class="type">{{ postType }}</span>{% endif %} — <time class="dt-published" datetime="{{ post.date.toISOString() }}">{{ post.data.date | displayDate }}</time></div>
     {% if 'music' in postTags and post.data.artwork %}
         <img src="{{ post.data.artwork }}" alt="" class="music-artwork"/>
     {% elif post.data.image %}
@@ -50,7 +50,7 @@
         <h2 class="p-name"><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
         {% endif %}
     {% endif %}
-    <div class="entry-excerpt content">
+    <div class="entry-excerpt content prose e-content">
         {% if previewEntries %}{{ preview.html | safe }}{% else %}{{ post.content | safe }}{% endif %}
     </div>
     <div class="post-meta">
@@ -58,7 +58,6 @@
         <a class="u-url" href="{{ post.url | url }}">{% if previewEntries and preview.isExcerpt %}Continue reading{% if post.data.title %}<span class="visually-hidden">: {{ post.data.title }}</span>{% endif %}{% else %}Permalink{% endif %}</a>
     </div>
 </article>
-{% if homeSummaries and loop.first %}{% include "partials/home-sidebar.njk" %}{% endif %}
 {% endfor %}
 
 <nav class="pagination" aria-label="Post pagination">

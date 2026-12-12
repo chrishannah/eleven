@@ -19,7 +19,6 @@ permalink: uses/
 ### Accessories
 
 - MX Master Mouse
-- Keychron K2 with red switches and a custom key set.
 
 ### Phones
 - iPhone 16 

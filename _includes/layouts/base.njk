@@ -1,86 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-
-    <head>
-        <meta name="generator" content="Eleventy">
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-        <meta name="keywords" content="code,blog,programmer,developer,tech,story,essay,thought,web"/>
-
-        <meta name="theme-color" content="#faf8f3">
-        <meta name="fediverse:creator" content="@chrishannah@hachyderm.io"/>
-
-        <!-- Fonts -->
-
-
-        <style>
-            {% include "../../assets/css/fonts.css" %}
-        {% include "../../assets/css/steno.css" %}
-        {% include "../../assets/css/editorial.css" %}
-            {% include "../../assets/css/highlight.css" %}
-            {% include "../../assets/css/lightbox.css" %}
-            {% include "../../assets/css/tinylytics.css" %}
-        </style>
-
-        <link rel="me" href="https://micro.blog/ChrisHannah"/>
-        <link rel="me" href="https://github.com/chrishannah"/>
-        <meta name="pocket-site-verification" content="b9fdccdecc6f0b9e69b03cdebe20e7"/>
-        <meta name="google-site-verification" content="Chw2h37fUgKvTGRa3AZxs1MirZXhMELRSdC8UmrR_jM"/>
-        <meta name="p:domain_verify" content="cce9b0fd8aedc78145dfb114fcfe425e"/>
-        <link href="https://x.com/chrishannah" rel="me">
-        <link rel="webmention" href="https://webmention.io/chrishannah.me/webmention"/>
-        <link rel="pingback" href="https://webmention.io/chrishannah.me/xmlrpc"/>
-
-        <!-- RSS Feeds -->
-        <link rel="alternate" type="application/rss+xml" href="https://chrishannah.me/feed" title="Chris Hannah">
-
-        <!-- Analytics -->
-        <script src="https://tinylytics.app/embed/e7KoNsv_jq9FizddEYyk.js?hits&kudos" defer></script>
-        <script defer src="/_vercel/insights/script.js"></script>
-
-        <!-- Favicon -->
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-
-        <!-- Open Graph -->
-        <meta property="og:title" content="{{ title }}">
-        <meta property="twitter:title" content="{{ title }}">
-        <meta property="og:type" content="article">
-        <meta property="twitter:url" content="https://chrishannah.me{{ page.url }}">
-        <meta property="og:url" content="https://chrishannah.me{{ page.url }}">
-        <meta property="twitter:domain" content="chrishannah.me">
-        <meta property="og:logo" content="https://chrishannah.me/cv/profile.jpg"/>
-
-        <!-- Indie Auth -->
-        <link rel="authorization_endpoint" href="https://indieauth.com/auth">
-        <link rel="token_endpoint" href="https://tokens.indieauth.com/token">
-        <link rel="micropub" href="https://chrishannah.me/api/micropub">
-
-        {% if image %}
-            <meta property="og:image" content="{{ image }}">
-            <meta property="twitter:image" content="{{ image }}">
-            <meta property="twitter:card" content="summary_large_image">
-        {% elif title and env.ELEVENTY_ENV != 'development' %}
-            {% if artist and artwork %}
-                <meta property="og:image" content="https://chrishannah.me/api/og?title={{ title | urlencode }}&amp;artist={{ artist | urlencode }}&amp;artwork={{ artwork | urlencode }}">
-                <meta property="twitter:image" content="https://chrishannah.me/api/og?title={{ title | urlencode }}&amp;artist={{ artist | urlencode }}&amp;artwork={{ artwork | urlencode }}">
-            {% else %}
-                <meta property="og:image" content="https://chrishannah.me/api/og?title={{ title | urlencode }}">
-                <meta property="twitter:image" content="https://chrishannah.me/api/og?title={{ title | urlencode }}">
-            {% endif %}
-            <meta property="twitter:card" content="summary_large_image">
-        {% else %}
-            <meta property="twitter:card" content="summary">
-        {% endif %}
-
-        {% if title %}
-            <title>{{ title }} | Chris Hannah</title>
-        {% else %}
-            <title>Chris Hannah</title>
-        {% endif %}
-
-{% include "partials/editorial/theme-head.njk" %}
-    </head>
+<html lang="{{ site.language }}" class="night">
 
     {% set bodyType = pageType %}
     {% if not bodyType and tags %}
@@ -94,50 +13,69 @@
         {% elif 'post' in tags %}{% set bodyType = "post" %}
         {% endif %}
     {% endif %}
-    <body{% if bodyType %} data-page-type="{{ bodyType }}"{% endif %}>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="site-shell">
-        {% include "partials/editorial/rail.njk" %}
-        <div class="site-main">
+    <head>
+        <meta name="generator" content="Eleventy">
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+        <meta name="keywords" content="code,blog,programmer,developer,tech,story,essay,thought,web"/>
 
-        <div class="page-content">
-            <main id="main-content" tabindex="-1" class="content-block">
+        <meta name="theme-color" content="#0c0d1e">
+        <meta name="fediverse:creator" content="@chrishannah@hachyderm.io"/>
+
+        <link rel="preload" href="/fonts/night/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="/fonts/night/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+        <script src="/night/sun.js"></script>
+        <link rel="stylesheet" href="/night/night.css">
+        <script type="module" src="/night/night.js"></script>
+        <noscript>
+            <style>
+                .quick button,.shortcuts,.select,#diorama button,#player-slot{display:none!important}
+                @media(max-width:800px){ #mobile-menu[hidden]{display:grid!important}}
+            </style>
+        </noscript>
+
+        <link rel="me" href="{{ author.social.microblog | escape }}"/>
+        <link rel="me" href="{{ author.social.github | escape }}"/>
+        <meta name="pocket-site-verification" content="b9fdccdecc6f0b9e69b03cdebe20e7"/>
+        <meta name="google-site-verification" content="Chw2h37fUgKvTGRa3AZxs1MirZXhMELRSdC8UmrR_jM"/>
+        <meta name="p:domain_verify" content="cce9b0fd8aedc78145dfb114fcfe425e"/>
+        <link href="{{ author.social.twitter | escape }}" rel="me">
+        <link rel="webmention" href="https://webmention.io/chrishannah.me/webmention"/>
+        <link rel="pingback" href="https://webmention.io/chrishannah.me/xmlrpc"/>
+
+        <!-- RSS Feeds -->
+        <link rel="alternate" type="application/rss+xml" href="{{ site.url }}/feed" title="{{ site.title | escape }}">
+
+        <!-- Analytics -->
+        <script src="https://tinylytics.app/embed/e7KoNsv_jq9FizddEYyk.js?hits&kudos" defer></script>
+        <script defer src="/_vercel/insights/script.js"></script>
+
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+        <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=night">
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+        <link rel="manifest" href="/site.webmanifest">
+        <meta name="application-name" content="{{ site.title | escape }}">
+        {% include "partials/night/social.njk" %}
+
+        <!-- Indie Auth -->
+        <link rel="authorization_endpoint" href="https://indieauth.com/auth">
+        <link rel="token_endpoint" href="https://tokens.indieauth.com/token">
+        <link rel="micropub" href="{{ site.url }}/api/micropub">
+
+    </head>
+
+    <body data-page="{% if page.url == '/' %}home{% else %}page{% endif %}"{% if bodyType %} data-page-type="{{ bodyType }}"{% endif %}>
+        <a class="skip" href="#main-content">Skip to content</a>
+        <div id="site">
+            {% include "partials/night/header.njk" %}
+            <main id="main-content" tabindex="-1"{% if not indexPage or pageType %} class="content-block inside"{% endif %}>
                 {{ content | safe }}
             </main>
+            {% include "partials/night/footer.njk" %}
         </div>
-
-
-    {% include "partials/steno/footer.njk" %}
-        </div>
-    </div>
-
-        <script>
-            var codeHighlightingEnabled = document
-                .getElementsByTagName('code')
-                .length != 0;
-            if (codeHighlightingEnabled) {
-                const script = document.createElement("script");
-                script.src = '/js/highlight.js';
-                script.async = true;
-                document
-                    .body
-                    .appendChild(script);
-            }
-
-            var images = document.querySelectorAll('.page-content article img:not(.u-photo):not(.project-icon):not([width="24"]):not([height="24"])');
-            if (images.length > 0) {
-                const lightboxScript = document.createElement("script");
-                lightboxScript.src = '/js/lightbox.js';
-                lightboxScript.onload = function () {
-                    if (typeof initLightbox === 'function') {
-                        initLightbox();
-                    }
-                };
-                document
-                    .body
-                    .appendChild(lightboxScript);
-            }
-        </script>
-        <script src="/js/theme.js?v=editorial-3"></script>
+        <dialog id="finder" aria-label="Search"></dialog>
+        <dialog id="viewer" aria-label="Photograph"></dialog>
+        {% if prototypeStyles.enabled and page.url == '/' %}{% include "prototypes/home-styles.njk" %}{% endif %}
     </body>
 </html>

@@ -22,6 +22,7 @@
 		<atom:link href="{{ permalink | absoluteUrl(metadata.url) }}" rel="self" type="application/rss+xml"/>
 		<description>{{ metadata.subtitle }}</description>
 		<language>{{ metadata.language }}</language>
+		{% include "partials/night/feed-image.njk" %}
 		{% for post in collections.micro | reverse | limit(20) %}
 			{%- set absolutePostUrl=post.url | absoluteUrl(metadata.url) %}
 			<item>

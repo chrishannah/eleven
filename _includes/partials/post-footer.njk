@@ -1,12 +1,15 @@
-<div class="post-meta">
-    <p>
-        <a rel="author" class="p-author h-card h-card-hidden" href="{{ author.url }}">{{ author.name }}</a>
-        <a class="u-url" href="{{ url | url }}">Permalink</a>
-        {% if link %}
-            <br/>
-            <a class="u-url" href="{{ link | url }}">Source</a>
-        {% endif %}
-        <br/>
-        <a href="mailto:{{ author.email }}?subject=RE%3A%20{{ title }}">Reply via Email</a>
-    </p>
+{% set postNum = page.url | postNumber(collections.all) %}
+{% set older = collections.all | getPreviousCollectionItem(page) %}
+<div class="post-meta tail">
+    <a rel="author" class="p-author h-card h-card-hidden" href="{{ author.url }}">{{ author.name }}</a>
+    <div class="post-links">
+        <a class="u-url" href="{{ page.url }}">Permalink{% if postNum %} #{{ postNum }}{% endif %}</a>
+        {% if link %}<a href="{{ link | escape }}">Source {% nightIcon 'external', 14 %}</a>{% endif %}
+        <a href="mailto:{{ author.email }}?subject=RE%3A%20{{ (title or page.url) | urlencode }}">Reply via email</a>
+    </div>
+    {% if older and not older.data.draft %}
+        <a class="next-post" href="{{ older.url }}" rel="prev">
+            <span>{{ (older.data.title or (older.date | displayDate)) | escape }}</span> {% nightIcon 'arrow', 17 %}
+        </a>
+    {% endif %}
 </div>

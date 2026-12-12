@@ -1,0 +1,77 @@
+{
+  "/images/2023/11/114-web.jpg": {
+    "id": "tejeda",
+    "alt": "Clouds spilling over the sunlit mountains of Gran Canaria",
+    "caption": "Tejeda, Gran Canaria"
+  },
+  "/posts/2025/01/reed-flute-scenic-area-full.jpeg": {
+    "id": "guilin",
+    "alt": "Karst hills and boats reflected in a lake at the Reed Flute Scenic Area",
+    "caption": "Guilin, China"
+  },
+  "/images/2021/01/IMG_1092.jpeg": {
+    "id": "keys",
+    "alt": "Mint, white and pink keys on a mechanical keyboard",
+    "caption": "Desk detail, 2021"
+  },
+  "/images/2023/06/201.jpg": {
+    "id": "wells",
+    "alt": "A navigation marker in a still sea, shot on film",
+    "caption": "Wells-next-the-Sea, Norfolk"
+  },
+  "/images/2023/11/120-web.jpg": {
+    "id": "sunset",
+    "alt": "A winding road beneath a mountain glowing in the last light",
+    "caption": "Gran Canaria, Spain"
+  },
+  "/images/2023/02/Edinburgh_24_Small.jpg": {
+    "id": "edinburgh",
+    "alt": "A tower in warm evening sunlight",
+    "caption": "Edinburgh, Scotland"
+  },
+  "/images/2023/06/179.jpg": {
+    "id": "downs",
+    "alt": "Fields and hillsides in golden sunlight, shot on film",
+    "caption": "Dunstable Downs, England"
+  },
+  "/images/2023/11/110-web.jpg": {
+    "id": "village",
+    "alt": "A village nestled in the mountains at sunset",
+    "caption": "Gran Canaria, Spain"
+  },
+  "/images/2024/08/heybridge-web.jpeg": {
+    "id": "heybridge",
+    "alt": "Boats across the water at Heybridge Basin",
+    "caption": "Heybridge Basin, Essex"
+  },
+  "/images/2023/11/43-web.jpg": {
+    "id": "mogan",
+    "alt": "A sunlit cobbled street under pink blossoms",
+    "caption": "Puerto de Mogán, Spain"
+  },
+  "/images/2023/02/Edinburgh_25_Small.jpg": {
+    "id": "waverley",
+    "alt": "Rail lines through Edinburgh, in black and white",
+    "caption": "Edinburgh Waverley"
+  },
+  "/images/2023/11/28-web.jpg": {
+    "id": "taurito",
+    "alt": "A sailboat against a golden sunset",
+    "caption": "Gran Canaria, Spain"
+  },
+  "/images/2022/08/DSCF1907Aug-20-202210-22-am.jpg": {
+    "id": "devon",
+    "alt": "A shepherd’s hut in the woods",
+    "caption": "Devon, England"
+  },
+  "/images/2020/10/DSCF0838.jpg": {
+    "id": "victoria",
+    "alt": "Colourful façades on Victoria Street",
+    "caption": "Edinburgh, Scotland"
+  },
+  "/images/2024/07/flamingo-beach-web.jpeg": {
+    "id": "flamingo",
+    "alt": "A view of the beach through a shop entrance",
+    "caption": "Flamingo Beach"
+  }
+}

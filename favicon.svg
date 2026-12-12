@@ -1,12 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&amp;display=swap');
-    text {
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: 72px;
-      fill: #f97316;
-    }
-  </style>
-  <text x="50" y="50" text-anchor="middle" dominant-baseline="central">C</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Chris Hannah">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#35305b"/>
+      <stop offset="1" stop-color="#14142c"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="#544978"/>
+  <rect x="1" y="1" width="30" height="28" rx="6" fill="url(#sky)"/>
+  <g shape-rendering="crispEdges">
+    <path fill="#c2a3ff" d="M12 6h8v2h-4v2h-2v2h-2v6h2v2h2v2h4v-2h4v2h-2v2h-4v2h-6v-2H8v-2H6v-4H4v-6h2v-2h2V8h4z"/>
+    <path fill="#f5eaff" d="M12 6h8v2h-4v2h-2v2h-2v6h2v2h2v2h-4v-2h-2v-2H8v-6h2V8h2z"/>
+    <path fill="#ffca82" d="M22 6h2v4h4v2h-4v4h-2v-4h-4v-2h4z"/>
+    <path fill="#85edd3" d="M22 24h6v2h-6z"/>
+  </g>
 </svg>

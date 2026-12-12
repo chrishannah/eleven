@@ -1,0 +1,6 @@
+---
+permalink: /night/search.json
+eleventyExcludeFromCollections: true
+---
+{% set photos = collections.photography | photoRoll(site.url, photoDetails) %}
+{{ collections.all | searchIndex(projects, photos) | safe }}

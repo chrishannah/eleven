@@ -1,0 +1,6 @@
+---
+permalink: /night/night.js
+eleventyExcludeFromCollections: true
+---
+const studioObjects = {{ collections.all | roomStories(projects, site.url) | safe }};
+{% nightAsset "night.js" %}

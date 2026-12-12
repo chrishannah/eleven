@@ -2,5 +2,20 @@
 layout: layouts/base
 ---
 
-<h1 class="page-title">{{ title }}</h1>
+{% if pageType == "photography" %}
+    <h1 class="page-title">{{ title }}</h1>
+{% else %}
+    <h1 class="page-title">Writing</h1>
+    <nav class="filters" aria-label="Writing by type">
+        {% for label, href in [
+            ["Everything", "/archive/"], ["Posts", "/archive/post/"], ["Links", "/archive/link/"],
+            ["Essays", "/archive/essay/"], ["Micro", "/archive/micro/"],
+            ["Music", "/archive/music/"], ["Notes", "/archive/note/"]
+        ] %}
+            {% if label != "Notes" or collections.note.length %}
+                <a href="{{ href }}"{% if page.url == href %} aria-current="page"{% endif %}>{{ label }}</a>
+            {% endif %}
+        {% endfor %}
+    </nav>
+{% endif %}
 {{ content | safe }}

@@ -1,0 +1,10 @@
+<footer class="base">
+    <a href="/">{{ site.title | escape }}</a>{% if collections.all.length %}<span>Archive from {{ collections.all[0].date.getFullYear() }}.</span>{% endif %}
+    <div>
+        {% for website in external %}<a href="{{ website.url }}">{{ website.name }} ↗</a>{% endfor %}
+        <a href="/uses/">Uses</a>
+        <a href="/blogroll/">Blogroll</a>
+        <a href="/contact/">Contact</a>
+        <a href="/feed/index.xml">RSS {% nightIcon "rss", 14 %}</a>
+    </div>
+</footer>

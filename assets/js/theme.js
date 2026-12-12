@@ -1,45 +1,35 @@
-// Persist the appearance across homepage and article navigation.
-(function () {
-    'use strict';
-    const root = document.documentElement;
-    const systemDark = matchMedia('(prefers-color-scheme: dark)');
-    let preference = root.dataset.theme || 'light';
-    function applyTheme(theme) {
-        preference = theme;
-        root.setAttribute('data-theme', theme);
-        document.querySelectorAll('input[name="appearance"]').forEach(input => {
-            input.checked = input.value === theme;
-        });
-        const mode = theme === 'auto' ? (systemDark.matches ? 'dark' : 'light') : theme;
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#2b2928' : '#faf8f3');
-        const iframe = document.querySelector('.blogroll-content iframe');
-        if (iframe && iframe.src) {
-            const url = new URL(iframe.src);
+// Keep embedded players and Miniroll in sync with the resolved appearance.
+// Only change a URL when necessary to avoid restarting active playback.
+function syncEmbeds() {
+    const mode = document.documentElement.dataset.theme;
+    document.querySelectorAll('.music-player iframe, .blogroll-page iframe').forEach(player => {
+        if (!player.src) return;
+        const url = new URL(player.src);
+        if (url.hostname === 'embed.music.apple.com') {
+            url.searchParams.set('theme', mode);
+        } else if (url.hostname === 'open.spotify.com') {
+            if (mode === 'dark') url.searchParams.set('theme', '0');
+            else url.searchParams.delete('theme');
+        } else if (url.hostname === 'www.miniroll.app' || url.hostname === 'miniroll.app') {
             url.searchParams.set('color_mode', mode);
-            if (iframe.src !== url.toString()) iframe.src = url.toString();
+        } else {
+            return;
         }
-        document.querySelectorAll('.music-player iframe').forEach(player => {
-            const url = new URL(player.src);
-            if (url.hostname === 'embed.music.apple.com') {
-                url.searchParams.set('theme', mode);
-            } else if (url.hostname === 'open.spotify.com') {
-                // Spotify offers a dark variant and its default artwork-coloured variant.
-                if (mode === 'dark') url.searchParams.set('theme', '0');
-                else url.searchParams.delete('theme');
-            } else {
-                return;
-            }
-            // Changing src reloads the player; avoid interrupting it if the mode is unchanged.
-            if (player.src !== url.toString()) player.src = url.toString();
-        });
-    }
-    applyTheme(preference);
-    document.querySelectorAll('input[name="appearance"]').forEach(input => {
-        input.addEventListener('change', () => {
-            if (!input.checked) return;
-            try { localStorage.setItem('theme-preference', input.value); } catch (e) {}
-            applyTheme(input.value);
-        });
+        if (player.src !== url.toString()) player.src = url.toString();
     });
-    systemDark.addEventListener('change', () => { if (preference === 'auto') applyTheme('auto'); });
-})();
+}
+addEventListener('daylight', syncEmbeds);
+
+function mountEmbeds() {
+    const blogroll = document.querySelector('[data-blogroll]');
+    if (blogroll && !blogroll.querySelector('script')) {
+        const script = document.createElement('script');
+        script.src = blogroll.dataset.blogroll;
+        Object.assign(script.dataset, {
+            showTitle: 'true', showLatestPost: 'true', random: 'true', showSuggest: 'true',
+            colorMode: document.documentElement.dataset.theme
+        });
+        blogroll.append(script);
+    }
+    syncEmbeds();
+}

@@ -1,83 +1,33 @@
-<ul class="archive-list">
-  {% set currentYear = 1000 %}
-  {% set currentMonth = 12 %}
-  {% set firstMonthPrinted = false %}
-
-  {% for post in archivePosts | reverse %}
-    {% set postYear = post.data.date.getFullYear() %}
-    {% set postMonth = post.data.date.getMonth() %}
-
-    {% if postYear != currentYear %}
-      {% if firstMonthPrinted %}
-        </div>
-      {% endif %}
-      {% if currentMonth != 12 or currentYear != 1000 %}
-        <hr class="year-divider">
-      {% endif %}
-    {% endif %}
-
-    {% if postMonth != currentMonth or postYear != currentYear %}
-      {% if firstMonthPrinted and postYear == currentYear %}
-        </div>
-      {% endif %}
-      <h3 class="archive-month-header">{{ postMonth | monthNumberToName }} {{ postYear }}</h3>
-      <div class="archive-month-group">
-    {% endif %}
-
-    {% set postTags = post.data.tags or [] %}
-    {% set archiveType = "" %}
-    {% set archiveTypeUrl = "" %}
-    {% if 'essay' in postTags %}
-      {% set archiveType = "Essay" %}{% set archiveTypeUrl = "/essay/" %}
-    {% elif 'link' in postTags %}
-      {% set archiveType = "Link" %}{% set archiveTypeUrl = "/link/" %}
-    {% elif 'micro' in postTags %}
-      {% set archiveType = "Micro" %}{% set archiveTypeUrl = "/micro/" %}
-    {% elif 'photography' in postTags %}
-      {% set archiveType = "Photo" %}{% set archiveTypeUrl = "/photography/" %}
-    {% elif 'quote' in postTags %}
-      {% set archiveType = "Quote" %}
-    {% elif 'music' in postTags %}
-      {% set archiveType = "Music" %}{% set archiveTypeUrl = "/music/" %}
-    {% elif 'note' in postTags %}
-      {% set archiveType = "Note" %}{% set archiveTypeUrl = "/note/" %}
-    {% else %}
-      {% set archiveType = "Post" %}{% set archiveTypeUrl = "/post/" %}
-    {% endif %}
-
-    {% set archiveDisplayTags = postTags | filterTagList %}
-    <li>
-      <span class="post-meta monospace-font">{{ post.data.date | dayAndMonth }} ・ </span>
-
-      {% if post.data.title %}
-        <a href="/{{ post.data.permalink }}" class="list-card-title archive-title">{{ post.data.title }}</a>
-      {% else %}
-        {% if post.data.tags and "quote" in post.data.tags %}
-          <a href="/{{ post.data.permalink }}" class="list-card-title archive-title">{{ post.data.quote | microExcerpt }}</a>
-        {% elif post.data.tags and "note" in post.data.tags %}
-          <a href="/{{ post.data.permalink }}" class="list-card-title archive-title">Untitled note</a>
-        {% else %}
-          <a href="/{{ post.data.permalink }}" class="list-card-title archive-title">{{ post.content | microExcerpt }}</a>
-        {% endif %}
-      {% endif %}
-
-      {% if showType %}
-        {% if archiveTypeUrl %}<a class="archive-type" href="{{ archiveTypeUrl }}">{{ archiveType }}</a>{% else %}<span class="archive-type">{{ archiveType }}</span>{% endif %}
-      {% endif %}
-
-      {% if archiveDisplayTags.length %}
-        <span class="archive-tags">
-          {% for tag in archiveDisplayTags %}<span class="post-tag">{{ tag }}</span>{% endfor %}
-        </span>
-      {% endif %}
-    </li>
-
-    {% set currentYear = postYear %}
-    {% set currentMonth = postMonth %}
-    {% set firstMonthPrinted = true %}
-  {% endfor %}
-
-  {% if firstMonthPrinted %}
-    </div>
-  {% endif %}
-</ul>
+<div class="archive-list">
+    {%- set currentYear = 0 %}
+    {%- for post in archivePosts | excludeDrafts | reverse %}
+        {%- set year = post.date.getFullYear() %}
+        {%- if year != currentYear %}
+            {%- if not loop.first %}</ul>{% endif %}
+            <h2 id="year-{{ year }}">{{ year }}</h2>
+            <ul aria-labelledby="year-{{ year }}">
+            {%- set currentYear = year %}
+        {%- endif %}
+        {%- set postTags = post.data.tags or [] %}
+        {%- set kind = "post" %}
+        {%- for key in ["link", "essay", "micro", "photography", "quote", "music", "note"] %}
+            {%- if key in postTags and kind == "post" %}{% set kind = key %}{% endif %}
+        {%- endfor %}
+        {%- set label = "Photo" if kind == "photography" else kind | capitalize %}
+        {%- set displayTags = postTags | filterTagList %}
+        {%- set entry = post | listingSummary %}
+        <li>
+            <time datetime="{{ post.date.toISOString() }}">{{ post.date | dayAndMonth }}</time>
+            <div>
+                <a class="archive-title" href="{{ post.url | escape }}">{{ entry.title | escape }}</a>
+                {%- if displayTags.length %}
+                    <div class="post-tags">{% for tag in displayTags %}<span class="post-tag">{{ tag | escape }}</span>{% endfor %}</div>
+                {%- endif %}
+            </div>
+            {%- if showType and kind != "quote" %}
+                <a class="archive-type" href="/{{ kind }}/">{{ label }}</a>
+            {%- endif %}
+        </li>
+        {%- if loop.last %}</ul>{% endif %}
+    {%- endfor %}
+</div>
