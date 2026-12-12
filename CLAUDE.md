@@ -52,7 +52,7 @@ Music post pages derive an optional official player from the existing `musicUrl`
 
 `config/projects.js` ranks live projects by the dates of their published stories and title mentions, preserving catalogue order for ties. The intro uses projects with their own websites. The sidebar links to the live website or repository. `config/studio.js` matches the objects in the room to the newest relevant published articles. It reads dates, excerpts, project artwork and links from their source records. Objects with no matching article are omitted.
 
-`config/photography.js` builds one newest-first photo index for the homepage, viewer, Photos page and search. It uses publication dates and preserves image order within a post. Photography posts, notes and posts with `cameraRoll: true` contribute local cover and inline images. For ordinary posts, camera make/model tags and camera filenames help distinguish photographs from screenshots. Use `cameraRoll: false` to exclude a post. Published photos from the configured Behold feed join the same list on the next build. If the feed is absent, the blog photos still work.
+`config/photography.js` builds one newest-first photo index for the homepage, viewer, Photos page and search. These templates use the same published `collections.photography` posts as the photo journal. Add `tags: [photography]` to a post and include local images in the body or the `image` cover. Photos follow publication date and keep their order within a post. Use `cameraRoll: false` to keep a tagged post in the journal while excluding its images from the roll.
 
 Sharp generates metadata-free, content-addressed WebP previews under `public/night/photos/`. The homepage renders only the first slide and requests `/night/photos.json` on interaction. The Photos page shows the latest batch, an expandable archive and the paginated photo journal. The journal follows the `photography` tag. Keep captions with the images in the source posts. No manual list of gallery entries or thumbnails is needed.
 
@@ -122,12 +122,11 @@ Custom filters added in config:
 |------|---------|
 | `site.json` | Site title, URL, introduction and share card copy |
 | `author.json` | Author info |
-| `homepage.json` | Instagram feed configuration and settings for the earlier homepage layouts |
+| `homepage.json` | Settings for the earlier homepage layouts |
 | `projects.json` | Software projects, icons and optional story links |
 | `photoDetails.json` | Optional legacy anchors, alt text and fallback captions keyed by image path. These do not control inclusion or order |
 | `external.js` | Other writing sites (Essays at chrishannah.dev, Journeys Through Glass) — also downloads favicons into `public/images/favicons/` at build time |
 | `social.json` | Social media links |
-| `instagram.js` | Reads the configured Behold feed, including visible posts and photo albums |
 | `github.js` | Fetches recent activity/commits from GitHub API at build time (avoids client-side rate limits) |
 | `build.js` | Build timestamp |
 | `env.js` | Environment variables exposed to templates |
@@ -202,7 +201,6 @@ Standalone Next.js (Chakra UI) app for editing posts via a web UI. Ignored by th
 |---------|---------|
 | Vercel | Hosting + serverless functions. Auto-deploys from `master`. |
 | Tinylytics | Analytics + hits + kudos widget. Embed-only — no CORS, so client-side fetches don't work. |
-| Behold.so | Instagram feed proxy (build-time fetch). |
 | GitHub API | Recent activity (build-time via Octokit, to avoid client 60/hr rate limit). |
 | ntfy | Push notifications for the Transmit form. Public topic on `ntfy.sh` by default; topic name acts as the secret. |
 | IndieAuth | Auth for Micropub posting. |
@@ -228,9 +226,6 @@ The homepage lists projects and the footer links to other writing sites. An item
 
 ### Tinylytics has no CORS
 Can't be fetched from the browser. Use their embed script — add `<span class="tinylytics_hits">` / `<button class="tinylytics_kudos">` placeholders and the embed fills them. `setInterval` poll if you need to read values from JS (embed loads async).
-
-### Behold.so response shape
-`data.posts[0]`, not a flat array. Prefer `sizes.medium.mediaUrl` (stable) over raw `mediaUrl` (signed URL that expires).
 
 ### Filter performance
 Filters called from `base.njk` / `listing.njk` run on every rendered page — hundreds of calls per build. Cache aggressively when inputs don't change (see `postsThisYear` in `config/stats.js` for the pattern).

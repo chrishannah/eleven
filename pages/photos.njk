@@ -2,5 +2,5 @@
 permalink: /night/photos.json
 eleventyExcludeFromCollections: true
 ---
-{% set photos = collections.all | photoRoll(site.url, instagram, photoDetails) %}
+{% set photos = collections.photography | photoRoll(site.url, photoDetails) %}
 {{ photos | dump | safe }}

@@ -11,7 +11,7 @@ permalink: "photography/{{ pagination.pageNumber | getPermalinkSuffixFromPageNum
 ---
 
 {% if pagination.pageNumber == 0 %}
-    {% set photos = collections.all | photoRoll(site.url, instagram, photoDetails) %}
+    {% set photos = collections.photography | photoRoll(site.url, photoDetails) %}
     {% if photos.length %}
         <div class="photo-grid">
             {% for photo in photos | limit(12) %}{% include "partials/night/listing-gallery.njk" %}{% endfor %}

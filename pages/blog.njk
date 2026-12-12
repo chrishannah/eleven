@@ -15,7 +15,7 @@ eleventyExcludeFromCollections: true
 
 {% set isHome = pagination.pageNumber == 0 %}
 {% if isHome %}
-    {% set photos = collections.all | photoRoll(site.url, instagram, photoDetails) %}
+    {% set photos = collections.photography | photoRoll(site.url, photoDetails) %}
     {% set homeProjects = projects | homepageProjects(collections.all, site.url) %}
     {% include "partials/night/studio.njk" %}
 {% endif %}

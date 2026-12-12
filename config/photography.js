@@ -13,43 +13,14 @@ const text = (value) =>
     .trim();
 const caption = (value) => (value.length > 85 ? value.slice(0, 84).replace(/\s+\S*$/, '') + '…' : value);
 
-// Screenshots can have EXIF too. Check the primary TIFF directory for camera
-// make/model tags without decoding, exposing or retaining any metadata values.
-export function hasCamera(exif) {
-  if (!exif) return false;
-  const data = exif.subarray(exif.toString('ascii', 0, 4) === 'Exif' ? 6 : 0);
-  if (data.length < 8) return false;
-  const order = data.toString('ascii', 0, 2);
-  if (!['II', 'MM'].includes(order)) return false;
-  const view = new DataView(data.buffer, data.byteOffset, data.length);
-  const le = order === 'II';
-  if (view.getUint16(2, le) !== 42) return false;
-  const start = view.getUint32(4, le);
-  if (start < 8 || start + 2 > data.length) return false;
-  const count = view.getUint16(start, le);
-  for (let i = 0; i < count; i++) {
-    const at = start + 2 + 12 * i;
-    if (at + 12 > data.length) break;
-    const tag = view.getUint16(at, le);
-    if ((tag === 0x10f || tag === 0x110) && view.getUint32(at + 4, le) > 1) return true;
-  }
-  return false;
-}
-
 function candidates(post, siteURL) {
   const { data, date, url } = post;
   if (data.draft || !/^\/(?!\/)/.test(url) || data.cameraRoll === false) return [];
-  const tags = [data.tags, data.categories].flat();
-  const explicit = data.cameraRoll || tags.some((tag) => ['photography', 'photo', 'note'].includes(tag));
-  if (!explicit && (tags.includes('link') || tags.includes('music'))) return [];
+  if (![data.tags].flat().includes('photography')) return [];
   const items = [];
-  function add(source, full, title, alt, cover = false) {
+  function add(source, full, title, alt) {
     const file = localCover(source, siteURL);
     if (!file) return;
-    // Legacy syndicated cover art is mixed into the migrated WordPress library.
-    const cameraName = /\/(?:IMG[_-]|DSCF?|PXL[_-])\d.*\.jpe?g$/i.test(file);
-    const migrated = String(source).includes('/wp-content/uploads/');
-    if (!explicit && !cameraName && (migrated || (cover && !file.startsWith('posts/')))) return;
     const original = localCover(full, siteURL) || file;
     const path = (f) => '/' + f.replace(/^static\//, '');
     items.push({
@@ -58,14 +29,12 @@ function candidates(post, siteURL) {
       src: path(original),
       date,
       post: url,
-      explicit,
-      cameraName,
       title: text(title),
       alt: text(alt),
       story: text(data.title),
     });
   }
-  if (data.image) add(data.image, null, '', data.imageAlt, true);
+  if (data.image) add(data.image, null, '', data.imageAlt);
   if (!/<img\b/i.test(post.content)) return items;
   const $ = load(post.content, {}, false);
   $('img[src]').each((_, img) => {
@@ -103,56 +72,10 @@ function candidates(post, siteURL) {
   return items;
 }
 
-// The public feed can be absent, captionless, or contain albums and videos.
-function instagramPhotos(feed) {
-  const result = [];
-  for (const post of feed?.posts || []) {
-    const date = new Date(post.timestamp);
-    if (
-      !Number.isFinite(+date) ||
-      post.visibility !== 'visible' ||
-      !/^https:\/\/(?:www\.)?instagram\.com\//i.test(post.permalink)
-    )
-      continue;
-    const children = post.mediaType === 'CAROUSEL_ALBUM' ? post.children : [post];
-    for (const item of children || []) {
-      if (item.mediaType !== 'IMAGE' || (item.visibility && item.visibility !== 'visible')) continue;
-      const preview = item.sizes?.medium || item.sizes?.small || item.sizes?.large;
-      const original = item.sizes?.full || item.sizes?.large || preview;
-      if (
-        ![preview, original].every((size) =>
-          /^https:\/\/(?:[\w-]+\.)*behold\.pictures\//.test(size?.mediaUrl),
-        )
-      )
-        continue;
-      const label =
-        text(item.prunedCaption || item.caption || post.prunedCaption || post.caption) ||
-        'Instagram · ' + dateLabel.format(date);
-      result.push({
-        id: 'ig-' + digest(String(item.id || preview.mediaUrl)),
-        date,
-        post: post.permalink,
-        thumb: preview.mediaUrl,
-        src: original.mediaUrl,
-        width: preview.width,
-        height: preview.height,
-        caption: caption(label),
-        alt: label.slice(0, 250),
-      });
-    }
-  }
-  return result;
-}
-
 async function photograph(item, details, folder) {
-  const { file, path, src, date, post, explicit, title, alt, story } = item;
+  const { file, path, src, date, post, title, alt, story } = item;
   const image = sharp(file, { limitInputPixels: 60000000 });
   const meta = await image.metadata();
-  // Some exports strip the camera tags. Accept camera-named JPEGs unless
-  // their dimensions suggest a tall phone screenshot.
-  const cameraFile =
-    item.cameraName && Math.max(meta.width, meta.height) / Math.min(meta.width, meta.height) < 1.8;
-  if (!explicit && !cameraFile && !hasCamera(meta.exif)) return;
   if (meta.width < 100 || meta.height < 100) return;
   const info = details[path] || details[src];
   const label = title || alt || info?.caption || story || dateLabel.format(date);
@@ -185,7 +108,7 @@ async function photograph(item, details, folder) {
   };
 }
 
-export async function collectPhotos(posts, siteURL, feed, details = {}, folder) {
+export async function collectPhotos(posts, siteURL, details = {}, folder) {
   const candidatesByDate = posts.flatMap((post) => candidates(post, siteURL)).sort((a, b) => b.date - a.date);
   if (folder) await mkdir(join(folder, 'night/photos'), { recursive: true });
   const results = [];
@@ -205,15 +128,13 @@ export async function collectPhotos(posts, siteURL, feed, details = {}, folder) 
   }
   await Promise.all(Array.from({ length: 3 }, worker));
   const seen = new Set();
-  return [...results.filter(Boolean), ...instagramPhotos(feed)]
-    .sort((a, b) => b.date - a.date)
-    .filter(({ src, id, thumb }) => {
-      if (seen.has(src) || seen.has(id) || seen.has(thumb)) return false;
-      seen.add(src);
-      seen.add(id);
-      seen.add(thumb);
-      return true;
-    });
+  return results.filter(Boolean).filter(({ src, id, thumb }) => {
+    if (seen.has(src) || seen.has(id) || seen.has(thumb)) return false;
+    seen.add(src);
+    seen.add(id);
+    seen.add(thumb);
+    return true;
+  });
 }
 
 export default function photography(config) {
@@ -224,8 +145,8 @@ export default function photography(config) {
   });
   config.addAsyncFilter(
     'photoRoll',
-    async (posts, siteURL, feed, details) =>
-      (roll ??= collectPhotos(posts, siteURL, feed, details, output).catch((error) => {
+    async (posts, siteURL, details) =>
+      (roll ??= collectPhotos(posts, siteURL, details, output).catch((error) => {
         roll = undefined;
         throw error;
       })),
