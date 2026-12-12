@@ -1,6 +1,8 @@
 import { EleventyHtmlBasePlugin } from "@11ty/eleventy";
 import { searchIndex, searchText } from './config/search.js';
 import nightShift from './config/night.js';
+import socialCards from './config/social.js';
+import siteIcons from './config/site-icons.js';
 import listingSummary from './config/listing.js';
 import dateFilters from "./config/date.js";
 import numberFilters from "./config/number.js";
@@ -42,6 +44,8 @@ export default function (eleventyConfig) {
     eleventyConfig.addFilter("searchIndex", searchIndex);
     eleventyConfig.addFilter("searchText", searchText);
     nightShift(eleventyConfig);
+    siteIcons(eleventyConfig);
+    socialCards(eleventyConfig);
     eleventyConfig.addPassthroughCopy("favicon.svg");
 
     eleventyConfig.addPassthroughCopy("posts/**/*.{jpg,jpeg,png,gif}");

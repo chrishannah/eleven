@@ -26,6 +26,12 @@ The site ships static HTML. `_includes/layouts/base.njk` owns all metadata and t
 
 `appearance.js` offers fixed phases, device mode and solar mode. Only the location button invokes geolocation. Coordinates are rounded to 0.1° in the current tab's session storage. Forgetting them restores the time zone estimate. No location service is called by the site. `night-shift.appearance` persists the mode, with support for earlier `theme-preference` settings.
 
+### Icons and sharing
+
+`favicon.svg` is the master mark. `config/site-icons.js` generates the ICO, PNGs, Apple touch icon, masked launcher icon and 144px RSS icon during file builds. `pages/site.webmanifest.njk` and all six RSS channels reference those files.
+
+`_includes/partials/night/social.njk` uses `config/social.js` for Open Graph and X metadata, including excerpts for untitled entries. `config/share-card.js` renders 1200 × 630 JPEGs under `public/night/share/` with Sharp and the bundled fonts. The filename hashes the layout, artwork, fonts and page details so unchanged cards can be reused. Local covers and album art are framed over the Night Shift sky. Missing and external artwork use the illustrated room. Vercel previews link to their own image assets while keeping canonical page URLs on chrishannah.me.
+
 ### Layouts (`_includes/layouts/`)
 
 | Layout | Used for |
@@ -173,7 +179,7 @@ Vercel serverless functions (ESM):
 | File | Purpose |
 |------|---------|
 | `micropub.mjs` | IndieAuth Micropub endpoint. POST creates posts (commits Markdown to GitHub via `createFileInGitHub.mjs`); GET returns config. Handles regular posts and `like-of` favourites (with webmention sending). |
-| `og.mjs` | OG image generator — `satori` + `resvg` rendering PNG cards with JetBrains Mono, dark background, orange accent. |
+| `og.mjs` | Serves existing image URLs with the shared Night Shift renderer in PNG format. New shares use static JPEGs. |
 | `transmit.mjs` | Public "Transmit" message endpoint. POST from the `transmit.njk` form forwards `message` + optional `from` to ntfy as a push notification. Honeypot field, 500-char cap, control-char stripping, 303-redirect to `/transmitted/` on success. **Requires `NTFY_TOPIC` env var in Vercel** (optional `NTFY_SERVER`, defaults to `https://ntfy.sh`). |
 | `buildPostContent.mjs` | Builds frontmatter + body for micropub-created posts |
 | `createFileInGitHub.mjs` | Commits a new file to the repo via Octokit |

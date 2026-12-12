@@ -1,0 +1,26 @@
+{% set card = page | socialCard({
+    site: site, title: title, type: bodyType, description: description,
+    content: content, image: image, artist: artist, artwork: artwork,
+    number: pagination.pageNumber
+}) %}
+<title>{{ card.item.title | escape }}{% if card.item.title != site.title %} | {{ site.title | escape }}{% endif %}</title>
+<meta name="description" content="{{ card.description | escape }}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="{{ card.item.title | escape }}">
+<meta property="og:type" content="{{ card.type }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url | escape }}">
+<meta property="og:description" content="{{ card.description | escape }}">
+<meta property="og:logo" content="{{ card.origin }}/icon-512.png">
+<meta property="og:image" content="{{ card.image }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ card.alt | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chrishannah">
+<meta name="twitter:creator" content="@chrishannah">
+<meta name="twitter:title" content="{{ card.item.title | escape }}">
+<meta name="twitter:description" content="{{ card.description | escape }}">
+<meta name="twitter:image" content="{{ card.image }}">
+<meta name="twitter:image:alt" content="{{ card.alt | escape }}">

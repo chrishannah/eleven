@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="{{ site.language }}" class="night">
 
+    {% set bodyType = pageType %}
+    {% if not bodyType and tags %}
+        {% if 'essay' in tags and 'link' not in tags %}{% set bodyType = "essay" %}
+        {% elif 'link' in tags %}{% set bodyType = "link" %}
+        {% elif 'micro' in tags %}{% set bodyType = "micro" %}
+        {% elif 'photography' in tags %}{% set bodyType = "photography" %}
+        {% elif 'quote' in tags %}{% set bodyType = "quote" %}
+        {% elif 'music' in tags %}{% set bodyType = "music" %}
+        {% elif 'note' in tags %}{% set bodyType = "note" %}
+        {% elif 'post' in tags %}{% set bodyType = "post" %}
+        {% endif %}
+    {% endif %}
     <head>
         <meta name="generator" content="Eleventy">
         <meta charset="utf-8">
@@ -39,60 +51,20 @@
         <script src="https://tinylytics.app/embed/e7KoNsv_jq9FizddEYyk.js?hits&kudos" defer></script>
         <script defer src="/_vercel/insights/script.js"></script>
 
-        <!-- Favicon -->
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-
-        <!-- Open Graph -->
-        <meta property="og:title" content="{{ (title or site.title) | escape }}">
-        <meta property="twitter:title" content="{{ (title or site.title) | escape }}">
-        <meta property="og:type" content="{% if indexPage %}website{% else %}article{% endif %}">
-        <meta property="twitter:url" content="https://chrishannah.me{{ page.url }}">
-        <meta property="og:url" content="https://chrishannah.me{{ page.url }}">
-        <meta property="twitter:domain" content="chrishannah.me">
-        <meta property="og:logo" content="https://chrishannah.me/cv/profile.jpg"/>
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+        <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=night">
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+        <link rel="manifest" href="/site.webmanifest">
+        <meta name="application-name" content="{{ site.title | escape }}">
+        {% include "partials/night/social.njk" %}
 
         <!-- Indie Auth -->
         <link rel="authorization_endpoint" href="https://indieauth.com/auth">
         <link rel="token_endpoint" href="https://tokens.indieauth.com/token">
         <link rel="micropub" href="https://chrishannah.me/api/micropub">
 
-        {% if image %}
-            <meta property="og:image" content="{{ image }}">
-            <meta property="twitter:image" content="{{ image }}">
-            <meta property="twitter:card" content="summary_large_image">
-        {% elif title and env.ELEVENTY_ENV != 'development' %}
-            {% if artist and artwork %}
-                <meta property="og:image" content="https://chrishannah.me/api/og?title={{ title | urlencode }}&amp;artist={{ artist | urlencode }}&amp;artwork={{ artwork | urlencode }}">
-                <meta property="twitter:image" content="https://chrishannah.me/api/og?title={{ title | urlencode }}&amp;artist={{ artist | urlencode }}&amp;artwork={{ artwork | urlencode }}">
-            {% else %}
-                <meta property="og:image" content="https://chrishannah.me/api/og?title={{ title | urlencode }}">
-                <meta property="twitter:image" content="https://chrishannah.me/api/og?title={{ title | urlencode }}">
-            {% endif %}
-            <meta property="twitter:card" content="summary_large_image">
-        {% else %}
-            <meta property="twitter:card" content="summary">
-        {% endif %}
-
-        {% if title %}
-            <title>{{ title | escape }} | Chris Hannah</title>
-        {% else %}
-            <title>Chris Hannah</title>
-        {% endif %}
-
     </head>
 
-    {% set bodyType = pageType %}
-    {% if not bodyType and tags %}
-        {% if 'essay' in tags and 'link' not in tags %}{% set bodyType = "essay" %}
-        {% elif 'link' in tags %}{% set bodyType = "link" %}
-        {% elif 'micro' in tags %}{% set bodyType = "micro" %}
-        {% elif 'photography' in tags %}{% set bodyType = "photography" %}
-        {% elif 'quote' in tags %}{% set bodyType = "quote" %}
-        {% elif 'music' in tags %}{% set bodyType = "music" %}
-        {% elif 'note' in tags %}{% set bodyType = "note" %}
-        {% elif 'post' in tags %}{% set bodyType = "post" %}
-        {% endif %}
-    {% endif %}
     <body data-page="{% if page.url == '/' %}home{% else %}page{% endif %}"{% if bodyType %} data-page-type="{{ bodyType }}"{% endif %}>
         <a class="skip" href="#main-content">Skip to content</a>
         <div id="site">

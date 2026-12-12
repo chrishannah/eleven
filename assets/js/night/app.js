@@ -41,7 +41,7 @@ function mountPage() {
 // context and replace only the site markup with the next Eleventy document.
 let currentPath = location.pathname + location.search;
 let pending;
-const pageMeta = 'link[rel=canonical],meta[property^="og:"],meta[property^="twitter:"]';
+const pageMeta = 'link[rel=canonical],meta[name="description"],meta[property^="og:"],meta[name^="twitter:"]';
 const positions = new Map();
 let pageKey = 0;
 let sequence = 0;
