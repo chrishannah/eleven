@@ -92,7 +92,7 @@ const search = (() => {
     $('.matches', dialog).scrollTop = 0;
     shown = 0;
     more();
-    if (!hits.length && fullText) results.textContent = 'No matches. Try “film” or “Miniroll”.';
+    if (!hits.length && fullText) results.textContent = 'No matches. Try a different search.';
   }
   function unavailable() {
     status.textContent = 'Search unavailable';

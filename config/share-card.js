@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import opentype from '@shuding/opentype.js';
 import sharp from 'sharp';
 
+const site = JSON.parse(readFileSync(join(process.cwd(), '_data/site.json'), 'utf8'));
 const width = 1200;
 const height = 630;
 const paper = '#0c0d1e';
@@ -70,7 +71,7 @@ export function fitTitle(title, hasArtist = false) {
   const limit = 532;
   const maxHeight = hasArtist ? 263 : 330;
   const maxLines = hasArtist ? 6 : 7;
-  const words = (printable(title.replace(' - ', ' — ')) || 'Chris Hannah').split(' ');
+  const words = (printable(title.replace(' - ', ' — ')) || site.title).split(' ');
   for (let size = 78; size >= 38; size -= 2) {
     let lines = wrap(words, size, limit);
     if (lines.length * size * 1.08 > maxHeight && size > 38) continue;
@@ -158,27 +159,35 @@ async function framedPhoto(source, album) {
   </g>`;
 }
 
-function heading({ title, kind, date, artist }) {
+function heading({
+  title,
+  kind,
+  date,
+  artist,
+  name = site.title,
+  domain = new URL(site.url).hostname,
+  tagline = site.shareTagline,
+}) {
   const homepage = kind === 'Home';
   const id = `<g transform="translate(66 65) scale(1.75)">${mark}</g>`;
   if (homepage) {
     return (
       id +
-      text('chrishannah.me', 142, 103, 26, violet, mono) +
-      text('Chris Hannah', 62, 316, 82) +
-      `<rect x="${70 + measure('Chris Hannah', 82)}" y="310" width="36" height="8" fill="${violet}"/>` +
-      text('Software, photography and the web.', 67, 384, 30, '#cdcde0')
+      text(domain, 142, 103, 26, violet, mono) +
+      text(name, 62, 316, 82) +
+      `<rect x="${70 + measure(name, 82)}" y="310" width="36" height="8" fill="${violet}"/>` +
+      text(tagline, 67, 384, 30, '#cdcde0')
     );
   }
   const { lines, size } = fitTitle(title, !!artist);
   const accent =
     kind === 'Link' ? mint : kind === 'Music' ? '#ffaccb' : kind === 'Photography' ? gold : violet;
   const baseline = 314 - (lines.length - 1) * size * 0.54 + size * 0.35 - (artist ? 29 : 0);
-  const label = kind === 'Website' ? 'chrishannah.me' : (kind || 'Writing').toUpperCase();
+  const label = kind === 'Website' ? domain : (kind || 'Writing').toUpperCase();
   let result =
     id +
-    text('Chris Hannah', 142, 104, 34) +
-    `<rect x="344" y="101" width="16" height="4" fill="${violet}"/>`;
+    text(name, 142, 104, 34) +
+    `<rect x="${146 + measure(name, 34)}" y="101" width="16" height="4" fill="${violet}"/>`;
   lines.forEach((line, i) => {
     result += text(line, 64, baseline + i * size * 1.08, size);
   });

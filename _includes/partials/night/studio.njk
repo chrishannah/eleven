@@ -2,8 +2,13 @@
     <div class="stars" aria-hidden="true"></div>
     <div class="wrap room-space">
         <div class="bio">
-            <h1 id="studio-heading">Chris Hannah<span aria-hidden="true"></span></h1>
-            <p>I build <a href="https://textcase.app/">Text Case</a> and <a href="https://miniroll.app/">Miniroll</a>. I write about making software, shooting film and the <a href="/link/">things I find on the web</a>.</p>
+            <h1 id="studio-heading">{{ site.title | escape }}<span aria-hidden="true"></span></h1>
+            <p>
+                {% if homeProjects.intro.length %}
+                    I build {% for app in homeProjects.intro %}<a href="{{ app.href | escape }}">{{ app.name | escape }}</a>{% if not loop.last %} and {% endif %}{% endfor %}.
+                {% endif %}
+                {{ site.intro | escape }} <a href="/link/">{{ site.linksLabel | escape }}</a>.
+            </p>
             <div class="shortcuts" hidden>
                 <button type="button" data-explore aria-pressed="false" aria-controls="diorama" aria-keyshortcuts="E"><kbd aria-hidden="true">E</kbd><span>Explore the room</span></button>
                 <button type="button" data-random aria-keyshortcuts="R"><kbd aria-hidden="true">R</kbd>Random post</button>

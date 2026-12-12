@@ -66,6 +66,7 @@ export default async function() {
                 || latestPost.mediaUrl
                 || latestPost.thumbnailUrl;
             return {
+                posts,
                 imageUrl,
                 permalink: latestPost.permalink,
                 timestamp: latestPost.timestamp,

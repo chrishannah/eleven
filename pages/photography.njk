@@ -11,9 +11,20 @@ permalink: "photography/{{ pagination.pageNumber | getPermalinkSuffixFromPageNum
 ---
 
 {% if pagination.pageNumber == 0 %}
-    <div class="photo-grid">
-        {% include "partials/night/listing-gallery.njk" %}
-    </div>
+    {% set photos = collections.all | photoRoll(site.url, instagram, photoDetails) %}
+    {% if photos.length %}
+        <div class="photo-grid">
+            {% for photo in photos | limit(12) %}{% include "partials/night/listing-gallery.njk" %}{% endfor %}
+        </div>
+        {% if photos.length > 12 %}
+            <details class="more-photos">
+                <summary>All {{ photos.length }} photos</summary>
+                <div class="photo-grid">
+                    {% for photo in photos.slice(12) %}{% include "partials/night/listing-gallery.njk" %}{% endfor %}
+                </div>
+            </details>
+        {% endif %}
+    {% endif %}
     <h2 class="photo-journal-heading">Photo journal</h2>
 {% endif %}
 

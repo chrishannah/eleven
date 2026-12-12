@@ -5,7 +5,7 @@
     <a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
 {% endmacro %}
 <header class="wrap masthead">
-    <a href="/" class="home-link" aria-label="Chris Hannah, home">
+    <a href="/" class="home-link" aria-label="{{ site.title | escape }}, home">
         <img src="/images/night/keyboard.svg" class="k2" width="64" height="34" alt="">
     </a>
     <nav aria-label="Main navigation">{{ navigation() }}</nav>

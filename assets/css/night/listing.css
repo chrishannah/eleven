@@ -5,6 +5,13 @@
 .night-grid > section, .night-grid aside { min-width: 0; }
 .night-grid .panel-head { flex-wrap: wrap; gap: 8px; }
 .night-grid .app-icon { flex: none; }
+.night-grid .project-letter {
+    display: grid;
+    place-items: center;
+    background: var(--choice);
+    color: var(--accent);
+    font: var(--weight) 1.35rem var(--display);
+}
 .night-grid .project-row { overflow-wrap: anywhere; }
 .older-writing { display: block; max-width: 760px; }
 .older-writing h1 { font-size: clamp(36px, 6vw, 68px); }
@@ -39,7 +46,15 @@
 
 .photo-grid .open-photo { border-radius: var(--radius); scroll-margin-top: 2em; }
 .photo-grid .open-photo:target { outline: 2px solid var(--accent); outline-offset: 4px; }
-.photo-grid figure { margin: 0; }
+.photo-grid figure, .photo-frame figure { margin: 0; }
+.photo-caption span, .photo-grid figcaption { overflow-wrap: anywhere; }
+.photo-caption div { flex: none; }
+.more-photos summary {
+    color: var(--accent);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 12px 0 20px;
+}
 .photo-grid img { height: auto; }
 .photo-journal-heading { margin-top: 36px; }
 #viewer[open] { grid-template-columns: minmax(0, 1fr); }

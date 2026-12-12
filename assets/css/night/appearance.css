@@ -417,7 +417,7 @@
 [data-theme='light'] .laptop {
   color: white;
 }
-[data-theme='light'] .object-image.miniroll {
+[data-theme='light'] .object-image.project {
   background: var(--choice);
 }
 [data-theme='light'] dialog::backdrop {

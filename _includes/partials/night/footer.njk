@@ -1,5 +1,5 @@
 <footer class="base">
-    <a href="/">Chris Hannah</a><span>Writing here since {{ homepage.since }}.</span>
+    <a href="/">{{ site.title | escape }}</a>{% if collections.all.length %}<span>Archive from {{ collections.all[0].date.getFullYear() }}.</span>{% endif %}
     <div>
         {% for website in external %}<a href="{{ website.url }}">{{ website.name }} ↗</a>{% endfor %}
         <a href="/uses/">Uses</a>

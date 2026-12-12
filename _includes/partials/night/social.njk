@@ -6,7 +6,7 @@
 <title>{{ card.item.title | escape }}{% if card.item.title != site.title %} | {{ site.title | escape }}{% endif %}</title>
 <meta name="description" content="{{ card.description | escape }}">
 <meta property="og:site_name" content="{{ site.title | escape }}">
-<meta property="og:locale" content="en_GB">
+<meta property="og:locale" content="{{ site.language | replace('-', '_') | escape }}">
 <meta property="og:title" content="{{ card.item.title | escape }}">
 <meta property="og:type" content="{{ card.type }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url | escape }}">
@@ -18,8 +18,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{{ card.alt | escape }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@chrishannah">
-<meta name="twitter:creator" content="@chrishannah">
+<meta name="twitter:site" content="@{{ author.social.twitter.split('/') | last | escape }}">
+<meta name="twitter:creator" content="@{{ author.social.twitter.split('/') | last | escape }}">
 <meta name="twitter:title" content="{{ card.item.title | escape }}">
 <meta name="twitter:description" content="{{ card.description | escape }}">
 <meta name="twitter:image" content="{{ card.image }}">

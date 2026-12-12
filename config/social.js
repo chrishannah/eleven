@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { load } from 'cheerio';
+import { localCover } from './images.js';
 import { renderCard } from './share-card.js';
 
 const names = {
@@ -32,27 +33,6 @@ function snippet(value, length) {
   const words = (boundary > 0 ? prefix.slice(0, boundary) : prefix).trimEnd();
   const sentence = words.match(/^(.{32,}[.!?])(?:\s|$)/u);
   return sentence ? sentence[1] : words.replace(/[,;:]$/u, '') + '…';
-}
-
-// Use only the blog's own published image directories. Old WordPress URLs can
-// sometimes be resolved to a migrated file. Absent and off-site covers use the room.
-export function localCover(value, siteURL) {
-  if (!value) return;
-  try {
-    const url = new URL(value, siteURL);
-    if (url.hostname !== new URL(siteURL).hostname || !['http:', 'https:'].includes(url.protocol)) return;
-    const path = decodeURIComponent(url.pathname).replace(/^\/wp-content\/uploads\//, '/images/');
-    if (
-      path.includes('..') ||
-      path.includes('\\') ||
-      !/^\/(images|posts)\/.+\.(jpe?g|png|webp|gif)$/i.test(path)
-    )
-      return;
-    const file = path.startsWith('/posts/') ? path.slice(1) : 'static' + path;
-    if (existsSync(file)) return file;
-  } catch {
-    /* Malformed historical frontmatter should not break the site. */
-  }
 }
 
 export function describePage(page, data) {
@@ -93,7 +73,8 @@ export function describePage(page, data) {
   } else if (number > 0) title += ' · Page ' + (number + 1);
   else if (page.url === '/404.html') title = 'Page not found';
 
-  const item = { title: String(title), kind };
+  const item = { title: String(title), kind, name: site.title, domain: new URL(site.url).hostname };
+  if (home) item.tagline = site.shareTagline;
   if (isPost) item.date = dateLabel.format(page.date);
   if (artist) item.artist = String(artist);
   if (photo) item.photo = photo;
@@ -103,7 +84,7 @@ export function describePage(page, data) {
     type: isPost ? 'article' : 'website',
     description: snippet(description || site.description, 170),
     alt: home
-      ? 'Chris Hannah’s illustrated night studio, with a yellow armchair, a glowing desk lamp and a sunset outside.'
+      ? `${site.title}’s illustrated night studio, with a yellow armchair, a glowing desk lamp and a sunset outside.`
       : [item.title, item.artist, site.title].filter(Boolean).join(' · '),
   };
 }

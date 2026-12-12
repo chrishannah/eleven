@@ -561,7 +561,7 @@ aside .photo-caption {
 .object-image.bonsai {
   object-position: 50% 48%;
 }
-.object-image.miniroll {
+.object-image.project {
   object-fit: contain;
   padding: 6%;
   background: #281e35;
@@ -569,6 +569,7 @@ aside .photo-caption {
 }
 .inspector-body {
   padding: 23px 24px;
+  overflow-wrap: anywhere;
 }
 .year {
   font: 12px var(--mono);
@@ -585,18 +586,17 @@ aside .photo-caption {
 }
 .object-links {
   margin-top: 17px;
+  gap: 12px;
+}
+.object-links > div,
+.object-links .more svg {
+  flex: none;
 }
 .laptop {
   background: linear-gradient(130deg, #241445, #4f3d93, #7c5f9a);
   padding: 44px 0;
-  text-align: center;
-  font: 600 72px var(--display);
-  letter-spacing: -0.08em;
-}
-.laptop small {
-  display: block;
-  font: 13px var(--mono);
-  letter-spacing: 0;
+  display: grid;
+  place-items: center;
 }
 .twin {
   text-align: left;

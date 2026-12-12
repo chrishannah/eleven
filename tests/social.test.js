@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
-import { describePage, localCover } from '../config/social.js';
+import { localCover } from '../config/images.js';
+import { describePage } from '../config/social.js';
 import { fitTitle, renderCard } from '../config/share-card.js';
 import legacyCard from '../api/og.mjs';
 

@@ -10,7 +10,7 @@ permalink: /projects/
 <h1>Projects</h1>
 
 <div class="all-apps">
-    {% for project in projects %}
+    {% for project in projects | projectUpdates(collections.all, site.url) %}
         {% set url = project.url or project.github %}
         <section id="app-{{ project.name | slugify }}">
             {% if project.iconUrl %}
@@ -28,9 +28,9 @@ permalink: /projects/
                     {% if project.status != "Live" %}<span class="project-status">{{ project.status }}</span>{% endif %}
                     {% for tag in project.tags %}<span>{{ tag }}</span>{% endfor %}
                 </div>
-                {% if project.storyUrl or (project.github and project.github != url) %}
+                {% if project.latestStory or (project.github and project.github != url) %}
                     <div class="project-links">
-                        {% if project.storyUrl %}<a class="more" href="{{ project.storyUrl }}">Read the story {% nightIcon 'arrow', 16 %}</a>{% endif %}
+                        {% if project.latestStory %}<a class="more" href="{{ project.latestStory | escape }}">Read the story {% nightIcon 'arrow', 16 %}</a>{% endif %}
                         {% if project.github and project.github != url %}
                             <a class="more" href="{{ project.github }}" target="_blank" rel="noopener">GitHub {% nightIcon 'external', 16 %}</a>
                         {% endif %}

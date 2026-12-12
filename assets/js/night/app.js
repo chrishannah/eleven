@@ -85,7 +85,11 @@ async function visit(href, back = false) {
     const target = url.hash && document.getElementById(decodeURIComponent(url.hash.slice(1)));
     $('#main-content').focus({ preventScroll: true });
     if (back && positions.has(pageKey)) window.scrollTo(0, positions.get(pageKey));
-    else if (target) target.scrollIntoView();
+    else if (target) {
+      const details = target.closest('details');
+      if (details) details.open = true;
+      target.scrollIntoView();
+    }
     else window.scrollTo(0, 0);
   } catch (error) {
     if (!request.signal.aborted) {

@@ -7,7 +7,7 @@ Personal blog at [chrishannah.me](https://chrishannah.me), built with Eleventy (
 ## Build & Dev Commands
 
 ```bash
-npm run dev                 # Dev server with live reload; skips old posts for speed
+npm run dev                 # Incremental dev server with live reload
 npm start                   # Dev server (full build, no dev optimizations)
 npm run build               # Production build
 node --test tests/*.test.js # Rendering, search, player and solar checks
@@ -48,7 +48,13 @@ The site ships static HTML. `_includes/layouts/base.njk` owns all metadata and t
 
 Music post pages derive an optional official player from the existing `musicUrl` using `config/music-player.js` (registered through `config/post.js`). Supports Apple Music album/song URLs, Apple IDs in `album.link`/`song.link` URLs, and direct Spotify album/track/playlist URLs. Players appear after the writing, load lazily and do not autoplay. Unsupported or shortened URLs retain only the existing Listen link; there are no network lookups, API keys or additional Markdown fields. Players are not added to feeds or index previews. `theme.js` synchronises Apple Music’s light/dark theme and Spotify’s dark/default artwork-coloured variants with the resolved site appearance, including OS changes in System mode. Switching modes reloads the iframe and resets playback; reapplying the same mode does not reload it.
 
-`pages/blog.njk` renders ten entries per page and preserves `/page/N/` permalinks. `config/listing.js` derives plain-text summaries for the timeline, archive and search. All, Posts and Links filter the current page. `partials/night/listing-sidebar.njk` renders projects and a camera roll using `_data/gallery.json`. The photography page keeps the complete paginated journal below the gallery.
+`pages/blog.njk` renders ten entries per page and preserves `/page/N/` permalinks. `config/listing.js` derives plain-text summaries for the timeline, archive and search. All, Posts and Links filter the current page. The homepage sidebar, project links and room stories are derived from published content on each build.
+
+`config/projects.js` ranks live projects by the dates of their published stories and title mentions, preserving catalogue order for ties. The intro uses projects with their own websites. The sidebar links to the live website or repository. `config/studio.js` matches the objects in the room to the newest relevant published articles. It reads dates, excerpts, project artwork and links from their source records. Objects with no matching article are omitted.
+
+`config/photography.js` builds one newest-first photo index for the homepage, viewer, Photos page and search. It uses publication dates and preserves image order within a post. Photography posts, notes and posts with `cameraRoll: true` contribute local cover and inline images. For ordinary posts, camera make/model tags and camera filenames help distinguish photographs from screenshots. Use `cameraRoll: false` to exclude a post. Published photos from the configured Behold feed join the same list on the next build. If the feed is absent, the blog photos still work.
+
+Sharp generates metadata-free, content-addressed WebP previews under `public/night/photos/`. The homepage renders only the first slide and requests `/night/photos.json` on interaction. The Photos page shows the latest batch, an expandable archive and the paginated photo journal. The journal follows the `photography` tag. Keep captions with the images in the source posts. No manual list of gallery entries or thumbnails is needed.
 
 `pages/search.njk` and `pages/search-text.njk` generate JSON from the published collection. Opening search or choosing a random post fetches the small index. The first query also loads the full text. Keep drafts and non-public URLs out of both files. Search results link directly to posts, projects and photographs. The shortcut is `/` or Command/Ctrl-K.
 
@@ -58,7 +64,7 @@ Music post pages derive an optional official player from the existing `musicUrl`
 
 ### Styles, scripts and artwork
 
-`config/night.js` specifies the order of the source files. Eleventy virtual templates generate `/night/sun.js`, `/night/night.js` and `/night/night.css`. The first script runs before paint. The second is a deferred module. Local font files and licences are in `static/fonts/night/`. `assets/css/night/` contains the shared styles, room and controls, palettes, reading column and timeline. Keep the main text column at most 700px wide and support reduced motion and phone or tablet widths.
+`config/night.js` specifies the order of the source files. Eleventy virtual templates generate `/night/sun.js` and `/night/night.css`. `pages/night.njk` generates `/night/night.js` after article content is available. The first script runs before paint. The second is a deferred module. Local font files and licences are in `static/fonts/night/`. `assets/css/night/` contains the shared styles, room and controls, palettes, reading column and timeline. Keep the main text column at most 700px wide and support reduced motion and phone or tablet widths.
 
 `partials/night/studio.njk` references the two sizes of the same illustration under `static/images/night/room/`. Keep its 1402 × 1122 geometry aligned with the canvas in `scene.js` and the markers in `studio.js`. Scene updates stop when hidden, out of view or paused. `sound.js` creates a Web Audio context only after an explicit play action. `room.js` manages live weather, the player, full-screen room view, sleep timer and mix preferences. Typing is an optional layer in the room sound menu. Its switch and the Typing slider share the same gain, with zero meaning off. The mix remembers the last audible typing volume. Keystrokes are synthesised in short phrases and drive the illustrated key lights through `room-key` events. The site never persists a playing state.
 
@@ -114,14 +120,14 @@ Custom filters added in config:
 
 | File | Purpose |
 |------|---------|
-| `site.json` | Site title, URL |
+| `site.json` | Site title, URL, introduction and share card copy |
 | `author.json` | Author info |
-| `homepage.json` | Tagline, status, `since` year, current focus, Instagram username, music playlist ID, curated rail photograph and main project names |
+| `homepage.json` | Instagram feed configuration and settings for the earlier homepage layouts |
 | `projects.json` | Software projects, icons and optional story links |
-| `gallery.json` | Photo metadata, original images and related posts |
+| `photoDetails.json` | Optional legacy anchors, alt text and fallback captions keyed by image path. These do not control inclusion or order |
 | `external.js` | Other writing sites (Essays at chrishannah.dev, Journeys Through Glass) — also downloads favicons into `public/images/favicons/` at build time |
 | `social.json` | Social media links |
-| `instagram.js` | Fetches latest photo + color palette from Behold.so |
+| `instagram.js` | Reads the configured Behold feed, including visible posts and photo albums |
 | `github.js` | Fetches recent activity/commits from GitHub API at build time (avoids client-side rate limits) |
 | `build.js` | Build timestamp |
 | `env.js` | Environment variables exposed to templates |
@@ -139,7 +145,7 @@ Custom filters added in config:
 
 ### Static Assets
 
-`static/<folder>/` → `public/<folder>/` via passthrough copy. Folders: `text-shot`, `2020`, `cv`, `prntsc`, `fonts`, `images`, `videos`. Post images (`.jpg/.jpeg/.png/.gif`) inside `posts/**` are also passthrough-copied.
+`static/<folder>/` → `public/<folder>/` via passthrough copy. Folders: `text-shot`, `2020`, `cv`, `prntsc`, `fonts`, `images`, `videos`. Post images (`.jpg/.jpeg/.png/.gif/.webp/.avif`) inside `posts/**` are also passthrough-copied.
 
 ### Top-Level Templates
 
@@ -170,7 +176,7 @@ Static pages (`about.md`, `colophon.md`, `uses.md`, etc.). The `all` collection 
 
 ### Dev Mode Speedup
 
-When `ELEVENTY_ENV=development`, posts from years older than last year are ignored (dynamically computed) — makes incremental dev server much faster.
+Development and production use the same published archive so the camera roll, room stories and earliest year agree. `npm run dev` uses incremental rebuilds.
 
 ## Serverless API (`api/`)
 

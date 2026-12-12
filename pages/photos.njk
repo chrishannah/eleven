@@ -1,0 +1,6 @@
+---
+permalink: /night/photos.json
+eleventyExcludeFromCollections: true
+---
+{% set photos = collections.all | photoRoll(site.url, instagram, photoDetails) %}
+{{ photos | dump | safe }}

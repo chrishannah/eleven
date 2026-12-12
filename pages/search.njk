@@ -2,4 +2,5 @@
 permalink: /night/search.json
 eleventyExcludeFromCollections: true
 ---
-{{ collections.all | searchIndex(projects, gallery) | safe }}
+{% set photos = collections.all | photoRoll(site.url, instagram, photoDetails) %}
+{{ collections.all | searchIndex(projects, photos) | safe }}

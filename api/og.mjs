@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { renderCard } from '../config/share-card.js';
 
 // Older shares still point to /api/og. New pages link to static JPEGs.
-const origin = 'https://chrishannah.me';
+const origin = JSON.parse(readFileSync(join(process.cwd(), '_data/site.json'), 'utf8')).url;
 
 async function cover(artwork) {
   if (!artwork) return;

@@ -35,17 +35,17 @@
             </style>
         </noscript>
 
-        <link rel="me" href="https://micro.blog/ChrisHannah"/>
-        <link rel="me" href="https://github.com/chrishannah"/>
+        <link rel="me" href="{{ author.social.microblog | escape }}"/>
+        <link rel="me" href="{{ author.social.github | escape }}"/>
         <meta name="pocket-site-verification" content="b9fdccdecc6f0b9e69b03cdebe20e7"/>
         <meta name="google-site-verification" content="Chw2h37fUgKvTGRa3AZxs1MirZXhMELRSdC8UmrR_jM"/>
         <meta name="p:domain_verify" content="cce9b0fd8aedc78145dfb114fcfe425e"/>
-        <link href="https://x.com/chrishannah" rel="me">
+        <link href="{{ author.social.twitter | escape }}" rel="me">
         <link rel="webmention" href="https://webmention.io/chrishannah.me/webmention"/>
         <link rel="pingback" href="https://webmention.io/chrishannah.me/xmlrpc"/>
 
         <!-- RSS Feeds -->
-        <link rel="alternate" type="application/rss+xml" href="https://chrishannah.me/feed" title="Chris Hannah">
+        <link rel="alternate" type="application/rss+xml" href="{{ site.url }}/feed" title="{{ site.title | escape }}">
 
         <!-- Analytics -->
         <script src="https://tinylytics.app/embed/e7KoNsv_jq9FizddEYyk.js?hits&kudos" defer></script>
@@ -61,7 +61,7 @@
         <!-- Indie Auth -->
         <link rel="authorization_endpoint" href="https://indieauth.com/auth">
         <link rel="token_endpoint" href="https://tokens.indieauth.com/token">
-        <link rel="micropub" href="https://chrishannah.me/api/micropub">
+        <link rel="micropub" href="{{ site.url }}/api/micropub">
 
     </head>
 

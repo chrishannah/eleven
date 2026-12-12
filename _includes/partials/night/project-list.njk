@@ -1,0 +1,22 @@
+{% if homeProjects.sidebar.length %}
+    <section>
+        <div class="panel-head">
+            <h2>{% nightIcon "spark", 23 %} Projects</h2>
+            <a class="more" href="/projects/" aria-label="All projects">All {% nightIcon "arrow", 17 %}</a>
+        </div>
+        {% for project in homeProjects.sidebar %}
+            <a class="project-row" href="{{ project.href | escape }}">
+                {% if project.iconUrl %}
+                    <img class="app-icon" width="46" height="46" src="{{ project.iconUrl | escape }}" alt="">
+                {% else %}
+                    <span class="app-icon project-letter" aria-hidden="true">{{ project.name | first | escape }}</span>
+                {% endif %}
+                <div>
+                    <strong>{{ project.name | escape }}</strong>
+                    {% if project.description %}<span>{{ project.description | escape }}</span>{% endif %}
+                </div>
+                {% nightIcon "external", 16 %}
+            </a>
+        {% endfor %}
+    </section>
+{% endif %}
