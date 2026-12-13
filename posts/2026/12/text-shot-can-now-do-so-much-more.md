@@ -15,7 +15,7 @@ There are so many new features, so I'll go through a few of my favourites.
 
 ## New UI
 
-![](/posts/2026/12/b3b3ac31-CleanShot 2026-12-13 at 18.22.35@2x.png)
+![](/posts/2026/12/b3b3ac31-CleanShot%202026-12-13%20at%2018.22.35@2x.png)
 
 The iOS and macOS apps have both received a new UI, with loads of small tweaks to make it a better experience, but also to add new sections for the new features:
 
@@ -25,13 +25,13 @@ The iOS and macOS apps have both received a new UI, with loads of small tweaks t
 
 ## Styles
 
-![](/posts/2026/12/b3b3ac31-Screenshot 2026-12-13 at 18.26.43.png)
+![](/posts/2026/12/b3b3ac31-Screenshot%202026-12-13%20at%2018.26.43.png)
 
 Whereas before you could change a few colour schemes and fonts, there are now twelve different layout options, text alignment, bold, italics, fonts, text size, spacing, colour schemes, and the option to choose custom colours.
 
 ## Canvas
 
-![](/posts/2026/12/b3b3ac31-Screenshot 2026-12-13 at 18.29.15.png)
+![](/posts/2026/12/b3b3ac31-Screenshot%202026-12-13%20at%2018.29.15.png)
 
 The new Canvas options take the customisation to *another* level.  You've got five aspect ratios to choose from, three different widths, custom margins, and the choice of ten illustrations, which adapt to the colours.
 
