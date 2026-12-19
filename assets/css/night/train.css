@@ -1,0 +1,132 @@
+.train-view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.train-view canvas {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 100%;
+  width: auto;
+  max-width: none;
+  background: var(--journey) center / cover;
+}
+:root {
+  --journey: url('/images/night/train/night-2172.webp');
+}
+[data-phase='day'] {
+  --journey: url('/images/night/train/day-2172.webp');
+}
+[data-phase='sunrise'] {
+  --journey: url('/images/night/train/sunrise-2172.webp');
+}
+[data-phase='sunset'] {
+  --journey: url('/images/night/train/sunset-2172.webp');
+}
+@media (max-width: 740px), (max-width: 1200px) and (max-resolution: 1dppx) {
+  :root { --journey: url('/images/night/train/night-1200.webp'); }
+  [data-phase='day'] { --journey: url('/images/night/train/day-1200.webp'); }
+  [data-phase='sunrise'] { --journey: url('/images/night/train/sunrise-1200.webp'); }
+  [data-phase='sunset'] { --journey: url('/images/night/train/sunset-1200.webp'); }
+}
+.studio::before {
+  display: none;
+}
+.studio {
+  background: #090a1d;
+}
+body:not(.cinema) .studio .room-space {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 33.33333vw;
+  padding: 20px 0 20px 5%;
+  gap: 18px;
+}
+body:not(.cinema) .train-view::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #090a1dcc, #090a1dbb 31%, transparent 45%);
+}
+body:not(.cinema) .studio .bio {
+  position: relative;
+  z-index: 1;
+  align-self: auto;
+  margin: 0;
+  width: 33vw;
+  text-align: left;
+  color: #faf6ff;
+}
+.studio .bio h1 {
+  font-size: min(4.85vw, 84px);
+}
+.studio .bio h1 span {
+  width: .11em;
+  height: .74em;
+  background: #ff996f;
+}
+.studio .bio p {
+  margin: 16px 0;
+  line-height: 1.45;
+  text-wrap: balance;
+  color: #dedceb;
+}
+.studio .bio p a:nth-child(n) {
+  color: white;
+  text-decoration-color: #bf99f9;
+}
+.studio .bio p a:hover {
+  text-decoration-color: white;
+}
+.studio .bio .shortcuts {
+  justify-content: flex-start;
+}
+.studio .bio .shortcuts button {
+  color: #dfceff;
+}
+body:not(.cinema) .studio #player-slot {
+  align-self: auto;
+  width: min(33vw, 404px);
+}
+.cinema .train-view {
+  position: relative;
+  inset: auto;
+  width: min(100vw, (100dvh - 164px) * 3);
+  aspect-ratio: 3;
+}
+@media (max-width: 1150px) {
+  body:not(.cinema) .studio .room-space {
+    padding: 0 0 28px;
+    min-height: 0;
+  }
+  body:not(.cinema) .train-view {
+    position: relative;
+    order: -1;
+    width: 100%;
+    aspect-ratio: 1.88;
+  }
+  body:not(.cinema) .train-view::after {
+    background: linear-gradient(transparent 93%, #090a1d);
+  }
+  body:not(.cinema) .studio .bio,
+  body:not(.cinema) .studio #player-slot {
+    width: var(--wrap);
+    align-self: center;
+  }
+  .studio .bio h1 {
+    font-size: min(10.7vw, 54px);
+  }
+  .studio .bio p {
+    margin: 12px 0;
+    max-width: 54ch;
+  }
+  .cinema .train-view {
+    width: min(100vw, (100dvh - 164px) * 1.88);
+    aspect-ratio: 1.88;
+  }
+}

@@ -87,7 +87,7 @@ const room = (() => {
     <button type="button" data-panel="weather" aria-controls="sky-options" aria-expanded="false"></button>
     <span class="wave" aria-hidden="true">${[4, 10, 16, 7, 20, 14, 8, 16, 22, 13, 9, 16, 7, 11, 4].map((h, i) => `<i style="--h:${h}px;--t:${0.39 + ((i * 17) % 26) * 0.035}s;--d:-${i * 0.16}s"></i>`).join('')}</span>
     <span class="break"></span>
-    <button type="button" data-panel="mix" aria-controls="room-mix" aria-expanded="false" aria-label="Room settings" title="Adjust the mix, lamp and motion">${glyph('mix', 20)}</button>
+    <button type="button" data-panel="mix" aria-controls="room-mix" aria-expanded="false" aria-label="Sound settings" title="Adjust the mix, light and motion">${glyph('mix', 20)}</button>
     <button type="button" data-theatre aria-keyshortcuts="F"></button>`
   const floating = document.createElement('div')
   floating.id = 'mini-room'
@@ -107,15 +107,15 @@ const room = (() => {
       .join('')}
     <div class="mix-divider"></div>
     <button type="button" data-typing class="toggle" role="switch">${sprite('typing')}Typing<span></span></button>
-  </section><section id="room-mix" role="group" aria-label="Room settings">
-  <div class="mix-top"><h2>Room settings</h2><button data-close-mix aria-label="Close settings">${icon('close')}</button></div>
+  </section><section id="room-mix" role="group" aria-label="Sound settings">
+  <div class="mix-top"><h2>Sound settings</h2><button data-close-mix aria-label="Close settings">${icon('close')}</button></div>
   ${slider('master', 'Volume')}
   <div class="mix-divider"></div>
   ${slider('outside', 'Rain')}
   ${slider('keys', 'Typing')}
   ${slider('vinyl', 'Vinyl piano')}
   <div class="mix-divider"></div>
-  <button class="toggle" data-light role="switch">${glyph('lamp')}Desk lamp<span></span></button>
+  <button class="toggle" data-light role="switch">${glyph('lamp')}Carriage light<span></span></button>
   <button class="toggle" data-motion role="switch">${glyph('movement')}Animation<span></span></button>
   <label class="timer">${glyph('timer')}Sleep timer<select id="sleep"><option value="0">Off</option>${[15, 30, 60].map((n) => `<option value="${n}">${n} minutes</option>`).join('')}</select></label>
   <div class="mix-foot"><button data-starting></button><button data-defaults>Reset mix</button></div>
@@ -137,7 +137,7 @@ const room = (() => {
      <span>${spark} Night Shift</span><time id="night-clock"></time></div>`
   }
   function updatePlayer() {
-    const text = playing ? 'Pause room sounds' : 'Play room sounds'
+    const text = playing ? 'Pause ambient sounds' : 'Play ambient sounds'
     play.setAttribute('aria-label', text)
     play.title = text + ' (M)'
     play.innerHTML = glyph(playing ? 'pause' : 'play', 18)
@@ -153,7 +153,7 @@ const room = (() => {
       sprite(typing && !state.outside ? 'typing' : state.weather) + '<span>' + label + '</span>' + glyph('v', 15)
     sky.setAttribute('aria-label', 'Room sounds, ' + label)
     find('[data-typing]').setAttribute('aria-checked', typing)
-    const full = cinema ? 'Back to blog' : 'Expand room'
+    const full = cinema ? 'Back to blog' : 'Expand scene'
     theatre.setAttribute('aria-label', full)
     theatre.title = full + ' (F)'
     theatre.innerHTML = glyph(cinema ? 'small' : 'expand', 19)
@@ -172,8 +172,6 @@ const room = (() => {
     document.body.classList.toggle('no-motion', !state.motion)
     document.body.classList.toggle('lights-out', !state.lamp)
     document.body.dataset.weather = state.weather
-    const lamp = $('[data-switch-lamp]')
-    if (lamp) lamp.setAttribute('aria-pressed', state.lamp)
     clockLabel()
     floating.hidden = !playing || controls.parentElement !== floating
     const quick = $('[data-listen]')
@@ -317,15 +315,11 @@ const room = (() => {
     if (next) positionBefore = scrollY
     cinema = next
     document.body.classList.toggle('cinema', next)
-    const image = $('#diorama img')
     if (next) {
-      image.dataset.normalSizes = image.sizes
-      image.sizes = 'min(94vw, 1270px)'
       $('#night-clock').insertAdjacentHTML('afterend', appearance.button())
       controls.classList.remove('docked')
       window.scrollTo(0, 0)
     } else {
-      if (image) image.sizes = image.dataset.normalSizes
       $('.room-title [data-appearance]')?.remove()
       if (restore) {
         if (fromPost) history.back()
@@ -348,10 +342,9 @@ const room = (() => {
     state.lamp = !state.lamp
     tap('switch')
     sync()
-    live.textContent = 'Desk lamp ' + (state.lamp ? 'on' : 'off')
+    live.textContent = 'Carriage light ' + (state.lamp ? 'on' : 'off')
   }
   function beforePage() {
-    studio.close()
     close()
     setCinema(false, false)
     scene?.destroy()
@@ -361,13 +354,13 @@ const room = (() => {
     if (controls.parentElement !== floating) floating.append(controls)
   }
   function afterPage() {
-    studio.mount()
     const slot = $('#player-slot')
     if (slot) {
       if (!$('.studio .room-title'))
         $('.studio .room-space').insertAdjacentHTML('beforebegin', cinemaHeader())
+      $('.studio .shortcuts').hidden = false
       slot.append(controls)
-      scene = makeStudioScene($('#diorama canvas'), state)
+      scene = makeTrainScene($('.train-view canvas'), state)
       clock = setInterval(clockLabel, 30000)
       observer = new IntersectionObserver(([entry]) => {
         if (!slot.isConnected || cinema) return
@@ -391,11 +384,7 @@ const room = (() => {
       selectWeather(d.weather)
       close(true)
     }
-    if ('cycleSky' in d) {
-      const list = Object.keys(weather)
-      selectWeather(list[(list.indexOf(state.weather) + 1) % list.length])
-    }
-    if ('switchLamp' in d || 'light' in d) light()
+    if ('light' in d) light()
     if ('typing' in d) {
       if (state.keys) state.typingLevel = state.keys
       state.keys = state.keys ? 0 : state.typingLevel
@@ -410,7 +399,7 @@ const room = (() => {
       Object.assign(state, defaults)
       sync(false)
     }
-    if ('explore' in d || 'log' in d || 'random' in d) tap('key')
+    if ('log' in d || 'random' in d) tap('key')
     if ('step' in d || 'slide' in d) tap('page')
   }
   document.addEventListener('click', handle)
@@ -468,7 +457,7 @@ const room = (() => {
       }
       if (panel) {
         stepFocus(e)
-        if (!e.target.matches('input,select') && ['e', 'r', '/'].includes(e.key.toLowerCase()))
+        if (!e.target.matches('input,select') && ['r', '/'].includes(e.key.toLowerCase()))
           e.preventDefault()
         return
       }
@@ -477,6 +466,8 @@ const room = (() => {
         setCinema(false)
         e.preventDefault()
       }
+      if (!cinema && e.key.toLowerCase() === 'r' && route === 'home')
+        $('.studio [data-random]')?.click()
       if (e.key.toLowerCase() === 'm') {
         togglePlay()
         e.preventDefault()

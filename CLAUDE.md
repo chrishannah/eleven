@@ -20,7 +20,7 @@ node --test tests/*.test.js # Rendering, search, player and solar checks
 
 ### Night Shift
 
-The site ships static HTML. `_includes/layouts/base.njk` owns all metadata and the shared header, navigation, main landmark, dialogs and footer. The header and footer live in `_includes/partials/night/`. The homepage puts a responsive, animated room alongside the introduction. Smaller screens stack the illustration above the introduction and put projects and photography after the timeline.
+The site ships static HTML. `_includes/layouts/base.njk` owns all metadata and the shared header, navigation, main landmark, dialogs and footer. The header and footer live in `_includes/partials/night/`. The homepage puts a full-width coastal train scene behind the introduction. Smaller screens stack the illustration above the introduction and put projects and photography after the timeline.
 
 `assets/js/night/solar.js` applies the appearance before paint. New visitors follow the sun. The browser time zone selects a representative city from `zones.js` (IANA zone.tab with aliases), with London as fallback. Solar altitude and horizon crossings are computed locally, including polar days and nights. Sunrise and sunset last 30 minutes either side of the crossing. Day and sunrise use light controls. Sunset and night use dark controls.
 
@@ -48,9 +48,9 @@ The site ships static HTML. `_includes/layouts/base.njk` owns all metadata and t
 
 Music post pages derive an optional official player from the existing `musicUrl` using `config/music-player.js` (registered through `config/post.js`). Supports Apple Music album/song URLs, Apple IDs in `album.link`/`song.link` URLs, and direct Spotify album/track/playlist URLs. Players appear after the writing, load lazily and do not autoplay. Unsupported or shortened URLs retain only the existing Listen link; there are no network lookups, API keys or additional Markdown fields. Players are not added to feeds or index previews. `theme.js` synchronises Apple Music’s light/dark theme and Spotify’s dark/default artwork-coloured variants with the resolved site appearance, including OS changes in System mode. Switching modes reloads the iframe and resets playback; reapplying the same mode does not reload it.
 
-`pages/blog.njk` renders ten entries per page and preserves `/page/N/` permalinks. `config/listing.js` derives plain-text summaries for the timeline, archive and search. All, Posts and Links filter the current page. The homepage sidebar, project links and room stories are derived from published content on each build.
+`pages/blog.njk` renders ten entries per page and preserves `/page/N/` permalinks. `config/listing.js` derives plain-text summaries for the timeline, archive and search. All, Posts and Links filter the current page. The homepage sidebar and project links are derived from published content on each build.
 
-`config/projects.js` ranks live projects by the dates of their published stories and title mentions, preserving catalogue order for ties. The intro uses projects with their own websites. The sidebar links to the live website or repository. `config/studio.js` matches the objects in the room to the newest relevant published articles. It reads dates, excerpts, project artwork and links from their source records. Objects with no matching article are omitted.
+`config/projects.js` ranks live projects by the dates of their published stories and title mentions, preserving catalogue order for ties. The intro uses projects with their own websites. The sidebar links to the live website or repository.
 
 `config/photography.js` builds one newest-first photo index for the homepage, viewer, Photos page and search. These templates use the same published `collections.photography` posts as the photo journal. Add `tags: [photography]` to a post and include local images in the body or the `image` cover. Photos follow publication date and keep their order within a post. Use `cameraRoll: false` to keep a tagged post in the journal while excluding its images from the roll.
 
@@ -64,9 +64,9 @@ Sharp generates metadata-free, content-addressed WebP previews under `public/nig
 
 ### Styles, scripts and artwork
 
-`config/night.js` specifies the order of the source files. Eleventy virtual templates generate `/night/sun.js` and `/night/night.css`. `pages/night.njk` generates `/night/night.js` after article content is available. The first script runs before paint. The second is a deferred module. Local font files and licences are in `static/fonts/night/`. `assets/css/night/` contains the shared styles, room and controls, palettes, reading column and timeline. Keep the main text column at most 700px wide and support reduced motion and phone or tablet widths.
+`config/night.js` specifies the order of the source files. Eleventy virtual templates generate `/night/sun.js`, `/night/night.css` and `/night/night.js`. The first script runs before paint. The second is a deferred module. Local font files and licences are in `static/fonts/night/`. `assets/css/night/` contains the shared styles, train and controls, palettes, reading column and timeline. Keep the main text column at most 700px wide and support reduced motion and phone or tablet widths.
 
-`partials/night/studio.njk` references the two sizes of the same illustration under `static/images/night/room/`. Keep its 1402 × 1122 geometry aligned with the canvas in `scene.js` and the markers in `studio.js`. Scene updates stop when hidden, out of view or paused. `sound.js` creates a Web Audio context only after an explicit play action. `room.js` manages live weather, the player, full-screen room view, sleep timer and mix preferences. Typing is an optional layer in the room sound menu. Its switch and the Typing slider share the same gain, with zero meaning off. The mix remembers the last audible typing volume. Keystrokes are synthesised in short phrases and drive the illustrated key lights through `room-key` events. The site never persists a playing state.
+The homepage uses `partials/night/studio.njk` and `assets/css/night/train.css`. The solar phase selects one of four 3:1 backgrounds under `static/images/night/train/`. Keep both image widths aligned with the 2172 × 724 canvas in `scene.js`. The window mask follows the foreground objects, and the mobile crop anchors to the right. Scene updates stop when hidden, out of view or paused. `sound.js` creates a Web Audio context only after an explicit play action. `room.js` manages live weather, the player, full-screen train view, sleep timer and mix preferences. Typing is an optional layer in the room sound menu. Its switch and the Typing slider share the same gain, with zero meaning off. The mix remembers the last audible typing volume. Keystrokes are synthesised in short phrases and light the terminal cursor through `room-key` events. The site never persists a playing state.
 
 `assets/js/night/app.js` normally uses native navigation. During playback the player survives same-origin page changes by replacing `#site` with the fetched Eleventy markup. Pages with embedded scripts fall back to normal navigation. Scope listeners to the current article or delegate them once. Keep player state and dialogs outside the replaced element. `assets/js/theme.js` updates embedded players and Miniroll, `assets/js/lightbox.js` enables image enlargement, and `/js/highlight.js` loads on demand for code blocks.
 
@@ -175,7 +175,7 @@ Static pages (`about.md`, `colophon.md`, `uses.md`, etc.). The `all` collection 
 
 ### Dev Mode Speedup
 
-Development and production use the same published archive so the camera roll, room stories and earliest year agree. `npm run dev` uses incremental rebuilds.
+Development and production use the same published archive so the camera roll and earliest year agree. `npm run dev` uses incremental rebuilds.
 
 ## Serverless API (`api/`)
 
