@@ -38,14 +38,6 @@
     "tags": ["Next.js", "TypeScript"]
   },
   {
-    "name": "Minibrain",
-    "icon": "🧠",
-    "description": "A mini, personality‑driven coding agent with a TUI",
-    "status": "In Dev",
-    "github": "https://github.com/chrishannah/minibrain",
-    "tags": ["Go", "CLI", "AI"]
-  },
-  {
     "name": "Text Case",
     "iconUrl": "/images/icons/textcase.png",
     "storyUrl": "/text-case-is-alive-again/",
