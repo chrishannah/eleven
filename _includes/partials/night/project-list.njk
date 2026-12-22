@@ -12,7 +12,10 @@
                     <span class="app-icon project-letter" aria-hidden="true">{{ project.name | first | escape }}</span>
                 {% endif %}
                 <div>
-                    <strong>{{ project.name | escape }}</strong>
+                    <strong>
+                        {{ project.name | escape }}
+                        {% if project.status and project.status != "Live" %}<small class="project-status">{{ project.status | escape }}</small>{% endif %}
+                    </strong>
                     {% if project.description %}<span>{{ project.description | escape }}</span>{% endif %}
                 </div>
                 {% nightIcon "external", 16 %}

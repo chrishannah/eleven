@@ -1,5 +1,15 @@
 [
   {
+    "name": "Hungry",
+    "icon": "H",
+    "iconUrl": "/images/icons/hungry.png",
+    "description": "An upcoming reader app for macOS and iOS",
+    "status": "Beta",
+    "pinned": true,
+    "url": "https://readhungry.app",
+    "tags": ["macOS", "iOS"]
+  },
+  {
     "name": "Miniroll",
     "storyUrl": "/miniroll-discover/",
     "icon": "M",

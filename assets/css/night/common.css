@@ -208,6 +208,12 @@ main {
 .project-row strong {
   font-weight: 650;
 }
+.project-row .project-status {
+  color: var(--accent);
+  font-size: 0.8em;
+  margin-inline-start: 0.25em;
+}
+
 .project-row span {
   font-size: 14px;
   color: var(--muted);

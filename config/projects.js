@@ -46,11 +46,15 @@ export function projectUpdates(projects, posts, siteURL) {
 }
 
 export default function homepageProjects(projects, posts, siteURL) {
-  const ranked = projectUpdates(projects, posts, siteURL)
+  const updates = projectUpdates(projects, posts, siteURL);
+  const ranked = updates
     .filter((project) => project.status === 'Live' && project.href)
     .sort((a, b) => b.latest - a.latest);
   return {
     intro: ranked.filter((project) => project.introduce).slice(0, 2),
-    sidebar: ranked.slice(0, 3),
+    sidebar: [
+      ...updates.filter((project) => project.pinned && project.href),
+      ...ranked.filter((project) => !project.pinned),
+    ].slice(0, 3),
   };
 }

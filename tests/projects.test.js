@@ -56,3 +56,13 @@ test('draft stories, unsuitable links and unpublished apps stay out of the intro
   );
   assert.deepEqual(homepageProjects([], [], site), { intro: [], sidebar: [] });
 });
+
+test('pinned betas lead the sidebar without changing the live introduction', () => {
+  const projects = [
+    app('Ink', { url: 'https://ink.example' }),
+    app('Reader', { status: 'Beta', pinned: true, url: 'https://reader.example' }),
+  ];
+  const result = homepageProjects(projects, [story('/release/', 10, 'Ink update')], site);
+  assert.deepEqual(result.sidebar.map((p) => p.name), ['Reader', 'Ink']);
+  assert.deepEqual(result.intro.map((p) => p.name), ['Ink']);
+});
