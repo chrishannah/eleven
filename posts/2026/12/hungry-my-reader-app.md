@@ -32,4 +32,4 @@ Here are a few screenshots of the current build:
 
 The macOS app has been my initial focus, with the iOS app still needing more testing. However, I'm pleased to announce that the macOS version is at a point where I want to now welcome beta testers.
 
-[Read about Hungry on gethungry.app](https://readhungry.app) and [join the macOS TestFlight beta](https://testflight.apple.com/join/fnVFt2JV).
+[Read about Hungry on readhungry.app](https://readhungry.app) and [join the macOS TestFlight beta](https://testflight.apple.com/join/fnVFt2JV).
